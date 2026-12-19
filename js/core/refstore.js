@@ -41,7 +41,7 @@ export const remove = (id) => tx('readwrite', s => s.delete(id));
 
 /**
  * ملف إعدادات المشهد (JSON) — الصيغة:
- * { "scene": "umrah"|"hajj", "cameras": [{ "name": "…", "pos": [x,y,z], "target": [x,y,z] }],
+ * { "scene": "salah"|"umrah"|"hajj", "cameras": [{ "name": "…", "pos": [x,y,z], "target": [x,y,z] }],
  *   "stages": ["عنوان المرحلة ١", …], "notes": "…" }
  */
 export function parseConfig(text) {
@@ -50,5 +50,5 @@ export function parseConfig(text) {
   const cameras = (Array.isArray(j.cameras) ? j.cameras : []).filter(c => c && typeof c.name === 'string' && num3(c.pos) && num3(c.target)).slice(0, 20);
   const stages = (Array.isArray(j.stages) ? j.stages : []).filter(s => typeof s === 'string').slice(0, 60);
   if (!cameras.length && !stages.length && !j.notes) throw new Error('لا يحتوي الملف على cameras أو stages أو notes');
-  return { scene: ['umrah', 'hajj'].includes(j.scene) ? j.scene : null, cameras, stages, notes: typeof j.notes === 'string' ? j.notes.slice(0, 2000) : '' };
+  return { scene: ['salah', 'umrah', 'hajj'].includes(j.scene) ? j.scene : null, cameras, stages, notes: typeof j.notes === 'string' ? j.notes.slice(0, 2000) : '' };
 }

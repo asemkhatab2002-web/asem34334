@@ -27,7 +27,7 @@ const gYear = (h) => jdYear(hjJD(h));
 // فرق السنوات عبر حدّ الهجرة (لا توجد سنة صفر)
 const ydiff = (y, y0) => y - y0 - (y0 < 0 && y > 0 ? 1 : 0);
 const hLabel = (h) => h > 0 ? `${arNum(h)} هـ` : `${arNum(-h)} ق.هـ`;
-const yearsTxt = (a, b) => `${hLabel(a)} – ${hLabel(b)} (${arNum(gYear(a))}–${arNum(gYear(b))} م)`;
+const yearsTxt = (a, b, approx = false) => `${approx ? 'نحو ' : ''}${hLabel(a)} – ${hLabel(b)} (${approx ? 'نحو ' : ''}${arNum(gYear(a))}–${arNum(gYear(b))} م)`;
 const CATS = [
   ['state', 'الدول'], ['sahabi', 'الصحابة'], ['ruler', 'الحكام'], ['commander', 'القادة'], ['scholar', 'العلماء'], ['battle', 'الغزوات والمعارك'], ['event', 'الأحداث'],
 ];
@@ -150,17 +150,19 @@ export async function mount(view, ctx = {}) {
     $('#atStates').innerHTML = sts.map(({ s, si, opt }) => `<path d="${snapPath(s, si)}" class="at-state ${opt.faint ? 'faint' : ''} ${sel?.kind === 'state' && sel.id === s.id ? 'sel' : ''}" data-state="${s.id}" style="--c:${s.color}"><title>${esc(s.name)}</title></path>`).join('');
     // تسميات الدول في مركز تقريبي
     $('#atCities').innerHTML = CITIES.filter(c => y >= c[3]).map(([n, lon, lat]) => { const [x, yy] = proj(lon, lat); return `<g class="at-city" transform="translate(${x},${yy})"><g class="mk"><circle r="2.6"/><text x="-5" y="-4">${esc(n)}</text></g></g>`; }).join('');
-    const its = itemsAt(y);
+    // الأحداث والمعارك أولاً في موضعها الدقيق، ثم الأعلام حولها
+    const its = itemsAt(y).sort((a, b) => (a.type === 'person') - (b.type === 'person'));
     // توزيع العناصر المتقاربة في الموضع نفسه حلقياً حتى لا تتطابق
     const seen = new Map();
     $('#atItems').innerHTML = its.map(it => {
       const at = posAt(it, y);
       const k = at.map(v => v.toFixed(1)).join(','), n = seen.get(k) || 0; seen.set(k, n + 1);
-      let [x, yy] = proj(...at); if (n) { const a = n * 2.1; x += Math.cos(a) * (6 + n * 2.5); yy += Math.sin(a) * (6 + n * 2.5); }
+      let [x, yy] = proj(...at); if (n) { const a = n * 2.39996, r = 4.6 * Math.sqrt(n) + 4; x += Math.cos(a) * r; yy += Math.sin(a) * r; } // توزيع قرصي متقارب (لولب ذهبي)
       const age = it.type === 'person' ? 0 : ydiff(y, it.y) / 25;
       const op = it.type === 'person' ? 1 : Math.max(.35, 1 - age * .65);
       const ic = it.type === 'battle' ? '⚔' : it.type === 'event' ? '★' : '';
-      return `<g class="at-it t-${catOf(it)} ${it.type === 'person' ? 'person' : ''} ${sel?.kind === 'item' && sel.id === it.id ? 'sel' : ''}" data-item="${it.id}" transform="translate(${x.toFixed(1)},${yy.toFixed(1)})" style="opacity:${op.toFixed(2)}" tabindex="0" role="button" aria-label="${esc(it.name)}">
+      const life = it.type === 'person' ? (it.y === y ? 'dies' : (it.y0 === y && !it.y0a ? 'born' : '')) : '';
+      return `<g class="at-it t-${catOf(it)} ${it.type === 'person' ? 'person' : ''} ${life} ${sel?.kind === 'item' && sel.id === it.id ? 'sel' : ''}" data-item="${it.id}" transform="translate(${x.toFixed(1)},${yy.toFixed(1)})" style="opacity:${op.toFixed(2)}" tabindex="0" role="button" aria-label="${esc(it.name)}">
         <g class="mk"><circle r="${it.type === 'person' ? 6 : 8.5}"/>${ic ? `<text class="ic" y="3.6">${ic}</text>` : ''}<text class="lb" x="-11" y="4">${esc(shortName(it.name))}</text></g><title>${esc(it.name)}</title></g>`;
     }).join('');
     if (!sel) panelOverview(y, sts, its);
@@ -170,6 +172,18 @@ export async function mount(view, ctx = {}) {
   // ---------- اللوحة الجانبية ----------
   const panel = $('#atPanel');
   // اللوحة لا تعرض قوائم مسبقة: كل العناصر داخل الخريطة، والتفاصيل تظهر هنا عند النقر على عنصر
+  // ما وقع في السنة المختارة بالضبط: الأحداث والمعارك، والوفيات (مع كيفيتها)، والمواليد المؤكدة السنة
+  function yearList(y, its) {
+    const evs = its.filter(i => i.type !== 'person' && i.y === y);
+    const ppl = ITEMS.filter(i => i.type === 'person' && st.cats.includes(i.cat));
+    const deaths = ppl.filter(i => i.y === y), births = ppl.filter(i => i.y0 === y && !i.y0a);
+    if (!evs.length && !deaths.length && !births.length) return `<h4>وقع في ${hLabel(y)}</h4><p class="muted small">لا شيء مسجّل في هذه السنة بعينها${st.mode === 'exact' ? '' : '، وتظهر على الخريطة أحداث السنوات الماضية القريبة'}.</p>`;
+    const firstSentence = (t) => (t || '').split(/(?<=[.،])\s/)[0];
+    return `<h4>وقع في ${hLabel(y)}</h4>
+      ${evs.length ? `<div class="at-yg"><b>الأحداث والمعارك</b><div class="at-now">${evs.map(i => `<button class="at-now-i" data-open="${i.id}">${i.type === 'battle' ? '⚔' : '★'} ${esc(i.name)}${i.date ? `<small>${esc(i.date)}</small>` : ''}</button>`).join('')}</div></div>` : ''}
+      ${deaths.length ? `<div class="at-yg"><b>الوفيات</b><div class="at-now">${deaths.map(i => `<button class="at-now-i dies" data-open="${i.id}">✦ وفاة: ${esc(i.name)}<small>${esc(firstSentence(i.death))}</small></button>`).join('')}</div></div>` : ''}
+      ${births.length ? `<div class="at-yg"><b>المواليد</b><div class="at-now">${births.map(i => `<button class="at-now-i born" data-open="${i.id}">✧ مولد: ${esc(i.name)}<small>في ${esc(placeNow(i, i.y0))}</small></button>`).join('')}</div></div>` : ''}`;
+  }
   function panelOverview(y, sts, its) {
     const n = (t) => its.filter(i => i.type === t).length;
     panel.innerHTML = `<div class="at-hint"><h3>سنة ${hLabel(y)}</h3>
@@ -180,7 +194,7 @@ export async function mount(view, ctx = {}) {
         <li><i class="lg ba">⚔</i>غزوات ومعارك ${st.mode === 'exact' ? 'في هذه السنة' : 'خلال ٢٥ سنة مضت'}: <b>${arNum(n('battle'))}</b></li>
         <li><i class="lg ev">★</i>أحداث ${st.mode === 'exact' ? 'في هذه السنة' : 'خلال ٢٥ سنة مضت'}: <b>${arNum(n('event'))}</b></li>
       </ul>
-      ${its.filter(i => i.type !== 'person').length ? `<h4>وقع في ${hLabel(y)}</h4><div class="at-now">${its.filter(i => i.type !== 'person' && i.y === y).map(i => `<button class="at-now-i" data-open="${i.id}">${i.type === 'battle' ? '⚔' : '★'} ${esc(i.name)}</button>`).join('') || '<span class="muted small">لا شيء في هذه السنة بعينها.</span>'}</div>` : ''}
+      ${yearList(y, its)}
       <p class="small muted">فلتر زمني صارم: لا يظهر أي حدث أو امتداد أو علَم قبل أن يبلغ الشريط سنته، ويظهر الحدث في سنته بالضبط.</p></div>`;
   }
   function openState(id) {
@@ -213,7 +227,7 @@ export async function mount(view, ctx = {}) {
       const y = st.y, dead = y >= it.y, wy = WORKS_Y[it.id] || [];
       const works = it.works.map((w, i) => [w, wy[i] ?? it.y]).filter(([, yy]) => dead || yy <= y);
       const age = ydiff(y, it.y0); // لا توجد سنة صفر بين ق.هـ وهـ
-      body = `<div class="at-facts"><div><span>${dead ? 'الحياة' : 'العمر في هذه السنة'}</span><b>${dead ? yearsTxt(it.y0, it.y) : `نحو ${arNum(Math.max(0, age))} سنة قمرية (وُلد ${hLabel(it.y0)})`}</b></div><div><span>${dead ? 'الموطن' : 'يقيم الآن'}</span><b>${esc(dead ? it.place : placeNow(it, y))}</b></div></div>
+      body = `<div class="at-facts"><div><span>${dead ? 'الحياة' : 'العمر في هذه السنة'}</span><b>${dead ? yearsTxt(it.y0, it.y, it.y0a) : `نحو ${arNum(Math.max(0, age))} سنة قمرية (وُلد ${it.y0a ? 'نحو ' : ''}${hLabel(it.y0)})`}</b></div><div><span>${dead ? 'الموطن' : 'يقيم الآن'}</span><b>${esc(dead ? it.place : placeNow(it, y))}</b></div></div>
         <h4>نبذة</h4><p>${esc(it.bio)}</p>
         <h4>${dead ? 'أبرز الأعمال والإنجازات' : 'ما أنجزه حتى هذه السنة'}</h4>${works.length ? `<ul>${works.map(([w, yy]) => `<li>${esc(w)} <small class="muted">(${hLabel(yy)})</small></li>`).join('')}</ul>` : '<p class="muted small">لم تبدأ إنجازاته المشهورة بعد في هذه السنة.</p>'}
         ${dead ? `<h4>الوفاة</h4><p>${esc(it.death)}</p>` : '<p class="small muted">تظهر بقية سيرته كلما تقدّم الشريط الزمني.</p>'}`;
@@ -236,7 +250,7 @@ export async function mount(view, ctx = {}) {
   }
 
   // ---------- التفاعل ----------
-  const setYear = (y) => { y = Math.round(Math.max(MIN, Math.min(MAX, y))); if (y === 0) y = st.y < 0 ? 1 : -1; st.y = y; save(); sel = null; render(); };
+  const setYear = (y) => { y = Math.round(Math.max(MIN, Math.min(MAX, y))); if (y === 0) y = st.y < 0 ? 1 : -1; if (y === st.y) return; st.y = y; save(); sel = null; render(); };
   $('#atRange').addEventListener('input', (e) => setYear(+e.target.value));
   $('#atYin').addEventListener('change', (e) => setYear(+e.target.value));
   $$('[data-d]').forEach(b => b.onclick = () => setYear(st.y + +b.dataset.d));

@@ -34,7 +34,7 @@ const KEYS = [
 ];
 
 const VALUES = {
-  ar: ['مشكاة الهدى', 'منصة إسلامية موثوقة للقرآن والسنة والعبادات', 'الرئيسية', 'المصحف الشريف', 'المتون العلمية', 'صفة الصلاة', 'العمرة والحج', 'محاكاة العمرة والحج', 'مواقيت الصلاة', 'اتجاه القبلة',
+  ar: ['مشكاة الهدى', 'منصة إسلامية موثوقة للقرآن والسنة والعبادات', 'الرئيسية', 'المصحف الشريف', 'المتون العلمية', 'صفة الصلاة', 'العمرة والحج', 'المحاكاة ثلاثية الأبعاد', 'مواقيت الصلاة', 'اتجاه القبلة',
     'اختبار الحفظ', 'الفتاوى', 'الأذكار', 'حاسبة الزكاة', 'المكتبة الحديثية', 'مخطط الختمة', 'الإعدادات', 'اللغة', 'خط الواجهة', 'خط النصوص القرآنية',
     'سمة الألوان', 'نهاري', 'ليلي دافئ', 'أخضر زمردي', 'ذهبي تراثي', 'مخصص', 'اللون الرئيسي', 'اللون الثانوي', 'لون الخلفية', 'استعادة الافتراضي',
     'بحث', 'تشغيل', 'إيقاف مؤقت', 'التالي', 'السابق', 'إغلاق', 'جارٍ التحميل…', 'هذه الميزة تحتاج اتصالاً بالإنترنت', 'صفحة', 'سورة',
@@ -42,7 +42,7 @@ const VALUES = {
     'وضع التركيز', 'دعاء اليوم', 'المصدر', 'ابدأ', 'النتيجة', 'الأسئلة', 'الصلاة القادمة', 'الفجر', 'الشروق', 'الظهر',
     'العصر', 'المغرب', 'العشاء', 'المدينة', 'تحديد موقعي', 'طريقة الحساب', 'اتجاه القبلة', 'العدد', 'تم', 'اليوم',
     'التقدم', 'المحتوى الشرعي التفصيلي باللغة العربية', 'استكشف', 'المزيد'],
-  en: ['Mishkat Al-Huda', 'A trusted Islamic platform for Quran, Sunnah and worship', 'Home', 'The Holy Quran', 'Classical Texts', 'Prayer Guide', 'Umrah & Hajj', 'Umrah & Hajj 3D', 'Prayer Times', 'Qibla Direction',
+  en: ['Mishkat Al-Huda', 'A trusted Islamic platform for Quran, Sunnah and worship', 'Home', 'The Holy Quran', 'Classical Texts', 'Prayer Guide', 'Umrah & Hajj', '3D Simulation', 'Prayer Times', 'Qibla Direction',
     'Memorization Test', 'Fatwas', 'Adhkar', 'Zakat Calculator', 'Hadith Library', 'Khatmah Planner', 'Settings', 'Language', 'Interface font', 'Quranic text font',
     'Color theme', 'Day', 'Warm night', 'Emerald', 'Heritage gold', 'Custom', 'Primary color', 'Accent color', 'Background', 'Reset to default',
     'Search', 'Play', 'Pause', 'Next', 'Previous', 'Close', 'Loading…', 'This feature needs an internet connection', 'Page', 'Surah',

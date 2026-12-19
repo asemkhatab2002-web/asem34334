@@ -947,3 +947,10 @@ body.mushaf-full .book { min-height: calc(100dvh - 64px); display: flex; align-i
   body.mushaf-full .mb-title b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 }
 .hs-ev { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* الموسوعة: ما وقع في السنة */
+.at-yg { margin: 8px 0 10px; } .at-yg > b { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.at-now-i small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 2px; }
+.at-now-i.dies { border-inline-start: 3px solid #5b5b5b; } .at-now-i.born { border-inline-start: 3px solid #2e9d6a; }
+.at-it.dies .mk circle { stroke: #222; stroke-width: 3; stroke-dasharray: 3 2; }
+.at-it.born .mk circle { stroke: #2e9d6a; stroke-width: 3; }
+.at-cats .chip.on { background: var(--primary); color: #fff; border-color: var(--primary); } .at-cats .chip:not(.on) { color: var(--ink); opacity: .75; }
