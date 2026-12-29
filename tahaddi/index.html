@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحدي الأرض والكيمياء والفيزياء</title>
-<meta name="claude:search" content="Arabic quiz battle for grade 12 earth and space science, chemistry and physics. One player opens a room, picks subject, chapters, question type and up to 40 questions, and shares a 4-digit code. Everyone gets the same timed test, and scores, accuracy, speed and an answer review appear only at the end. Teal page with a cutaway of the Earth. Like Kahoot or a trivia duel.">
+<title>تحدي ثالث ثانوي</title>
+<meta name="claude:search" content="Arabic quiz battle for grade 12 earth and space science, chemistry, physics and English (grammar and Real Talk idioms). One player opens a room, picks subject, chapters, question type and up to 40 questions, and shares a 4-digit code. Everyone gets the same timed test, and scores, accuracy, speed and an answer review appear only at the end. Teal page with a cutaway of the Earth. Like Kahoot or a trivia duel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--sky:#0b5563;--deep:#073b46;--ink:#fff;--soft:#c9e4e6;--crust:#7a4a32;--mantle:#ec5a3c;--outer:#ffb703;--inner:#fff1b8;--dark:#062b33}
@@ -52,7 +52,7 @@ body{position:relative;height:auto;min-height:100%}#home{padding-bottom:260px}
 <main>
 <p id="msg" role="status" hidden></p>
 <section id="home">
-<h1>تحدي الأرض والكيمياء والفيزياء</h1>
+<h1>تحدي ثالث ثانوي</h1>
 <p class="note">افتح غرفة وأعط خويك الكود. اختبار واحد لكم، والنتيجة تطلع بالنهاية لما تخلصون كلكم.</p>
 <label for="name">اسمك<input id="name" maxlength="14" autocomplete="off" placeholder="اكتب اسمك"></label>
 <button class="go" id="create">أنشئ غرفة</button>
@@ -98,6 +98,8 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #opts button.pick{border-color:var(--outer)}
 #layers.chem i:nth-child(1){background:#d3371c!important}#layers.chem i:nth-child(2){background:#f28c28!important}#layers.chem i:nth-child(3){background:#58b368!important}#layers.chem i:nth-child(4){background:#6a5acd!important}
 #layers.phys i:nth-child(1){background:#d3371c!important}#layers.phys i:nth-child(2){background:#ffb703!important}#layers.phys i:nth-child(3){background:#2e9fe6!important}#layers.phys i:nth-child(4){background:#7b4fd0!important}
+.en{display:block;text-align:left}
+#layers.eng i:nth-child(1){background:#ffffff!important}#layers.eng i:nth-child(2){background:#2f6fde!important}#layers.eng i:nth-child(3){background:#ff7a59!important}#layers.eng i:nth-child(4){background:#ffd84a!important}
 #wl li{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:14px;padding:12px 14px}
 #count{min-height:60vh;display:grid;place-content:center;text-align:center;gap:8px}#cn{font-size:140px;color:var(--inner)}
 </style>
@@ -604,13 +606,82 @@ const P=[
 [14,'شحنة سالبة 2×10⁻⁴ C وأخرى موجبة 8×10⁻⁴ C والمسافة بينهما 0.30 m. ما القوة المتبادلة؟ (K=9×10⁹)','1.6×10⁴ N تجاذب','1.6×10⁴ N تنافر','4.8×10³ N تجاذب','4.8×10³ N تنافر'],
 [14,'يؤثر مجال كهربائي بقوة 2.0×10⁻⁴ N في شحنة اختبار 5.0×10⁻⁶ C. ما شدة المجال؟','40 N/C','0.025 N/C','1×10⁻⁹ N/C','400 N/C']
 ];
+// الإنجليزي: الفصول 15 إلى 18. الاختبار نصفه قواعد ونصفه Real Talk
+CH.push('قواعد 3.1','قواعد 3.2','Real Talk 1–3','Real Talk 4–6');
+const GR=[
+[15,'She _____ her family every weekend.','visits','visit','visiting'],
+[15,'They usually _____ early.','sleep','sleeps','sleeping'],
+[15,'They _____ a horror movie last night.','watched','watch','watches'],
+[15,'She _____ to Jeddah yesterday.','went','go','goes'],
+[15,'She is _____ right now.','studying','study','studies'],
+[15,'They have been _____ a house for two days.','painting','paint','painted'],
+[15,'They have _____ three houses.','built','build','builds'],
+[15,'She has _____ the rooms.','cleaned','cleans','cleaning'],
+[15,'He used to _____ in this bookstore until he moved to Paris.','work','works','worked'],
+[15,'He is going to _____ you tomorrow.','visit','visits','visited'],
+[15,'I will _____ that truck next week.','buy','bought','buying'],
+[15,"He didn't _____ a new letter.",'write','writes','wrote'],
+[15,'Ali is _____ than Mohammed.','older','the oldest','old'],
+[15,'This meal is _____ than that meal.','more delicious','the most delicious','delicious'],
+[15,'This room is _____ room in the building.','the biggest','big','bigger'],
+[15,'This pen is _____ pen in the shop.','the most expensive','more expensive','expensive'],
+[15,'Khalid is as _____ as Salman.','tall','taller','the tallest'],
+[15,'Do you have _____ book?','another','other'],
+[15,"I didn't read _____ books.",'other','another'],
+[16,'They have been _____ a house for two years.','building','build','builds'],
+[16,'Khalid used to _____ out every morning.','work','works','worked'],
+[16,"I'd rather _____ shopping.",'go','goes','going'],
+[16,'Ali will _____ you tomorrow.','visit','visits','visited'],
+[16,'If I were you, I would _____ that truck.','buy','bought','buying'],
+[16,'There is _____ book on the desk.','a','an'],
+[16,'There is _____ egg in the fridge.','an','a'],
+[16,"I don't have _____ brothers.",'any','some'],
+[16,'Are there _____ students in the class?','any','some'],
+[16,'There are _____ books on the table.','some','any'],
+[16,"I have _____ friends. I'm not lonely.",'a few','a little'],
+[16,"There's _____ juice left in this bottle.",'a little','a few'],
+[16,'How _____ birds do you see?','many','much'],
+[16,'How _____ milk do they have for breakfast?','much','many'],
+[16,'The boys _____ sleeping right now.','are','is'],
+[16,'She _____ done her homework.','has','have'],
+[16,'He _____ sleeping when his brother came.','was','were']
+];
+const RT=[
+[17,'on the same wavelength','thinking the same thing'],
+[17,'No sweat.','No problem.'],
+[17,'not my cup of tea',"a polite way to say you don't like something"],
+[17,'cash','money'],
+[17,'go (around) in circles','think through many possibilities over and over without coming to a decision'],
+[17,'drive someone crazy','greatly annoy or irritate'],
+[17,'get cold feet','decide not to do something because you are too scared or nervous'],
+[17,"don't mind",'not annoyed or bothered by'],
+[17,'put (something) aside for a rainy day','reserve something, usually money, for a future need'],
+[17,'broke','out of money'],
+[17,'blow','waste money'],
+[17,'max out','spend up to the limit'],
+[17,'beat it','leave quickly'],
+[18,'lugging','carrying, especially something heavy or awkward'],
+[18,'ditch','leave, get rid of'],
+[18,'check out','look at something in order to evaluate it'],
+[18,'go with the flow','accept things'],
+[18,'hoopla','excitement created by a large amount of publicity'],
+[18,'just','really, very'],
+[18,'hard to swallow','not easy to believe'],
+[18,'a dime a dozen',"something so common that it doesn't have much value"],
+[18,'doze off','fall asleep'],
+[18,'You can say that again.','I agree with you completely.'],
+[18,'know (something) like the back of my hand','know something very well'],
+[18,'over','used to emphasize location'],
+[18,'for ages','for a very long time'],
+[18,'make a big deal about','make something small seem very important']
+];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#ff8fb1','#7be0ff','#c5f277','#ffd166','#d9b8ff','#ffffff'],MAXP=6;
 // نص مختلط: المعادلات والأرقام تُعرض من اليسار لليمين
 const RUN=/[(]?[+−]?[A-Za-z0-9|][^\u0600-\u06FF؟:…]*[^\s\u0600-\u06FF؟:….,(–]|[+−]?[A-Za-z0-9]/g;
-const rich=o=>{let h='',k=0;for(const m of String(o).matchAll(RUN)){h+=esc(o.slice(k,m.index))+`<bdi dir="ltr"${/[→⇌]/.test(m[0])&&m.index>8?' class="eq"':''}>${esc(m[0])}</bdi>`;k=m.index+m[0].length}return h+esc(o.slice(k))};
+const rich=o=>{if(!/[\u0600-\u06FF]/.test(o))return`<bdi dir="ltr" class="en">${esc(o)}</bdi>`;let h='',k=0;for(const m of String(o).matchAll(RUN)){h+=esc(o.slice(k,m.index))+`<bdi dir="ltr"${/[→⇌]/.test(m[0])&&m.index>8?' class="eq"':''}>${esc(m[0])}</bdi>`;k=m.index+m[0].length}return h+esc(o.slice(k))};
 const ltr=o=>/[ء-ي]/.test(o)?`<bdi>${rich(o)}</bdi>`:`<bdi dir="ltr">${esc(o)}</bdi>`;
-const SUB=[['علوم الأرض والفضاء',[0,1,2,3,4,5]],['الكيمياء',[6,7,8,9]],['الفيزياء',[10,11,12,13,14]]];
+const SUB=[['علوم الأرض والفضاء',[0,1,2,3,4,5]],['الكيمياء',[6,7,8,9]],['الفيزياء',[10,11,12,13,14]],['الإنجليزي',[15,16,17,18]]];
 const rnd=()=>Math.random().toString(36).slice(2,10);
 
 /* ---------- الأسئلة: نفس البذرة = نفس الأسئلة ونفس ترتيب الخيارات ---------- */
@@ -619,16 +690,21 @@ const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const POOL=[];
 for(const [ch,k,it] of G){const all=[...new Set(it.map(x=>x[1]))];for(const [d,a] of it)POOL.push({ch,k,q:d,a,w:all.filter(x=>x!==a)})}
 for(const [ch,q,a,...w] of M)POOL.push({ch,k:'اختر الإجابة الصحيحة',q,a,w});
-for(const [ch,q,a,...w] of P)POOL.push({ch,k:'مسألة',q,a,w,pr:1});
+for(const [ch,q,a,...w] of P)POOL.push({ch,k:'مسألة',q,a,w,pr:1,sp:1});
+for(const [ch,q,a,...w] of GR)POOL.push({ch,k:'اختر الإجابة الصحيحة',q,a,w});
+{const near=['ditch','beat it']; // معناهما متقارب، فلا يجتمعان في سؤال واحد
+for(const [ch,e,m] of RT){const o=RT.filter(x=>x[1]!==e&&!(near.includes(e)&&near.includes(x[1])));
+ POOL.push({ch,k:'Real Talk: ما معنى هذا التعبير؟',q:e,a:m,w:o.map(x=>x[2]),sp:1,flip:{k:'Real Talk: أي تعبير له هذا المعنى؟',q:m,a:e,w:o.map(x=>x[1])}})}}
 for(const [ch,q,t,fix] of F)POOL.push({ch,k:'صح أم خطأ؟',q,tf:1,a:t?'صح':'خطأ',fix});
 const pool=g=>POOL.filter(x=>g.chs.includes(x.ch)&&(g.k===0||(g.k===2)===!!x.tf));
-// الفيزياء: 9 مسائل من كل 40 سؤال والباقي نظري، وإذا نقص نوع يكمله الثاني
-const phys=g=>g.chs[0]>9;
-function split(g){const a=pool(g),p=a.filter(x=>x.pr).length,t=a.length-p,n=Math.min(g.n,a.length);let k=Math.min(p,Math.round(n*9/40));k=Math.max(k,n-t);return[k,n-k]}
-function pick(g,r){const a=shuf(pool(g),r);if(!phys(g))return a.slice(0,g.n);const[k,t]=split(g);return shuf([...a.filter(x=>x.pr).slice(0,k),...a.filter(x=>!x.pr).slice(0,t)],r)}
+// تقسيم الاختبار: الفيزياء 9 مسائل من كل 40، والإنجليزي نصفه Real Talk. إذا نقص نوع يكمله الثاني
+const sub=g=>SUB.findIndex(x=>x[1].includes(g.chs[0])),phys=g=>sub(g)===2;
+const MIX={2:[9/40,'مسائل','نظري'],3:[1/2,'Real Talk','قواعد']};
+function split(g){const a=pool(g),p=a.filter(x=>x.sp).length,t=a.length-p,n=Math.min(g.n,a.length);let k=Math.min(p,Math.round(n*MIX[sub(g)][0]));k=Math.max(k,n-t);return[k,n-k]}
+function pick(g,r){const a=shuf(pool(g),r);if(!MIX[sub(g)])return a.slice(0,g.n);const[k,t]=split(g);return shuf([...a.filter(x=>x.sp).slice(0,k),...a.filter(x=>!x.sp).slice(0,t)],r)}
 const limOf=(q,lim)=>q?.pr?lim*3:lim; // وقت المسألة ثلاثة أضعاف
 function build(g){const r=rng(g.seed),p=pick(g,r);
- return p.map(x=>{const o=x.tf?['صح','خطأ']:shuf([x.a,...shuf(x.w,r).slice(0,3)],r);return{...x,o,c:o.indexOf(x.a)}})}
+ return p.map(x=>{if(x.flip&&r()<.5)x={...x,...x.flip};const o=x.tf?['صح','خطأ']:shuf([x.a,...shuf(x.w,r).slice(0,3)],r);return{...x,o,c:o.indexOf(x.a)}})}
 
 /* ---------- الحالة: كل لاعب ينشر حالته كاملة فقط ---------- */
 let S=null,players={},net=null,Q=[],i=0,phase='home',t0=0,timers=[],skipped=new Set(),left=null,revAll=false,waitFrom=0;
@@ -643,7 +719,7 @@ const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 function valid(s){ // بيانات اللاعبين الآخرين غير موثوقة: تحقق قبل الاستخدام
  if(!s||typeof s!=='object'||typeof s.id!=='string'||s.id.length>12||typeof s.name!=='string'||!num(s.v,0,1e9)||!Array.isArray(s.a)||s.a.length>60)return false;
  if(!s.a.every(x=>Array.isArray(x)&&num(x[0],-1,3)&&num(x[1],0,180000)))return false;
- const g=s.g;return !g||(num(g.seed,0,4294967296)&&num(g.n,1,60)&&num(g.lim,5,60)&&typeof g.id==='string'&&Array.isArray(g.chs)&&g.chs.length>0&&g.chs.every(c=>num(c,0,14))&&num(g.k,0,2)&&Array.isArray(g.roster)&&g.roster.length<=MAXP&&g.roster.every(p=>typeof p==='string'))}
+ const g=s.g;return !g||(num(g.seed,0,4294967296)&&num(g.n,1,60)&&num(g.lim,5,60)&&typeof g.id==='string'&&Array.isArray(g.chs)&&g.chs.length>0&&g.chs.every(c=>num(c,0,18))&&num(g.k,0,2)&&Array.isArray(g.roster)&&g.roster.length<=MAXP&&g.roster.every(p=>typeof p==='string'))}
 function onPeer(s,on){ // يستدعيها الناقل
  if(!S||!valid(s)||s.code!==S.code||s.id===S.id)return;
  const p=players[s.id];if(p&&p.s.v>s.v&&on){p.on=true;return sync()}
@@ -677,7 +753,7 @@ async function roomNet(){
 const BROKERS=window.BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const te=new TextEncoder,td=new TextDecoder;
 function mqttNet(){ // عميل MQTT 3.1.1 صغير، يتصل بعدة خوادم معًا احتياطًا
- const base='ardh-fada-tahaddi-7k3q/v3/'+S.code+'/',me=base+S.id,alive={};let closed=false,last=S;
+ const base='ardh-fada-tahaddi-7k3q/v4/'+S.code+'/',me=base+S.id,alive={};let closed=false,last=S;
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
  const pkt=(t,b)=>{let n=b.length,l=[];do{let d=n%128;n=Math.floor(n/128);l.push(n?d|128:d)}while(n);return new Uint8Array([t,...l,...b])};
  const pub=(ws,v)=>ws.readyState===1&&ws.ok&&ws.send(pkt(0x31,[...str(me),...(v?te.encode(JSON.stringify(v)):[])]));
@@ -724,11 +800,11 @@ function lobby(){
  $('plist').innerHTML=ps.map(s=>`<li><span class="dot" style="background:${colr(s.id)}"></span>${esc(s.name)}${s.id===S.id?' (أنت)':''}${s.host?'<span class="tag" style="margin-inline-start:auto">صاحب الغرفة</span>':''}</li>`).join('');
  $('settings').style.display=S.host?'grid':'none';$('start').hidden=!S.host;$('start').disabled=!solo&&ps.length<2;
  const avail=pool(set).length;
- $('lnote').textContent=S.host?(solo?'':ps.length<2?'بانتظار خويك يدخل بالكود.':'الكل جاهز.')+(avail<set.n?' المتاح في اختيارك '+avail+' سؤال فقط، فالاختبار بيكون '+avail+'.':' الاختبار '+set.n+' سؤال من أصل '+avail+'.')+(phys(set)?' منها '+split(set)[0]+' مسائل و'+split(set)[1]+' نظري، ووقت المسألة '+set.lim*3+' ثانية.':''):h&&h.on?'بانتظار '+h.s.name+' يبدأ الجولة.':'صاحب الغرفة غير متصل الآن.'}
+ $('lnote').textContent=S.host?(solo?'':ps.length<2?'بانتظار خويك يدخل بالكود.':'الكل جاهز.')+(avail<set.n?' المتاح في اختيارك '+avail+' سؤال فقط، فالاختبار بيكون '+avail+'.':' الاختبار '+set.n+' سؤال من أصل '+avail+'.')+(MIX[set.sub]?' منها '+split(set)[0]+' '+MIX[set.sub][1]+' و'+split(set)[1]+' '+MIX[set.sub][2]+(phys(set)?'، ووقت المسألة '+set.lim*3+' ثانية':'')+'.':''):h&&h.on?'بانتظار '+h.s.name+' يبدأ الجولة.':'صاحب الغرفة غير متصل الآن.'}
 function chips(id,list,on,pick){$(id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');
  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.v);opts();if(S)lobby()}}
 function opts(){
- chips('sub',SUB.map((x,k)=>[k,x[0]]),v=>set.sub===v,v=>set={...set,sub:v,chs:SUB[v][1],k:v===2?0:set.k});$('kind').parentNode.hidden=set.sub===2;
+ chips('sub',SUB.map((x,k)=>[k,x[0]]),v=>set.sub===v,v=>set={...set,sub:v,chs:SUB[v][1],k:MIX[v]?0:set.k});$('kind').parentNode.hidden=!!MIX[set.sub];
  chips('chs',SUB[set.sub][1].map(k=>[k,CH[k]]),v=>set.chs.includes(v),v=>{const c=set.chs.includes(v)?set.chs.filter(x=>x!==v):[...set.chs,v].sort((a,b)=>a-b);if(c.length)set={...set,chs:c}});
  chips('kind',[[0,'الكل'],[1,'اختياري فقط'],[2,'صح وخطأ فقط']],v=>set.k===v,v=>set={...set,k:v});
  chips('cnt',[40,35,30,25,20,15,10,5].map(v=>[v,v]),v=>set.n===v,v=>set={...set,n:v});
@@ -740,7 +816,7 @@ function start(){if(!S.host)return;
 /* ---------- الجولة ---------- */
 function begin(g,resume){
  clear();skipped.clear();fin={};moved={};say('');S.g=S.host?g:null;S.gid=g.id;if(!resume){S.a=[];push()}
- S.g=g;track();Q=build(g);i=S.a.length;$('layers').className=phys(g)?'phys':g.chs[0]>5?'chem':'';$('drills').innerHTML='';
+ S.g=g;track();Q=build(g);i=S.a.length;$('layers').className=['','chem','phys','eng'][sub(g)];$('drills').innerHTML='';
  if(i>=g.n)return finish();
  show('count');$('cinfo').textContent=g.n+' سؤال، '+g.lim+' ثانية لكل سؤال';let c=3;$('cn').textContent=c;
  tick=setInterval(()=>{if(--c)$('cn').textContent=c;else{clear();show('play');ask()}},1000)}
@@ -754,7 +830,7 @@ let answered=false;
 function ask(){
  clear();const q=Q[i],g=S.g;answered=false;const L=limOf(q,g.lim);drills();
  $('qn').textContent=`سؤال ${i+1} من ${g.n}`;$('qc').textContent=CH[q.ch];$('qk').textContent=q.k;$('qt').innerHTML=rich(q.q);
- $('opts').innerHTML=q.o.map((o,k)=>`<button data-k="${k}">${ltr(o)}</button>`).join('');
+ $('opts').dir=sub(g)===3?'ltr':'rtl';$('opts').innerHTML=q.o.map((o,k)=>`<button data-k="${k}">${ltr(o)}</button>`).join('');
  t0=Date.now();const bar=$('time').firstElementChild;bar.style.width='100%';
  tick=setInterval(()=>{const e=Date.now()-t0;bar.style.width=Math.max(0,100-e/L/10)+'%';if(e>=L*1000)reply(-1)},100)}
 function reply(k){
