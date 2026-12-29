@@ -32,29 +32,23 @@ label,.lab{display:grid;gap:6px;color:var(--soft);font-size:15px}
 </head>
 <body>
 <style>
-body{position:relative;height:auto;min-height:100%}#home{padding-bottom:260px}
-#earth{position:absolute;inset-inline:0;bottom:0;height:300px;z-index:-1;overflow:hidden;pointer-events:none}
+body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:100%;margin:0 auto}
+#earth{position:relative;height:212px;flex:none;margin-top:auto;overflow:hidden;pointer-events:none}
+#top{background:var(--mantle);padding:8px 16px 40px;flex:none;position:relative}#top>div{max-width:568px;margin:auto;display:grid;gap:10px;color:var(--dark)}
+#tl li{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:8px 16px;font-size:18px}#tl li b{width:22px;color:var(--inner)}#tl li .big{margin-inline-start:auto;font-size:26px}#tl li.me{background:var(--inner);color:var(--dark)}#tl li.me b{color:var(--dark)}#tn{font-weight:600;font-size:15px}
+#hi{font-weight:600;font-size:18px}.hi{display:flex;align-items:center;justify-content:space-between;gap:10px}.hi button{padding-inline:0}
 #earth svg{position:absolute;top:0;left:50%;width:max(100%,760px);transform:translateX(-50%);height:auto}
 .or{display:flex;gap:10px}#code{letter-spacing:.3em;text-align:center;font-size:22px;direction:ltr}
 .or button{flex:none;padding-inline:26px}
 </style>
-<div id="earth" aria-hidden="true"><svg viewBox="0 0 760 340" preserveAspectRatio="xMidYMax slice">
-<g fill="#c9e4e6"><circle cx="90" cy="60" r="2"/><circle cx="210" cy="24" r="1.6"/><circle cx="640" cy="34" r="2.2"/><circle cx="700" cy="110" r="1.5"/><circle cx="40" cy="140" r="1.6"/><circle cx="520" cy="14" r="1.5"/></g>
-<circle cx="380" cy="420" r="372" fill="#17707f"/>
-<circle cx="380" cy="420" r="350" fill="#7a4a32"/><path d="M130 175Q170 118 214 118L236 96 262 104 284 78 312 82Q300 100 250 124Q190 150 150 200Z" fill="#a86b45"/><path d="M470 82Q560 104 618 164L604 172Q548 118 466 96Z" fill="#a86b45"/>
-<circle cx="380" cy="420" r="318" fill="#b83a26"/><circle cx="380" cy="420" r="300" fill="#ec5a3c"/>
-<path d="M150 330Q170 210 262 180M610 330Q590 210 498 180" fill="none" stroke="#ff8a66" stroke-width="16" stroke-linecap="round"/>
-<circle cx="380" cy="420" r="196" fill="#ffb703"/><circle cx="380" cy="420" r="176" fill="#ffc93c"/><circle cx="380" cy="420" r="104" fill="#fff1b8"/>
-<g font-family="Readex Pro,Tahoma" font-weight="600" text-anchor="middle" fill="#062b33" font-size="17"><text x="380" y="170">الستار</text><text x="380" y="284">اللب الخارجي</text><text x="380" y="334">اللب الداخلي</text></g>
-<g transform="translate(300 54)"><rect x="-3" y="14" width="6" height="66" fill="#dfeef0"/><path d="M-9 78H9L0 104Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#ff8fb1"/></g>
-<g transform="translate(460 54)"><rect x="-3" y="14" width="6" height="96" fill="#dfeef0"/><path d="M-9 108H9L0 134Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#7be0ff"/></g>
-</svg></div>
+
 <main>
 <p id="msg" role="status" hidden></p>
-<section id="home">
+<section id="name1" hidden><h1>تحدي ثالث ثانوي</h1><form id="nf" style="display:grid;gap:16px"><label for="name">اكتب اسمك مرة وحدة، ويبقى محفوظًا على هذا الجهاز<input id="name" maxlength="14" autocomplete="nickname" placeholder="اسمك أو لقبك"></label><button class="go">دخول</button><p class="note">اسمك ونقاطك يشوفها كل من يدخل الموقع في التوب.</p></form></section>
+<section id="home" hidden>
 <h1>تحدي ثالث ثانوي</h1>
 <p class="note">افتح غرفة وأعط خويك الكود. اختبار واحد لكم، والنتيجة تطلع بالنهاية لما تخلصون كلكم.</p>
-<label for="name">اسمك<input id="name" maxlength="14" autocomplete="off" placeholder="اكتب اسمك"></label>
+<div class="hi"><span id="hi"></span><button class="quiet" id="ren">تعديل الاسم</button></div>
 <button class="go" id="create">أنشئ غرفة</button>
 <div class="lab"><label for="code">معك كود؟</label><div class="or"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="join">ادخل</button></div></div>
 <button class="quiet" id="solo">تدرّب لوحدك</button>
@@ -132,6 +126,18 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <button class="quiet" id="leave3">الصفحة الرئيسية</button>
 </section>
 </main>
+<div id="earth" aria-hidden="true"><svg viewBox="0 0 760 340" preserveAspectRatio="xMidYMax slice">
+<g fill="#c9e4e6"><circle cx="90" cy="60" r="2"/><circle cx="210" cy="24" r="1.6"/><circle cx="640" cy="34" r="2.2"/><circle cx="700" cy="110" r="1.5"/><circle cx="40" cy="140" r="1.6"/><circle cx="520" cy="14" r="1.5"/></g>
+<circle cx="380" cy="420" r="372" fill="#17707f"/>
+<circle cx="380" cy="420" r="350" fill="#7a4a32"/><path d="M130 175Q170 118 214 118L236 96 262 104 284 78 312 82Q300 100 250 124Q190 150 150 200Z" fill="#a86b45"/><path d="M470 82Q560 104 618 164L604 172Q548 118 466 96Z" fill="#a86b45"/>
+<circle cx="380" cy="420" r="318" fill="#b83a26"/><circle cx="380" cy="420" r="300" fill="#ec5a3c"/>
+<path d="M150 330Q170 210 262 180M610 330Q590 210 498 180" fill="none" stroke="#ff8a66" stroke-width="16" stroke-linecap="round"/>
+<circle cx="380" cy="420" r="196" fill="#ffb703"/><circle cx="380" cy="420" r="176" fill="#ffc93c"/><circle cx="380" cy="420" r="104" fill="#fff1b8"/>
+<g font-family="Readex Pro,Tahoma" font-weight="600" text-anchor="middle" fill="#062b33" font-size="17"><text x="380" y="170">الستار</text><text x="380" y="284">اللب الخارجي</text><text x="380" y="334">اللب الداخلي</text></g>
+<g transform="translate(300 54)"><rect x="-3" y="14" width="6" height="66" fill="#dfeef0"/><path d="M-9 78H9L0 104Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#ff8fb1"/></g>
+<g transform="translate(460 54)"><rect x="-3" y="14" width="6" height="96" fill="#dfeef0"/><path d="M-9 108H9L0 134Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#7be0ff"/></g>
+</svg></div>
+<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><p id="tn"></p></div></section>
 <script>{
 // بنك الأسئلة: G = مصطلحات (الخيارات من نفس المجموعة)، M = اختيار من متعدد (أول خيار هو الصحيح)، F = صح أو خطأ مع التصحيح
 const CH=['تطور الكون','الميكانيكا السماوية','المعادن','الصخور','الصفائح الأرضية','الزلازل والبراكين'];
@@ -714,7 +720,7 @@ const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{retur
 const save=()=>{store.set('ardh2',S);try{window.claude?.hot?.snapshot?.(()=>({S}))}catch{}};
 const push=()=>{S.v++;players[S.id]={s:S,on:true};track();save();net?.send(S)};
 const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
-const show=id=>{for(const x of['home','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';phase=id;scrollTo(0,0)};
+const show=id=>{for(const x of['name1','home','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';$('top').hidden=id!=='home'||inClaude();phase=id;scrollTo(0,0)};
 const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 function valid(s){ // بيانات اللاعبين الآخرين غير موثوقة: تحقق قبل الاستخدام
  if(!s||typeof s!=='object'||typeof s.id!=='string'||s.id.length>12||typeof s.name!=='string'||!num(s.v,0,1e9)||!Array.isArray(s.a)||s.a.length>60)return false;
@@ -752,35 +758,67 @@ async function roomNet(){
 
 const BROKERS=window.BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const te=new TextEncoder,td=new TextDecoder;
-function mqttNet(){ // عميل MQTT 3.1.1 صغير، يتصل بعدة خوادم معًا احتياطًا
- const base='ardh-fada-tahaddi-7k3q/v4/'+S.code+'/',me=base+S.id,alive={};let closed=false,last=S;
+const ROOT='ardh-fada-tahaddi-7k3q/v4/';
+// عميل MQTT 3.1.1 صغير، يتصل بعدة خوادم معًا احتياطًا
+function mq(sub,will,onup,onmsg){
+ let closed=false;const socks=[];
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
  const pkt=(t,b)=>{let n=b.length,l=[];do{let d=n%128;n=Math.floor(n/128);l.push(n?d|128:d)}while(n);return new Uint8Array([t,...l,...b])};
- const pub=(ws,v)=>ws.readyState===1&&ws.ok&&ws.send(pkt(0x31,[...str(me),...(v?te.encode(JSON.stringify(v)):[])]));
- const socks=[];
+ const put=(ws,top,v)=>ws?.ok&&ws.readyState===1&&ws.send(pkt(0x31,[...str(top),...(v?te.encode(JSON.stringify(v)):[])]));
+ const open=k=>{if(closed)return;let ws;try{ws=new WebSocket(BROKERS[k],'mqtt')}catch{return}
+  socks[k]=ws;ws.binaryType='arraybuffer';let buf=new Uint8Array(0),ping,heard=Date.now();
+  ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,will?0x26:2,0,20,...str('ar'+rnd()+rnd()),...(will?[...str(will),0,0]:[])]));
+  ws.onmessage=e=>{heard=Date.now();const n=new Uint8Array(e.data),b=new Uint8Array(buf.length+n.length);b.set(buf);b.set(n,buf.length);buf=b;
+   for(;;){if(buf.length<2)return;let len=0,m=1,p=1,d;do{if(p>=buf.length)return;d=buf[p++];len+=(d&127)*m;m*=128}while(d&128);
+    if(buf.length<p+len)return;const type=buf[0]>>4,body=buf.slice(p,p+len),qos=buf[0]>>1&3;buf=buf.slice(p+len);
+    if(type===2){if(body[1])return ws.close();ws.ok=true;ws.send(pkt(0x82,[0,1,...str(sub),0]));
+     ping=setInterval(()=>{if(Date.now()-heard>35000)return ws.close();ws.readyState===1&&ws.send(new Uint8Array([0xC0,0]))},12000);onup(k)}
+    if(type===3){const tl=body[0]<<8|body[1];let v=null;const raw=body.slice(2+tl+(qos?2:0));
+     if(raw.length)try{v=JSON.parse(td.decode(raw))}catch{continue}
+     onmsg(k,td.decode(body.slice(2,2+tl)),v)}}};
+  ws.onclose=()=>{clearInterval(ping);ws.ok=false;if(!closed)setTimeout(()=>open(k),2500)};ws.onerror=()=>{}};
+ BROKERS.forEach((_,k)=>open(k));
+ return{pub(top,v,k){k==null?socks.forEach(w=>put(w,top,v)):put(socks[k],top,v)},up:()=>socks.some(w=>w?.ok),
+  close(){closed=true;if(will)socks.forEach(w=>put(w,will,null));socks.forEach(w=>w?.close())}}}
+function mqttNet(){
+ const base=ROOT+S.code+'/',me=base+S.id,alive={};let last=S;
  return new Promise((res,rej)=>{
-  const api={send(s){last=s;socks.forEach(w=>w&&pub(w,s))},close(){closed=true;socks.forEach(w=>{if(w){pub(w,null);w.close()}})}};
-  const to=setTimeout(()=>{if(!socks.some(w=>w?.ok)){api.close();rej(Error('net'))}},12000);
-  const open=k=>{if(closed)return;let ws;try{ws=new WebSocket(BROKERS[k],'mqtt')}catch{return}
-   socks[k]=ws;ws.binaryType='arraybuffer';let buf=new Uint8Array(0),ping,heard=Date.now();
-   ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,0x26,0,20,...str('ar'+rnd()+rnd()),...str(me),0,0]));
-   ws.onmessage=e=>{heard=Date.now();const n=new Uint8Array(e.data),b=new Uint8Array(buf.length+n.length);b.set(buf);b.set(n,buf.length);buf=b;
-    for(;;){if(buf.length<2)return;let len=0,m=1,p=1,d;do{if(p>=buf.length)return;d=buf[p++];len+=(d&127)*m;m*=128}while(d&128);
-     if(buf.length<p+len)return;const type=buf[0]>>4,body=buf.slice(p,p+len),qos=buf[0]>>1&3;buf=buf.slice(p+len);
-     if(type===2){if(body[1])return ws.close();ws.ok=true;ws.send(pkt(0x82,[0,1,...str(base+'+'),0]));pub(ws,last);
-      ping=setInterval(()=>{if(Date.now()-heard>35000)return ws.close();ws.readyState===1&&ws.send(new Uint8Array([0xC0,0]))},12000);clearTimeout(to);res(api)}
-     if(type===3){const tl=body[0]<<8|body[1],top=td.decode(body.slice(2,2+tl)),id=top.slice(base.length),raw=body.slice(2+tl+(qos?2:0));
-      if(id===S?.id)continue;const a=alive[id]??=new Set;
-      if(!raw.length){a.delete(k);if(!a.size)onGone(id);continue}
-      try{const s=JSON.parse(td.decode(raw));if(s.id===id){a.add(k);onPeer(s,true)}}catch{}}}};
-   ws.onclose=()=>{clearInterval(ping);ws.ok=false;if(!closed)setTimeout(()=>open(k),2500)};ws.onerror=()=>{}};
-  BROKERS.forEach((_,k)=>open(k))})}
+  const m=mq(base+'+',me,k=>{m.pub(me,last,k);clearTimeout(to);res({send(s){last=s;m.pub(me,s)},close:m.close})},(k,top,s)=>{
+   const id=top.slice(base.length);if(id===S?.id)return;const a=alive[id]??=new Set;
+   if(!s){a.delete(k);if(!a.size)onGone(id);return}
+   if(s.id===id){a.add(k);onPeer(s,true)}});
+  const to=setTimeout(()=>{if(!m.up()){m.close();rej(Error('net'))}},12000)})}
+
+/* ---------- الاسم الثابت والتوب التاريخي ----------
+   كل جهاز يحفظ مجموعه وينشره، ويعيد نشر ما يعرفه من سجلات غيره إذا نقصت من الخادم.
+   لا توجد حماية من التلاعب: لحذف سجل مزور أضف معرفه في BAN. */
+const BAN=[],TOP=ROOT+'top/',disk={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const okRec=x=>x&&typeof x==='object'&&/^[a-z0-9]{6,16}$/.test(x.id)&&!BAN.includes(x.id)&&typeof x.name==='string'&&x.name.trim()&&x.name.length<=14&&Number.isInteger(x.p)&&Number.isInteger(x.g)&&num(x.g,1,1e5)&&num(x.p,0,x.g*6000);
+let ME=disk.get('ardh-me');if(!ME||!/^[a-z0-9]{6,16}$/.test(ME.id))ME={id:(rnd()+rnd()).slice(0,14),name:'',p:0,g:0,done:[]};
+if(!ME.name)try{ME.name=(localStorage.getItem('ardh-name')||'').trim().slice(0,14)}catch{}
+const top5={},onB={};let board=null,late=false;for(const x of disk.get('ardh-top')||[])if(okRec(x))top5[x.id]=x;
+const mine=()=>({id:ME.id,name:ME.name,p:ME.p,g:ME.g});
+const ranks=()=>{if(ME.g&&ME.name)top5[ME.id]=mine();return Object.values(top5).sort((a,b)=>b.p-a.p||a.g-b.g)};
+function keepMe(){disk.set('ardh-me',ME);if(ME.g&&ME.name){board?.pub(TOP+ME.id,mine())}drawTop()}
+function drawTop(){const l=ranks();disk.set('ardh-top',l.slice(0,30));
+ $('tl').innerHTML=l.slice(0,5).map((x,k)=>`<li${x.id===ME.id?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===ME.id?' (أنت)':''}</span><span class="big">${x.p.toLocaleString('en')}</span></li>`).join('');
+ const r=l.findIndex(x=>x.id===ME.id)+1;
+ $('tn').textContent=!l.length?(board?.up()?'ما فيه أحد للحين. كمّلوا أول تحدي وتطلع الأسماء هنا.':late?'ما قدرنا نحمّل التوب الحين.':'جارٍ تحميل التوب…'):r>5?`مجموعك ${ME.p.toLocaleString('en')} نقطة، وترتيبك ${r}.`:!ME.g?'كمّل تحدي مع خويك ويدخل اسمك في الترتيب.':'المجموع من كل التحديات، والتدريب لوحدك ما ينحسب.'}
+function startBoard(){
+ board=mq(TOP+'+',null,k=>{onB[k]={};if(ME.g&&ME.name)board.pub(TOP+ME.id,mine(),k);drawTop();
+  setTimeout(()=>{for(const x of ranks().slice(0,30))if(x.id!==ME.id&&!((onB[k][x.id]??-1)>=x.p))board.pub(TOP+x.id,x,k)},5000)},(k,top,x)=>{
+  if(!okRec(x)||top!==TOP+x.id||x.id===ME.id)return;(onB[k]??={})[x.id]=x.p;
+  if(!(top5[x.id]?.g>x.g)&&(Object.keys(top5).length<2000||top5[x.id])){top5[x.id]={id:x.id,name:x.name,p:x.p,g:x.g};clearTimeout(drawTop.t);drawTop.t=setTimeout(drawTop,150)}});
+ setTimeout(()=>{late=true;drawTop()},12000)}
+function bank(){ // يضيف نقاط الجولة للمجموع مرة واحدة، للتحديات فقط
+ if(S.g.roster.length<2||ME.done.includes(S.g.id))return;
+ ME.p+=stats({a:S.a}).p;ME.g++;ME.done=[...ME.done,S.g.id].slice(-20);keepMe()}
 
 /* ---------- الدخول ---------- */
 const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'').slice(0,4);
-const fresh=(code,h)=>({id:rnd(),name:$('name').value.trim().slice(0,14)||'لاعب',code,host:h,v:0,a:[],g:null,gid:null,set:h?set:null});
+const fresh=(code,h)=>({id:rnd(),name:ME.name||'لاعب',code,host:h,v:0,a:[],g:null,gid:null,set:h?set:null});
 const busy=b=>['create','join','solo'].forEach(x=>$(x).disabled=b);
-function needName(){if($('name').value.trim())return false;say('اكتب اسمك أول.');$('name').focus();return true}
+function needName(){if(ME.name)return false;show('name1');return true}
 async function enter(code,h){
  say('جارٍ الاتصال…');busy(true);S=fresh(code,h);players={};players[S.id]={s:S,on:true};
  try{await connect()}catch{busy(false);net=null;S=null;return say(inClaude()?'ما قدرنا نفتح الاتصال. لازم تسجل دخولك في Claude ويكون صاحب الموقع داعيك بإيميلك.':'ما قدرنا نتصل بالخادم. جرّب شبكة ثانية أو أعد المحاولة.')}
@@ -791,7 +829,7 @@ async function enter(code,h){
   if(!S)return;if(!ok){quit();return say('ما لقينا غرفة بالكود '+code+'. تأكد إن خويك فاتح الغرفة.')}
   if(Object.values(players).filter(p=>p.on).length>MAXP){quit();return say('الغرفة ممتلئة.')}
   say('');if(phase==='home')show('lobby');sync()},250)}
-function quit(){clear();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');show('home')}
+function quit(){clear();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');hello()}
 
 /* ---------- الغرفة ---------- */
 const plist=()=>Object.values(players).filter(p=>p.on).map(p=>p.s).sort((a,b)=>b.host-a.host||(a.id<b.id?-1:1));
@@ -841,7 +879,7 @@ function reply(k){
 
 /* ---------- انتظار البقية ---------- */
 const pending=()=>S.g.roster.filter(id=>!skipped.has(id)&&(fin[id]?.a.length||0)<S.g.n);
-function finish(){clear();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
+function finish(){clear();bank();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
 function waiting(){
  if(phase!=='wait')return;const w=pending();if(!w.length)return finish();
  const nm=id=>fin[id]?.name||players[id]?.s.name||'لاعب',now=Date.now();
@@ -858,7 +896,7 @@ function results(){
  $('tab').innerHTML=r.map(x=>`<div class="res"><header><span class="dot" style="background:${colr(x.s.id)}"></span><span>${esc(x.s.name)}</span><span class="big">${x.p}</span></header>
  <div class="three"><span><b>${x.ok} من ${S.g.n}</b>إجابة صحيحة</span><span><b>${Math.round(x.ok/S.g.n*100)}%</b>الدقة</span><span><b>${x.avg==null?'لا يوجد':x.avg.toFixed(1)+' ث'}</b>متوسط السرعة</span></div>
  ${solo?'':`<div class="row" style="justify-content:start">${x.ok===best&&best?'<span class="tag" style="flex:none">الأدق</span>':''}${x.avg!=null&&x.avg===fast?'<span class="tag" style="flex:none">الأسرع</span>':''}${x.n<S.g.n?'<span class="note">ما كمّل الجولة</span>':''}</div>`}</div>`).join('');
- $('again').hidden=!S.host;$('enote').textContent=S.host?'السرعة محسوبة من الإجابات الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.';
+ $('again').hidden=!S.host;$('enote').textContent=(solo||inClaude()?'':'مجموعك التاريخي صار '+ME.p.toLocaleString('en')+' نقطة. ')+(S.host?'السرعة محسوبة من الإجابات الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.');
  $('rw').setAttribute('aria-pressed',!revAll);$('ra').setAttribute('aria-pressed',revAll);
  const l=Q.map((q,k)=>[q,S.a[k],k]).filter(([q,x])=>revAll||!x||x[0]!==q.c);
  $('rev').innerHTML=l.map(([q,x,k])=>`<li><span class="note">${k+1}. ${esc(q.k)}</span><div>${rich(q.q)}</div><div class="a">الصحيح: ${ltr(q.a)}${q.fix?' ('+rich(q.fix)+')':''}</div>${x&&x[0]===q.c?'':`<div class="m">إجابتك: ${x&&x[0]>=0?ltr(q.o[x[0]]):'ما جاوبت'}</div>`}${solo?'':r.filter(z=>z.s.id!==S.id).map(z=>{const y=z.s.a[k];return`<div class="${y&&y[0]===q.c?'a':'m'}">${esc(z.s.name)}: ${y&&y[0]>=0?ltr(q.o[y[0]]??''):'ما جاوب'}</div>`}).join('')}</li>`).join('')||'<li>ولا غلطة. كل إجاباتك صحيحة.</li>'}
@@ -876,8 +914,10 @@ if(!inClaude()&&location.protocol.startsWith('http'))$('copy').textContent='ان
 $('leave1').onclick=$('leave3').onclick=$('leave4').onclick=quit;
 $('leave2').onclick=e=>{const b=e.target;if(b.dataset.s){delete b.dataset.s;b.textContent='انسحب';return quit()}b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للانسحاب';setTimeout(()=>{delete b.dataset.s;b.textContent='انسحب'},3000)};
 $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;results()};
-try{$('name').value=localStorage.getItem('ardh-name')||''}catch{}
-$('name').oninput=e=>{try{localStorage.setItem('ardh-name',e.target.value)}catch{}};
+function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop()}
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('name').value.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return say('اكتب اسمك أول.');say('');ME.name=n;keepMe();hello()};
+$('ren').onclick=()=>{$('name').value=ME.name;show('name1');$('name').focus()};
+hello();if(!inClaude())startBoard();
 opts();{const c=location.hash.slice(1);if(/^\d{4}$/.test(c))$('code').value=c}
 async function resume(old){
  if(!old||!valid(old)||S)return;S=old;players={[S.id]:{s:S,on:true}};
