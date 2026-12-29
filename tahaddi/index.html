@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تحدي علوم الأرض والفضاء</title>
-<meta name="claude:search" content="Arabic two-player quiz battle on earth and space science (grade 12). One player opens a room and shares a 4-digit code, friends join, everyone gets the same timed questions, and drills race toward the Earth's core. Ends with ranking, accuracy, average speed and an answer review. Teal sky with a cutaway of the Earth's layers. Like Kahoot or a trivia duel.">
+<title>تحدي الأرض والكيمياء</title>
+<meta name="claude:search" content="Arabic quiz battle for grade 12 earth and space science and chemistry. One player opens a room, picks subject, chapters, question type and up to 40 questions, and shares a 4-digit code. Everyone gets the same timed test, and scores, accuracy, speed and an answer review appear only at the end. Teal page with a cutaway of the Earth. Like Kahoot or a trivia duel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--sky:#0b5563;--deep:#073b46;--ink:#fff;--soft:#c9e4e6;--crust:#7a4a32;--mantle:#ec5a3c;--outer:#ffb703;--inner:#fff1b8;--dark:#062b33}
@@ -52,8 +52,8 @@ body{position:relative;height:auto;min-height:100%}#home{padding-bottom:260px}
 <main>
 <p id="msg" role="status" hidden></p>
 <section id="home">
-<h1>تحدي علوم الأرض والفضاء</h1>
-<p class="note">افتح غرفة وأعط خويك الكود. نفس الأسئلة لكم، والأسرع والأدق يوصل لب الأرض أول.</p>
+<h1>تحدي الأرض والكيمياء</h1>
+<p class="note">افتح غرفة وأعط خويك الكود. اختبار واحد لكم، والنتيجة تطلع بالنهاية لما تخلصون كلكم.</p>
 <label for="name">اسمك<input id="name" maxlength="14" autocomplete="off" placeholder="اكتب اسمك"></label>
 <button class="go" id="create">أنشئ غرفة</button>
 <div class="lab"><label for="code">معك كود؟</label><div class="or"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="join">ادخل</button></div></div>
@@ -72,7 +72,9 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <div class="codebox" id="cbox"><span class="note">كود الغرفة</span><span class="big" id="lcode"></span><button id="copy">انسخ الكود</button></div>
 <div id="pwrap"><h2>اللاعبون</h2><ul id="plist" style="margin-top:8px"></ul></div>
 <div id="settings" class="row" style="display:grid;gap:14px">
+<div class="lab"><span>المادة</span><div class="chips" id="sub"></div></div>
 <div class="lab"><span>الفصول</span><div class="chips" id="chs"></div></div>
+<div class="lab"><span>نوع الأسئلة</span><div class="chips" id="kind"></div></div>
 <div class="lab"><span>عدد الأسئلة</span><div class="chips" id="cnt"></div></div>
 <div class="lab"><span>وقت السؤال</span><div class="chips" id="lim"></div></div>
 </div>
@@ -90,11 +92,12 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #qh{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft)}
 #time{height:10px;background:var(--deep);border-radius:5px;overflow:hidden}#time i{display:block;height:100%;width:100%;background:var(--inner);border-radius:5px}
 #qk{color:var(--inner);font-weight:600}#qt{font-size:21px;line-height:1.55;font-weight:600;min-height:3.1em}
+.eq{display:block;text-align:center;margin-top:6px}
 #opts{display:grid;gap:10px}
 #opts button{text-align:start;min-height:58px;font-size:17px;line-height:1.45;font-weight:600;background:#fff;color:var(--dark);opacity:1;border:4px solid #fff}
 #opts button.pick{border-color:var(--outer)}
-#opts button.ok{background:#bdf0c4;border-color:#1f9d4d}#opts button.no{background:#ffc9bd;border-color:#d3371c}
-#who{display:grid;gap:6px;min-height:60px}#who div{display:flex;gap:8px;align-items:center}
+#layers.chem i:nth-child(1){background:#d3371c!important}#layers.chem i:nth-child(2){background:#f28c28!important}#layers.chem i:nth-child(3){background:#58b368!important}#layers.chem i:nth-child(4){background:#6a5acd!important}
+#wl li{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:14px;padding:12px 14px}
 #count{min-height:60vh;display:grid;place-content:center;text-align:center;gap:8px}#cn{font-size:140px;color:var(--inner)}
 </style>
 <section id="count" hidden><p class="note" id="cinfo"></p><div class="big" id="cn">3</div></section>
@@ -104,10 +107,9 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <div id="time"><i></i></div>
 <div><div id="qk"></div><div id="qt"></div></div>
 <div id="opts"></div>
-<div id="who" role="status"></div>
-<button id="skip" hidden></button>
 <button class="quiet" id="leave2">انسحب</button>
 </section>
+<section id="wait" hidden><h1>خلّصت!</h1><p class="note">النتيجة تطلع أول ما يخلّص الكل.</p><ul id="wl"></ul><button id="skip" hidden></button><button class="quiet" id="leave4">اطلع بدون نتيجة</button></section>
 <style>
 #win{background:var(--inner);color:var(--dark);border-radius:22px;padding:22px 18px;text-align:center}#win h1{font-size:clamp(34px,10vw,50px)}
 .res{background:var(--deep);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
@@ -306,9 +308,188 @@ const F=[
 [5,'عندما تواجه أمواج S و P حدودًا فاصلة بين مواد مختلفة تتغير سرعتها واتجاهها',1],
 [5,'تشكل براكين الحدود المتقاربة حزامين: المحيط الهادي وحوض البحر المتوسط',1]
 ];
+// الكيمياء: الفصول 6 إلى 9
+CH.push('المخاليط والمحاليل','الأحماض والقواعد','الأكسدة والاختزال','الكيمياء الكهربائية');
+M.push(
+[6,'مزيج من مادتين نقيتين أو أكثر تحتفظ فيه كل مادة بخصائصها الكيميائية يسمى','مخاليط','عناصر','مركبات','جزيئات'],
+[6,'النسبة المئوية بالكتلة لمحلول يحتوي على 20 g من ملح الطعام NaCl في 400 mL من الماء هي','4.76%','2000%','10%','1000%'],
+[6,'النسبة المئوية بالحجم لمحلول يحتوي على 200 mL من حمض الكبريتيك H₂SO₄ في 1 L من الماء هي','16.66%','500%','0.5%','30%'],
+[6,'مولارية محلول يحتوي على 10 g من كربونات الكالسيوم CaCO₃ ذائبة في 1 L من المحلول هي (Ca=40, C=12, O=16)','0.1 M','10 M','0.2 M','2 M'],
+[6,'مولالية محلول يحتوي على 50 g من C₁₀H₈ ذائبة في 500 g من الطولوين هي (C=12, H=1)','0.78 m','0.1 m','12.8 m','2 m'],
+[6,'ذائبية غاز عند ضغط 40 Pa تساوي 20 g/L. ما الضغط الذي تصبح عنده الذائبية 10 g/L؟','20 Pa','800 Pa','200 Pa','400 Pa'],
+[6,'تكسير المذاب إلى قطع صغيرة يزيد من معدل الإذابة بسبب','زيادة مساحة السطح التي تزيد من التصادمات','زيادة مساحة السطح التي تقلل من التصادمات','تكوين مادة صلبة عديمة الامتزاج','تكوين جو ثابت من الحرارة'],
+[6,'أي المحاليل التالية غير ثابت؟','المحلول فوق المشبع','المحلول المشبع','المحلول غير المشبع','المحلول المركز'],
+[6,'الفرق بين درجة حرارة غليان المحلول ودرجة غليان المذيب النقي يسمى','الارتفاع في درجة الغليان','الانخفاض في درجة الغليان','ثابت ارتفاع درجة الغليان','ثابت انخفاض درجة الغليان'],
+[6,'عند إذابة 8 mol من المذاب في 2 L من المحلول تكون المولارية','4 M','2 M','8 M','16 M'],
+[6,'في المحلول، المادة التي يتم إذابتها تسمى','المذاب','المذيب','السائل','الغاز'],
+[6,'الهواء الذي نتنفسه مثال على محلول','غاز','سائل','صلب','مملغم'],
+[6,'في المشروبات الغازية يكون المذيب','الماء','ثاني أكسيد الكربون','السكر','نكهة صناعية'],
+[6,'المحلول الذي يحتوي على أكبر كمية من المذاب ذائبة في كمية محددة من المذيب عند حرارة وضغط معينين','المحلول المشبع','المحلول المخفف','المحلول غير المشبع','المحلول فوق المشبع'],
+[6,'ذوبان الغاز في السائل يحدث بشكل أسرع إذا كان السائل','باردًا','ساخنًا','تحت ضغط منخفض','إلكتروليتًا (موصلًا للكهرباء)'],
+[6,'السبيكة مثال على المحلول','الصلب','الغازي','السائل','المخفف'],
+[6,'أي مما يلي يعمل على تسريع إذابة المادة الصلبة في الماء؟','تحريك المحلول','طحن المذيب','تبريد المحلول','تجميد المذاب'],
+[6,'يغلي المحلول عند درجة حرارة أعلى من المذيب النقي عندما يكون المذاب','غير متطاير ومتأين','متطايرًا وغير متأين','متطايرًا ومتأينًا'],
+[6,'أي مما يلي لا يمثل الخواص الجامعة للمحاليل؟','المولالية','انخفاض الضغط البخاري','ارتفاع درجة الغليان','الضغط الأسموزي'],
+[6,'ثابت الارتفاع في درجة غليان الماء 0.512 °C/m. عند أي درجة يغلي محلول سكر تركيزه 2 m؟','101.024 °C','100 °C','1.024 °C','98.96 °C'],
+[6,'يمكن أن تزيد ذائبية غاز في سائل بـ','زيادة ضغطه الجزئي','إضافة إلكتروليت','إضافة مستحلب','تحريك المحلول'],
+[6,'أي المركبات التالية الأعلى في التوصيل الكهربائي؟','مادة أيونية','مادة قطبية','مادة غير قطبية','مادة تساهمية'],
+[6,'لتقليل تركيز المحلول يمكنك زيادة','كمية المذيب','درجة الحرارة','كمية المذاب','الضغط'],
+[6,'أي مما يلي يمثل محلولًا غرويًا؟','الدم','السكر في الماء','ملح الطعام في الماء','كبريتات النحاس في الماء'],
+[6,'جميع الخصائص التالية تزداد بزيادة تركيز المحلول ما عدا','الضغط البخاري','الضغط الأسموزي','الارتفاع في درجة الغليان','الانخفاض في درجة التجمد'],
+[6,'ثابت الانخفاض في درجة التجمد يعتمد على','طبيعة المذيب','طبيعة المذاب','طبيعة المذاب والمذيب','حجم المحلول'],
+[6,'عملية إحاطة جزيئات الماء بجزيئات المذاب لتكوين المحلول تسمى','الذوبان','التركيز','التميؤ','التخفيف'],
+[6,'يذوب السكر المطحون أسرع من مكعب السكر في الشاي المثلج لأن حبيباته لديها أكبر','مساحة سطح','ملمس ناعم','طاقة حركية','درجة حرارة'],
+[6,'ما الانخفاض في درجة تجمد محلول سكر القصب الذي تركيزه 0.66 m؟ (Kf للماء = 1.86 °C/m)','1.23 °C','1.86 °C','86.1 °C','22.1 °C'],
+[6,'المخلوط الذي يمكن فصله بالترويق','معلق','غروي','محلول','لا شيء مما ذكر'],
+[6,'من أسباب عدم ترسب المخاليط الغروية','الحركة البراونية','تأثير تندال','الغيوم','الضباب'],
+[6,'يعتبر الحليب من المخاليط','الغروية','المتجانسة','المعلقة','النقية'],
+[7,'تمتاز الأحماض بأن لها طعمًا','لاذعًا','حلوًا','مالحًا','مرًا'],
+[7,'تمتاز القواعد بأن لها طعمًا','مرًا','حلوًا','مالحًا','لاذعًا'],
+[7,'تحول الأحماض ورق تباع الشمس من اللون','الأزرق إلى الأحمر','الأحمر إلى الأخضر','الأصفر إلى الأحمر','الأحمر إلى الأزرق'],
+[7,'تحول القواعد ورق تباع الشمس من اللون','الأحمر إلى الأزرق','الأحمر إلى الأخضر','الأصفر إلى الأحمر','الأزرق إلى الأحمر'],
+[7,'عند تفاعل حمض الهيدروكلوريك مع الخارصين يتصاعد غاز','الهيدروجين','الأكسجين','النيتروجين','ثاني أكسيد الكربون'],
+[7,'أيون الهيدروجين المرتبط مع جزيء الماء برابطة تساهمية يسمى','أيون الهيدرونيوم','أيون الهيدروكسيد','أيون الأمونيوم','أيون الهيدروجين'],
+[7,'المادة التي تتحلل في المحلول المائي وتنتج أيون الهيدروجين وفقًا لنموذج أرهينيوس','حمض','قاعدة','ملح','التعادل'],
+[7,'المادة التي تتحلل في المحلول المائي وتنتج أيون الهيدروكسيد وفقًا لنموذج أرهينيوس','قاعدة','حمض','ملح','التعادل'],
+[7,'أي مما يلي لا ينطبق على نموذج أرهينيوس؟','NH₃','NaOH','Ca(OH)₂','Al(OH)₃'],
+[7,'يركز نموذج برونستد–لوري على أيون','الهيدروجين','الهيدروكسيد','النيتريد','الأكسيد'],
+[7,'القاعدة المرافقة لفلوريد الهيدروجين HF','F⁻','H⁻','H⁺','F⁺'],
+[7,'الحمض المرافق للأمونيا NH₃','NH₄⁺','NH₃⁺','NH₂⁺','NH₂⁻'],
+[7,'الماء حسب نموذج أرهينيوس يكون','متعادلًا','حمضيًا','قاعديًا','مترددًا'],
+[7,'الماء حسب نموذج برونستد–لوري يكون','مترددًا','حمضيًا','قاعديًا','متعادلًا'],
+[7,'أي من الأحماض التالية أحادي البروتون؟','حمض الهيدروكلوريك','حمض الكبريتيك','حمض الفوسفوريك','حمض البوريك'],
+[7,'أي من الأحماض التالية ثنائي البروتون؟','حمض الكربونيك','حمض الهيدروفلوريك','حمض الهيدروبروميك','حمض النيتريك'],
+[7,'أي من الأحماض التالية ثلاثي البروتونات؟','حمض الفوسفوريك','حمض الهيدروفلوريك','حمض النيتريك','حمض الكبريتيك'],
+[7,'في التفاعل التالي يعتبر الماء: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','حمضًا','قاعدة','متعادلًا','ملحًا'],
+[7,'المادة التي تستقبل زوجًا من الإلكترونات تسمى','حمض لويس','حمض أرهينيوس','قاعدة برونستد–لوري','قاعدة لويس'],
+[7,'المادة التي تعطي زوجًا من الإلكترونات تسمى','قاعدة لويس','قاعدة أرهينيوس','حمض برونستد–لوري','حمض لويس'],
+[7,'قيمة pH في المحلول المتعادل','تساوي 7','صفر','أكبر من 7','أصغر من 7'],
+[7,'المحلول الذي يقاوم التغيرات في قيم pH عند إضافة كميات محددة من الأحماض والقواعد','المحلول المنظم','المحلول المتعادل','المحلول الحمضي','المحلول القاعدي'],
+[7,'أي من قيم pH التالية يناسب المحلول القاعدي؟','9.5','1.2','5.5','7'],
+[7,'أي الأحماض التالية يستخدم في تنظيف الطوب والخرسانة؟','حمض الهيدروكلوريك','حمض الأسيتيك','حمض النيتريك','حمض الكبريتيك'],
+[7,'ما قيمة pH لمحلول HNO₃ تركيزه 0.001 M؟','3','1','4','5'],
+[7,'الرقم الهيدروجيني pH لمحلول تركيز أيون الهيدروجين H⁺ فيه 1×10⁻¹² M هو','12','1×10⁻¹²','−12','5'],
+[7,'ما الملح الذي يتكون عند تفاعل محلول HNO₃ مع محلول الأمونيا؟','نترات الأمونيوم','نيتريت الأمونيوم','نيتريد الأمونيوم','أكسيد الأمونيوم'],
+[7,'قيمة pH لمحلول هي 6.32 فما قيمة pOH؟','7.68','6.32','4.8×10⁻⁷','2.1×10⁻⁸'],
+[7,'الرقم الهيدروكسيدي pOH لمحلول رقمه الهيدروجيني 9 هو','5','9','14','41'],
+[7,'يحول عصير الليمون لون تباع الشمس إلى الأحمر، وهذا يشير إلى أن عصير الليمون','حمضي','قاعدي','متعادل','قلوي'],
+[7,'أملاح الحمض الضعيف والقاعدة القوية تنتج محاليل','قاعدية','حمضية','متعادلة','حمضية أو قاعدية أو متعادلة'],
+[7,'أملاح الحمض القوي والقاعدة الضعيفة تنتج محاليل','حمضية','قاعدية','متعادلة','حمضية أو قاعدية أو متعادلة'],
+[7,'تفاعل الحمض مع القاعدة لتكوين الملح والماء يسمى تفاعل','التعادل','الاستبدال','الإضافة','الأكسدة والاختزال'],
+[7,'عملية يستعمل فيها تفاعل التعادل بين حمض وقاعدة لتحديد تركيز محلول تسمى','المعايرة','المحلول المنظم','المحلول القياسي','المواد المترددة'],
+[7,'الحمض المقترن بالقاعدة HCO₃⁻ هو','H₂CO₃','CO₃²⁻','HCO₃','HCO₃²⁻'],
+[7,'الأيون الذي يمثل حمض لويس هو','Ni²⁺','Cl⁻','F⁻','Fe'],
+[7,'الأيون الذي يمثل قاعدة لويس هو','F⁻','H⁺','Cu²⁺','Cu'],
+[7,'ما مولارية حمض النيتريك إذا لزم 43.33 mL من KOH تركيزه 0.1 M لمعادلة 20 mL منه؟','0.217 M','1.217 M','2.217 M','3.217 M'],
+[7,'كم mL من NaOH تركيزه 0.5 M يمكن أن يتعادل مع 25 mL من H₃PO₄ تركيزه 0.1 M؟','15 mL','5 mL','10 mL','20 mL'],
+[7,'القاعدة المقترنة بالحمض HS⁻ هي','S²⁻','HS','H₂S','S⁻'],
+[8,'التفاعل الذي يحدث فيه انتقال الإلكترونات من إحدى الذرات إلى الأخرى يسمى','تفاعل الأكسدة والاختزال','تفاعل الاستبدال','تفاعل التكاثف','تفاعل الحذف'],
+[8,'عملية الأكسدة عبارة عن … ذرة المادة لـ …','فقدان، للإلكترونات','فقدان، للكتلة','اكتساب، للإلكترونات','اكتساب، للكتلة'],
+[8,'عملية الاختزال عبارة عن … ذرة المادة لـ …','اكتساب، للإلكترونات','فقدان، للكتلة','اكتساب، للكتلة','فقدان، للإلكترونات'],
+[8,'عدد الإلكترونات التي تفقدها أو تكتسبها الذرة عندما تكوّن الأيونات يسمى','عدد التأكسد','عدد الكتلة','العدد الذري','عدد الاختزال'],
+[8,'أي المحاليل يستخدم كعامل مؤكسد في إزالة البقع والأصباغ؟','هيبوكلورات الصوديوم','هيبوكلورات الليثيوم','هيبوكلورات الكالسيوم','هيبوكلورات المغنيسيوم'],
+[8,'ما التعريف الصحيح للعامل المؤكسد؟','المادة التي يحدث لها اختزال وتكسب إلكترونات','المادة التي يحدث لها اختزال وتفقد إلكترونات','المادة التي يحدث لها أكسدة وتكسب إلكترونات','المادة التي يحدث لها أكسدة وتفقد إلكترونات'],
+[8,'ما التعريف الصحيح للعامل المختزل؟','المادة التي يحدث لها أكسدة وتفقد إلكترونات','المادة التي يحدث لها اختزال وتفقد إلكترونات','المادة التي يحدث لها أكسدة وتكسب إلكترونات','المادة التي يحدث لها اختزال وتكسب إلكترونات'],
+[8,'العامل المؤكسد في التفاعل التالي: 2K + Cl₂ → 2KCl','Cl₂','K','K⁺','Cl⁻'],
+[8,'العامل المختزل في التفاعل التالي: 2Al + 2Fe³⁺ → 2Fe + 2Al³⁺','Al','Fe','Fe³⁺','Al³⁺'],
+[8,'العامل المؤكسد في التفاعل التالي: Fe + 2Ag⁺ → Fe²⁺ + 2Ag','Ag⁺','Ag','Fe','Fe²⁺'],
+[8,'العامل المختزل في التفاعل التالي: Mg + I₂ → MgI₂','Mg','Mg²⁺','I₂','I⁻'],
+[8,'أقوى العوامل المؤكسدة التالية','الفلور','الكلور','البروم','اليود'],
+[8,'عدد التأكسد لعنصر الكلور في كلورات البوتاسيوم KClO₃','+5','−4','+4','−5'],
+[8,'عدد التأكسد لعنصر الكبريت في أيون الكبريتيت SO₃²⁻','+4','−4','+6','−6'],
+[8,'عدد التأكسد لعنصر الكلور Cl في المركب NaClO₄','+7','−6','+6','−7'],
+[8,'عدد التأكسد لعنصر الفوسفور P في المركب AlPO₄','+5','−5','+6','−6'],
+[8,'عدد التأكسد لعنصر النيتروجين N في المركب HNO₂','+3','−3','+5','−5'],
+[8,'عدد التأكسد لعنصر النيتروجين N في الأيون NH₄⁺','−3','+3','+5','−5'],
+[8,'عدد التأكسد لعنصر الزرنيخ As في الأيون AsO₄³⁻','+5','−3','+3','−5'],
+[8,'عدد التأكسد لعنصر الكروم Cr في الأيون CrO₄²⁻','+6','−3','+3','−6'],
+[8,'عدد تأكسد الأكسجين يساوي +2 في المركب','OF₂','O₂F₂','Na₂O','CO₂'],
+[8,'عدد التأكسد للفوسفور P يساوي +3 في','H₃PO₃','Ca₃(PO₄)₂','H₃PO₄','PH₃'],
+[8,'عدد التأكسد للنيتروجين في الجزيء N₂H₄ هو','−2','+4','−4','+2'],
+[8,'يحدث لعنصر الكلور Cl في التفاعل التالي: 2Br⁻ + Cl₂ → Br₂ + 2Cl⁻','اختزال','أكسدة','فقد إلكترونات','عامل مختزل'],
+[8,'يحدث لعنصر السيريوم Ce في التفاعل التالي: 2Ce + 3Cu²⁺ → 3Cu + 2Ce³⁺','أكسدة','اختزال','اكتساب إلكترونات','عامل مؤكسد'],
+[8,'يعد عنصر K في التفاعل التالي عاملًا: 2K + Cl₂ → 2KCl','مختزلًا','مؤكسدًا','محفزًا','مثبطًا'],
+[8,'نصف تفاعل الأكسدة في التفاعل التالي: S²⁻ + I₂ → SO₄²⁻ + I⁻','S²⁻ → SO₄²⁻ + 8e⁻','S²⁻ + 8e⁻ → SO₄²⁻','SO₄²⁻ → S²⁻ + 8e⁻','I₂ → I⁻'],
+[8,'نصف تفاعل الاختزال في التفاعل التالي: 2Fe + 3Cu²⁺ → 3Cu + 2Fe³⁺','Cu²⁺ + 2e⁻ → Cu','Fe + 6e⁻ → 2Fe³⁺','Cu²⁺ → Cu + 2e⁻','Fe → 2Fe³⁺ + 6e⁻'],
+[8,'موازنة الأكسجين في نصف التفاعل التالي تتم بإضافة: SO₂ → SO₄²⁻ + 2e⁻','2H₂O إلى المتفاعلات','2H₂O إلى النواتج','4H⁺ إلى المتفاعلات','4H⁺ إلى النواتج'],
+[8,'موازنة الأكسجين في نصف التفاعل التالي تتم بإضافة: MnO₄⁻ + 5e⁻ → Mn²⁺','4H₂O إلى النواتج','4H₂O إلى المتفاعلات','8H⁺ إلى المتفاعلات','8H⁺ إلى النواتج'],
+[9,'العلم الذي يهتم بعمليات الأكسدة والاختزال التي تتحول خلالها الطاقة الكيميائية إلى كهربائية وبالعكس','الكيمياء الكهربائية','الكيمياء الحيوية','الكيمياء العضوية','الكيمياء غير العضوية'],
+[9,'القطب الذي يحدث عنده تفاعل الأكسدة في الخلايا الجلفانية','الأنود','المهبط','الكاثود','ألفا'],
+[9,'القطب الذي يحدث عنده تفاعل الاختزال في الخلايا الجلفانية','الكاثود','المصعد','الأنود','جاما'],
+[9,'تستعمل القنطرة الملحية ممرًا لتدفق … من جهة إلى أخرى','الأيونات','الذرات','الجزيئات','النيوترونات'],
+[9,'وظيفة القنطرة الملحية في الخلية الجلفانية هي','استمرار التفاعل','إيقاف التفاعل','المحافظة على سرعة التفاعل','محفز التفاعل'],
+[9,'الخلايا الجلفانية نوع من أنواع الخلايا','الكهروكيميائية','الكهروسالبية','الكهروحيوية','الكهرومغناطيسية'],
+[9,'الوحدة المستعملة في قياس جهد الخلية','الفولت','الجول','الأمبير','نيوتن'],
+[9,'القطب القياسي لجهد الاختزال','قطب الهيدروجين','قطب النيتروجين','قطب الأكسجين','قطب الصوديوم'],
+[9,'جهد قطب الهيدروجين القياسي يساوي','0 V','1 V','−1 V','2 V'],
+[9,'ما الرمز الصحيح للخلية الكهروكيميائية التالية؟ H₂ + Cu²⁺ → 2H⁺ + Cu','H₂ | H⁺ || Cu²⁺ | Cu','|| H₂ | H⁺ Cu²⁺ | Cu','|| H⁺ | H₂ Cu | Cu²⁺','H⁺ | H₂ || Cu | Cu²⁺'],
+[9,'جهد الخلية القياسي للتفاعل التالي، حيث جهد اختزال اليود +0.536 V وجهد اختزال الحديد −0.447 V: I₂ + Fe → Fe²⁺ + 2I⁻','+0.983 V','−0.983 V','+0.089 V','−0.089 V'],
+[9,'الجهد القياسي للخلية التالية، حيث جهد اختزال القصدير −0.1375 V وجهد اختزال النحاس +0.3419 V: Sn + Cu²⁺ → Sn²⁺ + Cu','+0.4794 V','−0.4794 V','+0.2044 V','−0.2044 V'],
+[9,'المعادلة الصحيحة لحساب جهد الخلية القياسي E° cell','E° cathode − E° anode','E° cathode + E° anode','E° anode − E° cathode','E° cathode ÷ E° anode'],
+[9,'خلية جلفانية أو أكثر في عبوة واحدة تنتج التيار الكهربائي','البطارية','الخلية الكهروسالبية','الخلية الكهروفيزيائية','الخلية الكهروحيوية'],
+[9,'الأنود في الخلية الجافة يتكون من حافظة','الخارصين','الكربون','الصوديوم','الكلور'],
+[9,'الكاثود في الخلية الجافة يتكون من عمود','الكربون','الخارصين','الصوديوم','الكلور'],
+[9,'أي البطاريات التالية تمتاز بخفة الوزن وطول العمر والجهد العالي؟','بطاريات الليثيوم','بطاريات الرصاص الحمضية','بطاريات الفضة','البطاريات القلوية'],
+[9,'يستخدم الليثيوم في صناعة بطاريات الهواتف النقالة لأنه','أخف فلز معروف','له أكبر جهد اختزال قياسي','أرخص العناصر المعروفة','أكثر العناصر توافرًا'],
+[9,'القطب السالب في خلايا الوقود هو','H₂','O₂','H⁺','OH⁻'],
+[9,'ما الفلز الذي يمكن استخلاصه من البوكسيت باستخدام التحليل الكهربائي؟','الألومنيوم','الخارصين','الذهب','الرصاص'],
+[9,'ما التفاعل المناسب للتآكل في الخلايا الجلفانية؟','الأكسدة والاختزال','الاستبدال','التكاثف','الإضافة'],
+[9,'عملية تغليف الحديد بالخارصين لحمايته من التأكسد تسمى','الجلفنة','التصبن','التكثف','الاختزال'],
+[9,'استخدام الطاقة الكهربائية لإحداث تفاعل كيميائي يسمى','التحليل الكهربائي','التحليل الحجمي','التحليل الوزني','التحليل النوعي'],
+[9,'تستخدم خلية داون في','التحليل الكهربائي لمصهور NaCl','التحليل الكهربائي لماء البحر','إنتاج الألومنيوم','الطلاء الكهربائي'],
+[9,'اسم الخلية التي تستخدم لتحضير الصوديوم من مصهور كلوريد الصوديوم','خلية داون','خلايا المركم الرصاصي','خلايا القلويات','خلايا الوقود']
+);
+F.push(
+[6,'السبيكة مثال على المحلول الصلب',1],
+[6,'المحلول فوق المشبع محلول ثابت',0,'الصحيح: غير ثابت'],
+[6,'المولالية من الخواص الجامعة للمحاليل',0,'الصحيح: ليست منها'],
+[6,'زيادة كمية المذيب تقلل تركيز المحلول',1],
+[6,'تزداد ذائبية الغاز في السائل بزيادة ضغطه الجزئي',1],
+[6,'يزداد الضغط البخاري بزيادة تركيز المحلول',0,'الصحيح: يقل'],
+[6,'الدم مثال على مخلوط غروي',1],
+[6,'المايونيز والحليب من المستحلبات',1],
+[6,'المخلوط الغروي يمكن فصله بالترويق',0,'الصحيح: المعلق'],
+[6,'الغيوم والضباب من نوع الهباء الجوي السائل',1],
+[6,'ثابت الانخفاض في درجة التجمد يعتمد على طبيعة المذاب',0,'الصحيح: طبيعة المذيب'],
+[7,'تحول الأحماض ورق تباع الشمس من الأزرق إلى الأحمر',1],
+[7,'تمتاز القواعد بأن لها طعمًا لاذعًا',0,'الصحيح: طعمًا مرًا'],
+[7,'الأمونيا NH₃ تنطبق على نموذج أرهينيوس للقواعد',0,'الصحيح: لا تنطبق'],
+[7,'الماء متردد حسب نموذج برونستد–لوري',1],
+[7,'حمض الكبريتيك حمض ثلاثي البروتونات',0,'الصحيح: ثنائي البروتون'],
+[7,'قاعدة لويس تعطي زوجًا من الإلكترونات',1],
+[7,'محلول قيمة pH له 9.5 محلول حمضي',0,'الصحيح: قاعدي'],
+[7,'المحلول المنظم يقاوم التغير في قيم pH',1],
+[7,'مجموع pH و pOH للمحلول عند 25 °C يساوي 14',1],
+[7,'أملاح الحمض القوي والقاعدة الضعيفة تنتج محاليل قاعدية',0,'الصحيح: حمضية'],
+[7,'ينتج عن تفاعل التعادل ملح وماء',1],
+[8,'الأكسدة هي فقدان ذرة المادة للإلكترونات',1],
+[8,'الاختزال هو فقدان ذرة المادة للإلكترونات',0,'الصحيح: اكتسابها'],
+[8,'العامل المؤكسد يحدث له اختزال',1],
+[8,'العامل المختزل يكسب إلكترونات',0,'الصحيح: يفقد إلكترونات'],
+[8,'اليود أقوى من الفلور كعامل مؤكسد',0,'الصحيح: الفلور أقوى'],
+[8,'عدد تأكسد الكلور في KClO₃ يساوي +5',1],
+[8,'عدد تأكسد الأكسجين في OF₂ يساوي −2',0,'الصحيح: +2'],
+[8,'عدد تأكسد النيتروجين في NH₄⁺ يساوي −3',1],
+[8,'عدد تأكسد الكروم في CrO₄²⁻ يساوي +3',0,'الصحيح: +6'],
+[8,'هيبوكلورات الصوديوم عامل مؤكسد يستخدم في إزالة البقع',1],
+[9,'تحدث الأكسدة عند الأنود في الخلية الجلفانية',1],
+[9,'يحدث الاختزال عند الأنود في الخلية الجلفانية',0,'الصحيح: عند الكاثود'],
+[9,'تتدفق الأيونات عبر القنطرة الملحية',1],
+[9,'يقاس جهد الخلية بوحدة الأمبير',0,'الصحيح: الفولت'],
+[9,'جهد قطب الهيدروجين القياسي يساوي صفرًا',1],
+[9,'الكاثود في الخلية الجافة عمود من الخارصين',0,'الصحيح: من الكربون'],
+[9,'القطب السالب في خلية الوقود هو الهيدروجين H₂',1],
+[9,'تستخدم خلية داون في إنتاج الألومنيوم',0,'الصحيح: في تحضير الصوديوم من مصهور NaCl'],
+[9,'الجلفنة هي تغليف الحديد بالخارصين لحمايته',1],
+[9,'التحليل الكهربائي يستخدم الطاقة الكهربائية لإحداث تفاعل كيميائي',1]
+);
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#ff8fb1','#7be0ff','#c5f277','#ffd166','#d9b8ff','#ffffff'],MAXP=6;
-const ltr=o=>`<bdi${/[ء-ي]/.test(o)?'':' dir="ltr"'}>${esc(o)}</bdi>`;
+// نص مختلط: المعادلات والأرقام تُعرض من اليسار لليمين
+const RUN=/[(]?[+−]?[A-Za-z0-9|][^\u0600-\u06FF؟:…]*[^\s\u0600-\u06FF؟:….,(–]|[+−]?[A-Za-z0-9]/g;
+const rich=o=>{let h='',k=0;for(const m of String(o).matchAll(RUN)){h+=esc(o.slice(k,m.index))+`<bdi dir="ltr"${/[→⇌]/.test(m[0])&&m.index>8?' class="eq"':''}>${esc(m[0])}</bdi>`;k=m.index+m[0].length}return h+esc(o.slice(k))};
+const ltr=o=>/[ء-ي]/.test(o)?`<bdi>${rich(o)}</bdi>`:`<bdi dir="ltr">${esc(o)}</bdi>`;
+const SUB=[['علوم الأرض والفضاء',[0,1,2,3,4,5]],['الكيمياء',[6,7,8,9]]];
 const rnd=()=>Math.random().toString(36).slice(2,10);
 
 /* ---------- الأسئلة: نفس البذرة = نفس الأسئلة ونفس ترتيب الخيارات ---------- */
@@ -318,23 +499,24 @@ const POOL=[];
 for(const [ch,k,it] of G){const all=[...new Set(it.map(x=>x[1]))];for(const [d,a] of it)POOL.push({ch,k,q:d,a,w:all.filter(x=>x!==a)})}
 for(const [ch,q,a,...w] of M)POOL.push({ch,k:'اختر الإجابة الصحيحة',q,a,w});
 for(const [ch,q,t,fix] of F)POOL.push({ch,k:'صح أم خطأ؟',q,tf:1,a:t?'صح':'خطأ',fix});
-function build(g){const r=rng(g.seed),p=shuf(POOL.filter(x=>g.chs.includes(x.ch)),r).slice(0,g.n);
+const pool=g=>POOL.filter(x=>g.chs.includes(x.ch)&&(g.k===0||(g.k===2)===!!x.tf));
+function build(g){const r=rng(g.seed),p=shuf(pool(g),r).slice(0,g.n);
  return p.map(x=>{const o=x.tf?['صح','خطأ']:shuf([x.a,...shuf(x.w,r).slice(0,3)],r);return{...x,o,c:o.indexOf(x.a)}})}
 
 /* ---------- الحالة: كل لاعب ينشر حالته كاملة فقط ---------- */
 let S=null,players={},net=null,Q=[],i=0,phase='home',t0=0,timers=[],skipped=new Set(),left=null,revAll=false,waitFrom=0;
-let set={chs:[0,1,2,3,4,5],n:15,lim:20};
+let set={sub:0,chs:SUB[0][1],k:0,n:40,lim:20};let fin={},moved={};
 const later=(f,ms)=>timers.push(setTimeout(f,ms)),clear=()=>{timers.forEach(clearTimeout);timers=[];clearInterval(tick);tick=0};let tick=0;
 const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const save=()=>{store.set('ardh',S);try{window.claude?.hot?.snapshot?.(()=>({S}))}catch{}};
-const push=()=>{S.v++;players[S.id]={s:S,on:true};save();net?.send(S)};
+const save=()=>{store.set('ardh2',S);try{window.claude?.hot?.snapshot?.(()=>({S}))}catch{}};
+const push=()=>{S.v++;players[S.id]={s:S,on:true};track();save();net?.send(S)};
 const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
-const show=id=>{for(const x of['home','lobby','count','play','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';phase=id;scrollTo(0,0)};
+const show=id=>{for(const x of['home','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';phase=id;scrollTo(0,0)};
 const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 function valid(s){ // بيانات اللاعبين الآخرين غير موثوقة: تحقق قبل الاستخدام
  if(!s||typeof s!=='object'||typeof s.id!=='string'||s.id.length>12||typeof s.name!=='string'||!num(s.v,0,1e9)||!Array.isArray(s.a)||s.a.length>60)return false;
  if(!s.a.every(x=>Array.isArray(x)&&num(x[0],-1,3)&&num(x[1],0,60000)))return false;
- const g=s.g;return !g||(num(g.seed,0,4294967296)&&num(g.n,1,60)&&num(g.lim,5,60)&&typeof g.id==='string'&&Array.isArray(g.chs)&&g.chs.length>0&&g.chs.every(c=>num(c,0,5))&&Array.isArray(g.roster)&&g.roster.length<=MAXP&&g.roster.every(p=>typeof p==='string'))}
+ const g=s.g;return !g||(num(g.seed,0,4294967296)&&num(g.n,1,60)&&num(g.lim,5,60)&&typeof g.id==='string'&&Array.isArray(g.chs)&&g.chs.length>0&&g.chs.every(c=>num(c,0,9))&&num(g.k,0,2)&&Array.isArray(g.roster)&&g.roster.length<=MAXP&&g.roster.every(p=>typeof p==='string'))}
 function onPeer(s,on){ // يستدعيها الناقل
  if(!S||!valid(s)||s.code!==S.code||s.id===S.id)return;
  const p=players[s.id];if(p&&p.s.v>s.v&&on){p.on=true;return sync()}
@@ -342,14 +524,15 @@ function onPeer(s,on){ // يستدعيها الناقل
  players[s.id]={s:{...s,name:s.name.slice(0,14)||'لاعب'},on};sync()}
 function onGone(id){if(players[id]&&id!==S?.id){players[id].on=false;sync()}}
 const host=()=>Object.values(players).find(p=>p.s.host);
-const roster=()=>S.g.roster.map(id=>players[id]?.s).filter(Boolean);
-const ans=s=>s.g?.id===S.g.id||s.gid===S.g.id?s.a:[];
+const roster=()=>S.g.roster.map(id=>fin[id]).filter(Boolean);
+// يحفظ آخر إجابات كل لاعب في هذه الجولة حتى لو طلع بعدها
+function track(){if(S?.g)for(const id of S.g.roster){const s=players[id]?.s;if(!s||s.gid!==S.g.id)continue;if(!fin[id]||s.a.length>fin[id].a.length)moved[id]=Date.now();if(!fin[id]||s.a.length>=fin[id].a.length)fin[id]={id,name:s.name,a:s.a}}}
 const colr=id=>{const r=S.g?.roster||[],k=[...r,...Object.keys(players).filter(x=>!r.includes(x)).sort()].indexOf(id);return COL[Math.max(0,k)%COL.length]};
 function sync(){
- if(!S)return;const h=host();
- if(!S.host&&h?.s.g&&h.s.g.id!==S.gid&&(phase==='lobby'||phase==='end')&&h.s.g.roster.includes(S.id))return begin(h.s.g);
+ if(!S)return;track();const h=host();
+ if(!S.host&&h?.s.g&&h.s.g.id!==S.gid&&(phase==='lobby'||phase==='end'||phase==='wait')&&h.s.g.roster.includes(S.id))return begin(h.s.g);
  if(phase==='lobby')lobby();
- if(phase==='play'){drills();check()}
+ if(phase==='play')drills();if(phase==='wait')waiting();
  if(phase==='end')results()}
 
 /* ---------- الناقل: داخل Claude عبر room، وخارجه عبر MQTT ---------- */
@@ -367,7 +550,7 @@ async function roomNet(){
 const BROKERS=window.BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const te=new TextEncoder,td=new TextDecoder;
 function mqttNet(){ // عميل MQTT 3.1.1 صغير، يتصل بعدة خوادم معًا احتياطًا
- const base='ardh-fada-tahaddi-7k3q/'+S.code+'/',me=base+S.id,alive={};let closed=false,last=S;
+ const base='ardh-fada-tahaddi-7k3q/v2/'+S.code+'/',me=base+S.id,alive={};let closed=false,last=S;
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
  const pkt=(t,b)=>{let n=b.length,l=[];do{let d=n%128;n=Math.floor(n/128);l.push(n?d|128:d)}while(n);return new Uint8Array([t,...l,...b])};
  const pub=(ws,v)=>ws.readyState===1&&ws.ok&&ws.send(pkt(0x31,[...str(me),...(v?te.encode(JSON.stringify(v)):[])]));
@@ -405,7 +588,7 @@ async function enter(code,h){
   if(!S)return;if(!ok){quit();return say('ما لقينا غرفة بالكود '+code+'. تأكد إن خويك فاتح الغرفة.')}
   if(Object.values(players).filter(p=>p.on).length>MAXP){quit();return say('الغرفة ممتلئة.')}
   say('');if(phase==='home')show('lobby');sync()},250)}
-function quit(){clear();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');show('home')}
+function quit(){clear();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');show('home')}
 
 /* ---------- الغرفة ---------- */
 const plist=()=>Object.values(players).filter(p=>p.on).map(p=>p.s).sort((a,b)=>b.host-a.host||(a.id<b.id?-1:1));
@@ -413,58 +596,57 @@ function lobby(){
  const solo=S.solo,ps=plist(),h=host();$('cbox').hidden=$('pwrap').hidden=!!solo;$('lcode').textContent=S.code;
  $('plist').innerHTML=ps.map(s=>`<li><span class="dot" style="background:${colr(s.id)}"></span>${esc(s.name)}${s.id===S.id?' (أنت)':''}${s.host?'<span class="tag" style="margin-inline-start:auto">صاحب الغرفة</span>':''}</li>`).join('');
  $('settings').style.display=S.host?'grid':'none';$('start').hidden=!S.host;$('start').disabled=!solo&&ps.length<2;
- const avail=POOL.filter(x=>set.chs.includes(x.ch)).length;
- $('lnote').textContent=S.host?(solo?'':ps.length<2?'بانتظار خويك يدخل بالكود.':'الكل جاهز.')+' '+avail+' سؤال متاح في الفصول المختارة.':h&&h.on?'بانتظار '+h.s.name+' يبدأ الجولة.':'صاحب الغرفة غير متصل الآن.'}
+ const avail=pool(set).length;
+ $('lnote').textContent=S.host?(solo?'':ps.length<2?'بانتظار خويك يدخل بالكود.':'الكل جاهز.')+(avail<set.n?' المتاح في اختيارك '+avail+' سؤال فقط، فالاختبار بيكون '+avail+'.':' الاختبار '+set.n+' سؤال من أصل '+avail+'.'):h&&h.on?'بانتظار '+h.s.name+' يبدأ الجولة.':'صاحب الغرفة غير متصل الآن.'}
 function chips(id,list,on,pick){$(id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');
  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.v);opts();if(S)lobby()}}
 function opts(){
- chips('chs',CH.map((t,k)=>[k,t]),v=>set.chs.includes(v),v=>{const c=set.chs.includes(v)?set.chs.filter(x=>x!==v):[...set.chs,v].sort();if(c.length)set={...set,chs:c}});
- chips('cnt',[10,15,20,30].map(v=>[v,v]),v=>set.n===v,v=>set={...set,n:v});
- chips('lim',[15,20,30].map(v=>[v,v+' ثانية']),v=>set.lim===v,v=>set={...set,lim:v})}
+ chips('sub',SUB.map((x,k)=>[k,x[0]]),v=>set.sub===v,v=>set={...set,sub:v,chs:SUB[v][1]});
+ chips('chs',SUB[set.sub][1].map(k=>[k,CH[k]]),v=>set.chs.includes(v),v=>{const c=set.chs.includes(v)?set.chs.filter(x=>x!==v):[...set.chs,v].sort((a,b)=>a-b);if(c.length)set={...set,chs:c}});
+ chips('kind',[[0,'الكل'],[1,'اختياري فقط'],[2,'صح وخطأ فقط']],v=>set.k===v,v=>set={...set,k:v});
+ chips('cnt',[40,35,30,25,20,15,10,5].map(v=>[v,v]),v=>set.n===v,v=>set={...set,n:v});
+ chips('lim',[15,20,30,45].map(v=>[v,v+' ثانية']),v=>set.lim===v,v=>set={...set,lim:v})}
 function start(){if(!S.host)return;
- const g={id:rnd(),seed:Math.floor(Math.random()*4294967296),chs:set.chs,n:Math.min(set.n,POOL.filter(x=>set.chs.includes(x.ch)).length),lim:set.lim,roster:plist().slice(0,MAXP).map(s=>s.id)};
+ const g={id:rnd(),seed:Math.floor(Math.random()*4294967296),chs:set.chs,k:set.k,n:Math.min(set.n,pool(set).length),lim:set.lim,roster:plist().slice(0,MAXP).map(s=>s.id)};
  S.g=g;begin(g)}
 
 /* ---------- الجولة ---------- */
 function begin(g,resume){
- clear();skipped.clear();say('');S.g=S.host?g:null;S.gid=g.id;if(!resume){S.a=[];push()}
- S.g=g;Q=build(g);i=S.a.length;
+ clear();skipped.clear();fin={};moved={};say('');S.g=S.host?g:null;S.gid=g.id;if(!resume){S.a=[];push()}
+ S.g=g;track();Q=build(g);i=S.a.length;$('layers').className=g.chs[0]>5?'chem':'';$('drills').innerHTML='';
  if(i>=g.n)return finish();
  show('count');$('cinfo').textContent=g.n+' سؤال، '+g.lim+' ثانية لكل سؤال';let c=3;$('cn').textContent=c;
  tick=setInterval(()=>{if(--c)$('cn').textContent=c;else{clear();show('play');ask()}},1000)}
 const pts=(q,x,lim)=>x&&x[0]===q.c?100+Math.round(50*Math.max(0,1-x[1]/(lim*1000))):0;
-function stats(s){const a=ans(s).slice(0,Q.length);let p=0,ok=0,t=0;a.forEach((x,k)=>{const v=pts(Q[k],x,S.g.lim);p+=v;if(v){ok++;t+=x[1]}});return{s,p,ok,avg:ok?t/ok/1000:null,n:a.length}}
-function drills(upto=i){
- const rs=roster(),max=S.g.n*150;
+function stats(s){const a=s.a.slice(0,Q.length);let p=0,ok=0,t=0;a.forEach((x,k)=>{const v=pts(Q[k],x,S.g.lim);p+=v;if(v){ok++;t+=x[1]}});return{s,p,ok,avg:ok?t/ok/1000:null,n:a.length}}
+function drills(){ // التقدم فقط، بدون نقاط
  $('drills').innerHTML||=S.g.roster.map((id,k)=>`<div class="drill" id="d${k}"><b></b></div>`).join('');
- S.g.roster.forEach((id,k)=>{const d=$('d'+k),s=players[id]?.s;if(!d||!s)return;let p=0;ans(s).slice(0,upto).forEach((x,j)=>p+=pts(Q[j],x,S.g.lim));
-  const f=Math.min(100,p/max*100);d.className='drill'+(k%2?' low':'')+(f>60?' end':'');d.style.insetInlineStart=`min(${f}%,calc(100% - 3px))`;d.style.background=d.firstChild.style.background=COL[k];d.firstChild.textContent=s.name+' '+p})}
-let answered=false,revealed=false;
+ S.g.roster.forEach((id,k)=>{const d=$('d'+k),n=fin[id]?.a.length||0;if(!d)return;const f=Math.min(100,n/S.g.n*100);
+  d.className='drill'+(k%2?' low':'')+(f>60?' end':'');d.style.insetInlineStart=`min(${f}%,calc(100% - 3px))`;d.style.background=d.firstChild.style.background=COL[k];d.firstChild.textContent=(fin[id]?.name||players[id]?.s.name||'لاعب')+' '+n})}
+let answered=false;
 function ask(){
- clear();const q=Q[i],g=S.g;answered=revealed=false;$('skip').hidden=true;if(i===0)$('drills').innerHTML='';drills();
- $('qn').textContent=`سؤال ${i+1} من ${g.n}`;$('qc').textContent=CH[q.ch];$('qk').textContent=q.k;$('qt').textContent=q.q;$('who').textContent='';
+ clear();const q=Q[i],g=S.g;answered=false;drills();
+ $('qn').textContent=`سؤال ${i+1} من ${g.n}`;$('qc').textContent=CH[q.ch];$('qk').textContent=q.k;$('qt').innerHTML=rich(q.q);
  $('opts').innerHTML=q.o.map((o,k)=>`<button data-k="${k}">${ltr(o)}</button>`).join('');
- t0=Date.now();const bar=$('time').firstElementChild;
- tick=setInterval(()=>{const e=Date.now()-t0;if(!answered){bar.style.width=Math.max(0,100-e/g.lim/10)+'%';if(e>=g.lim*1000)reply(-1)}else check()},100)}
+ t0=Date.now();const bar=$('time').firstElementChild;bar.style.width='100%';
+ tick=setInterval(()=>{const e=Date.now()-t0;bar.style.width=Math.max(0,100-e/g.lim/10)+'%';if(e>=g.lim*1000)reply(-1)},100)}
 function reply(k){
- if(answered||phase!=='play')return;answered=true;waitFrom=Date.now();
- S.a=[...S.a,[k,Math.min(S.g.lim*1000,Date.now()-t0)]];push();
- [...$('opts').children].forEach((b,j)=>{b.disabled=true;b.classList.toggle('pick',j===k)});check()}
-function check(){
- if(phase!=='play'||!answered||revealed)return;
- const wait=S.g.roster.filter(id=>id!==S.id&&!skipped.has(id)&&(!players[id]||ans(players[id].s).length<=i));
- if(!wait.length)return reveal();
- const names=wait.map(id=>players[id]?.s.name||'لاعب').join(' و');const t='بانتظار '+names+'…';if($('who').textContent!==t)$('who').textContent=t;
- const off=wait.every(id=>!players[id]?.on),w=Date.now()-waitFrom;
- if((off&&w>5000)||w>(S.g.lim+12)*1000){$('skip').hidden=false;$('skip').textContent='كمّل بدون '+names;$('skip').onclick=()=>{wait.forEach(x=>skipped.add(x));check()}}else $('skip').hidden=true}
-function reveal(){
- revealed=true;clear();$('skip').hidden=true;const q=Q[i],mine=S.a[i];
- [...$('opts').children].forEach((b,j)=>{b.classList.remove('pick');if(j===q.c)b.classList.add('ok');else if(j===mine[0])b.classList.add('no')});
- $('who').innerHTML=roster().map(s=>{const x=ans(s)[i],good=x&&x[0]===q.c;return`<div><span class="dot" style="background:${colr(s.id)}"></span>${esc(s.name)}: ${!x||x[0]<0?'ما جاوب':(good?'صح':'خطأ')+' في '+(x[1]/1000).toFixed(1)+' ث'}${good?' <b>+'+pts(q,x,S.g.lim)+'</b>':''}</div>`}).join('')+(q.fix?`<div>${esc(q.fix)}</div>`:'');
- drills(i+1);later(()=>{i++;i>=S.g.n?finish():ask()},q.fix||mine[0]!==q.c?4200:2800)}
+ if(answered||phase!=='play')return;answered=true;clear();
+ S.a=[...S.a,[k,Math.min(S.g.lim*1000,Date.now()-t0)]];push();drills();
+ [...$('opts').children].forEach((b,j)=>{b.disabled=true;b.classList.toggle('pick',j===k)});
+ later(()=>{i++;i>=S.g.n?finish():ask()},350)}
+
+/* ---------- انتظار البقية ---------- */
+const pending=()=>S.g.roster.filter(id=>!skipped.has(id)&&(fin[id]?.a.length||0)<S.g.n);
+function finish(){clear();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
+function waiting(){
+ if(phase!=='wait')return;const w=pending();if(!w.length)return finish();
+ const nm=id=>fin[id]?.name||players[id]?.s.name||'لاعب',now=Date.now();
+ $('wl').innerHTML=S.g.roster.map(id=>{const n=fin[id]?.a.length||0;return`<li><span class="dot" style="background:${colr(id)}"></span><span>${esc(nm(id))}</span><span style="margin-inline-start:auto">${n>=S.g.n?'خلّص':n+' من '+S.g.n}</span></li>`}).join('');
+ const stuck=w.every(id=>now-(moved[id]??=now)>(players[id]?.on?S.g.lim+12:6)*1000);
+ $('skip').hidden=!stuck;$('skip').textContent='اعرض النتيجة بدون انتظار '+w.map(nm).join(' و')}
 
 /* ---------- النتيجة ---------- */
-function finish(){clear();show('end');results()}
 function results(){
  const r=roster().map(stats).sort((a,b)=>b.p-a.p),solo=r.length<2,w=r[0],tie=!solo&&r[1].p===w.p;
  const best=Math.max(...r.map(x=>x.ok)),ts=r.filter(x=>x.avg!=null).map(x=>x.avg),fast=Math.min(...ts);
@@ -473,10 +655,10 @@ function results(){
  $('tab').innerHTML=r.map(x=>`<div class="res"><header><span class="dot" style="background:${colr(x.s.id)}"></span><span>${esc(x.s.name)}</span><span class="big">${x.p}</span></header>
  <div class="three"><span><b>${x.ok} من ${S.g.n}</b>إجابة صحيحة</span><span><b>${Math.round(x.ok/S.g.n*100)}%</b>الدقة</span><span><b>${x.avg==null?'لا يوجد':x.avg.toFixed(1)+' ث'}</b>متوسط السرعة</span></div>
  ${solo?'':`<div class="row" style="justify-content:start">${x.ok===best&&best?'<span class="tag" style="flex:none">الأدق</span>':''}${x.avg!=null&&x.avg===fast?'<span class="tag" style="flex:none">الأسرع</span>':''}${x.n<S.g.n?'<span class="note">ما كمّل الجولة</span>':''}</div>`}</div>`).join('');
- $('again').hidden=!S.host;$('enote').textContent=S.host?'السرعة محسوبة من إجاباتك الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.';
+ $('again').hidden=!S.host;$('enote').textContent=S.host?'السرعة محسوبة من الإجابات الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.';
  $('rw').setAttribute('aria-pressed',!revAll);$('ra').setAttribute('aria-pressed',revAll);
- const l=Q.map((q,k)=>[q,S.a[k]]).filter(([q,x])=>revAll||!x||x[0]!==q.c);
- $('rev').innerHTML=l.map(([q,x])=>`<li>${esc(q.k)} ${esc(q.q)}<div class="a">الصحيح: ${ltr(q.a)}${q.fix?' ('+esc(q.fix)+')':''}</div>${x&&x[0]===q.c?'':`<div class="m">إجابتك: ${x&&x[0]>=0?ltr(q.o[x[0]]):'ما جاوبت'}</div>`}</li>`).join('')||'<li>ولا غلطة. كل إجاباتك صحيحة.</li>'}
+ const l=Q.map((q,k)=>[q,S.a[k],k]).filter(([q,x])=>revAll||!x||x[0]!==q.c);
+ $('rev').innerHTML=l.map(([q,x,k])=>`<li><span class="note">${k+1}. ${esc(q.k)}</span><div>${rich(q.q)}</div><div class="a">الصحيح: ${ltr(q.a)}${q.fix?' ('+rich(q.fix)+')':''}</div>${x&&x[0]===q.c?'':`<div class="m">إجابتك: ${x&&x[0]>=0?ltr(q.o[x[0]]):'ما جاوبت'}</div>`}${solo?'':r.filter(z=>z.s.id!==S.id).map(z=>{const y=z.s.a[k];return`<div class="${y&&y[0]===q.c?'a':'m'}">${esc(z.s.name)}: ${y&&y[0]>=0?ltr(q.o[y[0]]??''):'ما جاوب'}</div>`}).join('')}</li>`).join('')||'<li>ولا غلطة. كل إجاباتك صحيحة.</li>'}
 
 /* ---------- الأزرار والاستئناف ---------- */
 $('create').onclick=()=>{if(!needName())enter(String(1000+Math.floor(Math.random()*9000)),true)};
@@ -484,10 +666,11 @@ $('join').onclick=()=>{const c=digits($('code').value);if(needName())return;if(c
 $('code').oninput=e=>e.target.value=digits(e.target.value);$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 $('solo').onclick=()=>{S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};say('');show('lobby');lobby()};
 $('start').onclick=start;$('again').onclick=()=>{clear();show('lobby');lobby()};
+$('skip').onclick=()=>{pending().forEach(x=>skipped.add(x));finish()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)reply(+b.dataset.k)};
 $('copy').onclick=async e=>{const web=!inClaude()&&location.protocol.startsWith('http'),t=web?location.href.split('#')[0]+'#'+S.code:S.code;try{await navigator.clipboard.writeText(t);e.target.textContent='تم النسخ'}catch{e.target.textContent='انسخه يدويًا: '+S.code}setTimeout(()=>$('copy').textContent=web?'انسخ رابط الغرفة':'انسخ الكود',2000)};
 if(!inClaude()&&location.protocol.startsWith('http'))$('copy').textContent='انسخ رابط الغرفة';
-$('leave1').onclick=$('leave3').onclick=quit;
+$('leave1').onclick=$('leave3').onclick=$('leave4').onclick=quit;
 $('leave2').onclick=e=>{const b=e.target;if(b.dataset.s){delete b.dataset.s;b.textContent='انسحب';return quit()}b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للانسحاب';setTimeout(()=>{delete b.dataset.s;b.textContent='انسحب'},3000)};
 $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;results()};
 try{$('name').value=localStorage.getItem('ardh-name')||''}catch{}
@@ -497,5 +680,5 @@ async function resume(old){
  if(!old||!valid(old)||S)return;S=old;players={[S.id]:{s:S,on:true}};
  if(!S.solo){say('نرجعك للغرفة…');try{await connect()}catch{net=null;S=null;return say('ما قدرنا نرجعك للغرفة. ادخل بالكود من جديد.')}say('')}
  push();if(S.gid&&S.g)begin(S.g,true);else{show('lobby');lobby()}}
-if(window.claude?.hot?.ready)window.claude.hot.ready(d=>resume(d?.S||store.get('ardh')));else resume(store.get('ardh'));
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>resume(d?.S||store.get('ardh2')));else resume(store.get('ardh2'));
 }</script></body></html>
