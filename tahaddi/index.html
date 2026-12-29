@@ -38,7 +38,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 #tl li{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:8px 16px;font-size:18px}#tl li b{width:22px;color:var(--inner)}#tl li .big{margin-inline-start:auto;font-size:26px}#tl li.me{background:var(--inner);color:var(--dark)}#tl li.me b{color:var(--dark)}#tn{font-weight:600;font-size:15px}
 #hi{font-weight:600;font-size:18px}.hi{display:flex;align-items:center;justify-content:space-between;gap:10px}.hi button{padding-inline:0}
 #earth svg{position:absolute;top:0;left:50%;width:max(100%,760px);transform:translateX(-50%);height:auto}
-.or{display:flex;gap:10px}#code{letter-spacing:.3em;text-align:center;font-size:22px;direction:ltr}
+#stu{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--inner);color:var(--dark);font-weight:600;text-decoration:none}.or{display:flex;gap:10px}#code{letter-spacing:.3em;text-align:center;font-size:22px;direction:ltr}
 .or button{flex:none;padding-inline:26px}
 </style>
 
@@ -52,6 +52,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 <button class="go" id="create">أنشئ غرفة</button>
 <div class="lab"><label for="code">معك كود؟</label><div class="or"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="join">ادخل</button></div></div>
 <div class="row"><button id="solo">تدرّب لوحدك</button><button id="bopen">أخطائي <span class="tag" id="bn">0</span></button></div>
+<a id="stu" href="study.html">ملفات المذاكرة</a>
 </section>
 <section id="bad" hidden><h1>مجلد أخطائي</h1><p class="note" id="bnote"></p><div class="chips" id="bsub"></div><button class="go" id="bgo"></button><ul id="bl"></ul><button class="quiet" id="bback">الصفحة الرئيسية</button></section>
 <style>
@@ -1178,7 +1179,7 @@ $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;re
 function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop();$('bn').textContent=bads().length;if(!inClaude()&&topAt&&Date.now()-topAt>20000)syncTop()}
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('name').value.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return say('اكتب اسمك أول.');say('');ME.name=n;keepMe();hello()};
 $('ren').onclick=()=>{$('name').value=ME.name;show('name1');$('name').focus()};
-hello();if(!inClaude())startBoard();
+$('stu').hidden=inClaude();hello();if(!inClaude())startBoard();
 opts();{const c=location.hash.slice(1);if(/^\d{4}$/.test(c))$('code').value=c}
 async function resume(old){
  if(!old||!valid(old)||S)return;S=old;players={[S.id]:{s:S,on:true}};

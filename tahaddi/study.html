@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملفات المذاكرة</title>
+<meta name="description" content="ملفات مذاكرة تفاعلية لثالث ثانوي: أخفِ الإجابات وجاوب بنفسك.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#0b5563;--deep:#073b46;--soft:#c9e4e6;--in:#fff1b8;--gold:#ffb703;--dark:#062b33;--ok:#1f9d4d;--no:#d3371c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:#fff;font:16px/1.6 "Readex Pro",Tahoma,sans-serif}
+h1,h2{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.15;margin:0}h1{font-size:clamp(34px,9vw,48px)}h2{font-size:25px;color:var(--in)}p{margin:0}
+button,input,a.b{font:inherit;font-weight:600;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:var(--deep);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.go{background:var(--gold);color:var(--dark)}button:disabled{opacity:.45}:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.soft{color:var(--soft);font-size:15px}
+#list{max-width:640px;margin:auto;padding:20px 16px 48px;display:grid;gap:14px}
+.f{width:100%;display:grid;gap:8px;text-align:start;padding:14px 16px;border-radius:16px;justify-content:stretch}.f b{font-size:18px}.f i{display:block;height:8px;border-radius:4px;background:var(--sky);overflow:hidden}.f i u{display:block;height:100%;background:var(--gold)}
+#bar{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px 10px;display:grid;gap:8px;box-shadow:0 2px 10px #0005}
+#bar div{display:flex;gap:6px;align-items:center}#bar button{background:var(--sky);padding:6px 12px}#bar button[aria-pressed=true]{background:var(--in);color:var(--dark)}#ti{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sc{margin-inline-start:auto;font-size:14px;white-space:nowrap}
+#wrap{overflow-x:auto;padding:10px 0 45vh;-webkit-overflow-scrolling:touch}
+#pages{margin:auto;display:grid;gap:12px}
+.pg{position:relative;background:#fff;direction:ltr;overflow:hidden}.pg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sl{position:absolute;padding:0;min-height:0;border-radius:3px;border:1.5px dashed #0b7285;background:#0b728522;display:block}
+.sl::after{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,34px);height:max(100%,26px);transform:translate(-50%,-50%)}
+.sl.cur{outline:3px solid var(--gold);z-index:2}
+.sl.s1,.sl.s0,.sl.s2,.cor{border:0;background-color:transparent;background-repeat:no-repeat}.sl.s1{box-shadow:0 0 0 2px var(--ok)}.sl.s0{box-shadow:0 0 0 2px var(--no)}.sl.s2{box-shadow:0 0 0 1.5px #0b728566}
+.cor{position:absolute;pointer-events:none}
+.op{position:absolute;padding:0;min-height:0;border-radius:4px;background:none;border:1px dashed #0b728566}.op.ok{background:#1f9d4d33;border:2px solid var(--ok)}.op.no{background:#d3371c2b;border:2px solid var(--no)}
+.nt{position:absolute;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--gold);color:var(--dark);font-size:14px;line-height:1;z-index:3}
+.all .op:not(.ok),.all .sl{border-color:transparent;background-color:transparent;pointer-events:none;box-shadow:none}
+#sh{position:fixed;inset:auto 0 0;z-index:9;background:var(--deep);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #0008;padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:62vh;overflow:auto}
+#sh>div{max-width:600px;margin:auto;display:grid;gap:12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+#sh button:not(.go):not(.soft){background:var(--sky)}#sh input{background:#fff;color:var(--dark);width:100%;cursor:text;justify-content:start}.big{font-size:24px;min-height:58px}
+.crop{background-color:#fff;border-radius:10px;overflow:hidden;position:relative;direction:ltr;margin:auto;max-width:100%}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.nums button{background:var(--sky)}
+#sh .note{background:var(--in);color:var(--dark);border-radius:10px;padding:10px 12px;font-size:15px}.v{font-weight:600;font-size:18px}.v.ok{color:#a9f0b5}.v.no{color:#ffc2b3}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<main id="list"><a class="b" href="./" style="justify-self:start">رجوع للموقع</a><h1>ملفات المذاكرة</h1><p class="soft">نفس الملفات، والإجابات مخفية. اضغط على أي فراغ وجاوب، أو اختر الإجابة من الخيارات. وتقدر تظهر الإجابات كلها متى ما تبي.</p><div id="fs" style="display:grid;gap:14px"><p id="ld">جارٍ التحميل…</p></div></main>
+<div id="view" hidden>
+<div id="bar"><div><button id="bk">رجوع</button><span id="ti"></span><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></div>
+<div><button id="hid" aria-pressed="true">إخفاء الإجابات</button><button id="shw" aria-pressed="false">إظهارها</button><span id="sc"></span></div></div>
+<div id="wrap"><div id="pages"></div><div style="text-align:center;padding:16px;direction:rtl"><button id="rs">امسح إجاباتي وابدأ من جديد</button></div></div></div>
+<div id="sh" hidden role="dialog" aria-label="جاوب السؤال"><div id="sb"></div></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='ardh-study';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch{}};
+let D=[],F=null,all=false,cur=null,zoom=1,io;
+const st=f=>ST[f.id]??={},key=(p,k)=>p+'-'+k,total=f=>f.p.reduce((s,p)=>s+p.s.length,0);
+const score=f=>{const v=Object.values(ST[f.id]||{});return[v.length,v.filter(x=>x.s===1).length]};
+const url=(p,q)=>`study/${F.id}${p+1}${q?'q':''}.webp`;
+function list(){
+ const g={};for(const f of D)(g[f.sub]??=[]).push(f);
+ $('fs').innerHTML=Object.entries(g).map(([s,l])=>`<h2>${esc(s)}</h2>`+l.map(f=>{const[n,o]=score(f),t=total(f);return`<button class="f" data-f="${f.id}"><b>${esc(f.t)}</b><i><u style="width:${n/t*100}%"></u></i><span class="soft">${n?`جاوبت ${n} من ${t}، منها ${o} صح`:`${t} سؤال وفراغ، ${f.p.length===1?'صفحة وحدة':f.p.length===2?'صفحتان':f.p.length+(f.p.length>10?' صفحة':' صفحات')}`}</span></button>`}).join('')).join('')}
+const pc=(b,P)=>`left:${b[0]/P.w*100}%;top:${b[1]/P.h*100}%;width:${(b[2]-b[0])/P.w*100}%;height:${(b[3]-b[1])/P.h*100}%`;
+const pad=(b,m)=>[b[0]-m,b[1]-m,b[2]+m,b[3]+m];
+const crop=(b,P,p)=>{const w=b[2]-b[0],h=b[3]-b[1];return`background-image:url(${url(p)});background-size:${P.w/w*100}% ${P.h/h*100}%;background-position:${b[0]/(P.w-w)*100}% ${b[1]/(P.h-h)*100}%`};
+function layer(p){ // يرسم أماكن الإجابات فوق الصفحة
+ const P=F.p[p],S=st(F);return P.s.map((s,k)=>{const a=S[key(p,k)],d=`data-p="${p}" data-k="${k}"`;let h='';
+  if(s.k==='m')h=s.r.map((b,o)=>{const c=all?(o===s.a?'ok':''):a?(o===s.a?'ok':o===a.v?'no':''):'';return`<button class="op ${c}" ${d} data-o="${o}" style="${pc(b,P)}" aria-label="خيار ${o+1}"></button>`}).join('');
+  else{h=s.r.map((b,j)=>{const m=s.k==='t'?1.5:2.5,q=pad(b,m);return`<button class="sl ${a?'s'+a.s:''}" ${d} style="${pc(q,P)};${a&&!all?crop(q,P,p):''}" aria-label="${a?'إجابة مكشوفة':'فراغ، اضغط للإجابة'}" ${j?'tabindex="-1"':''}></button>`}).join('');
+   if(a&&!all&&s.x)h+=s.x.map(b=>`<span class="cor" style="${pc(b,P)};${crop(b,P,p)}"></span>`).join('')}
+  if(s.c&&(a||all)){const b=s.k==='m'?s.r[s.a]:s.r[0];h+=`<button class="nt" ${d} data-n="1" style="left:calc(${b[2]/P.w*100}% - 8px);top:calc(${b[1]/P.h*100}% - 10px)" aria-label="تنبيه على الإجابة">!</button>`}
+  return h}).join('')}
+const redraw=p=>{const e=$('pages').children[p];e.querySelector('.ly').innerHTML=layer(p);const i=e.querySelector('img');if(i.dataset.on)i.src=url(p,!all)};
+function stat(){const[n,o]=score(F);$('sc').textContent=`${n} من ${total(F)}، صح ${o}`}
+function open_(id){
+ F=D.find(f=>f.id===id);if(!F)return;all=false;cur=null;$('list').hidden=true;$('view').hidden=false;$('sh').hidden=true;$('ti').textContent=F.t;
+ zoom=innerWidth<620?Math.min(2,620/innerWidth):1;size();
+ $('pages').innerHTML=F.p.map((P,p)=>`<div class="pg" data-p="${p}" style="aspect-ratio:${P.w}/${P.h}"><img alt="صفحة ${p+1} من ${esc(F.t)}"><div class="ly"></div></div>`).join('');
+ io?.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=e.target.querySelector('img');i.dataset.on=1;i.src=url(+e.target.dataset.p,!all);io.unobserve(e.target)}},{rootMargin:'900px'});
+ [...$('pages').children].forEach((e,p)=>{redraw(p);io.observe(e)});mode();stat();scrollTo(0,0);$('wrap').scrollLeft=0;requestAnimationFrame(()=>{const w=$('wrap');if(w.scrollWidth>w.clientWidth)w.scrollLeft=F.id==='rt'?-w.scrollWidth:0})}
+function size(){$('pages').style.width=Math.min(innerWidth-(zoom>1?0:12),900)*zoom+'px'}
+function mode(){$('hid').setAttribute('aria-pressed',!all);$('shw').setAttribute('aria-pressed',all);$('pages').classList.toggle('all',all)}
+function setAll(v){all=v;$('sh').hidden=true;mode();F.p.forEach((_,p)=>redraw(p))}
+const mark=(p,k,s,v)=>{st(F)[key(p,k)]={s,...(v!==undefined?{v}:{})};save();redraw(p);stat()};
+const note=s=>s.c?`<p class="note">${esc(s.c)}</p>`:'';
+function big(p,s){ // الإجابة الأصلية مكبرة
+ const P=F.p[p];return s.r.map(b0=>{const b=pad(b0,2),w=b[2]-b[0],h=b[3]-b[1],W=Math.min(innerWidth-32,600,w*(s.k==='t'?1.9:2.6));return`<div class="crop" style="width:${W}px;height:${W*h/w}px;${crop(b,P,p)}"></div>`}).join('')}
+function next(){ // أول سؤال غير مجاب بعد الحالي
+ const S=st(F);let from=cur?cur.p*1000+cur.k:-1;
+ for(const turn of[0,1])for(let p=0;p<F.p.length;p++)for(let k=0;k<F.p[p].s.length;k++)if((turn||p*1000+k>from)&&!S[key(p,k)])return{p,k};return null}
+function go(n){if(!n){$('sh').hidden=true;return}ask(n.p,n.k,true)}
+function focus(p,k,scroll){document.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));const e=document.querySelector(`[data-p="${p}"][data-k="${k}"]:not(.pg)`);if(!e)return;if(e.classList.contains('sl'))e.classList.add('cur');
+ if(scroll){const r=e.getBoundingClientRect(),w=$('wrap');scrollBy({top:r.top-innerHeight*.27,behavior:'smooth'});if(r.left<10||r.right>innerWidth-10)w.scrollBy({left:r.left+r.width/2-innerWidth/2,behavior:'smooth'})}}
+const nav=()=>`<div class="row"><button data-a="close">إغلاق</button><button class="go" data-a="next">السؤال اللي بعده</button></div>`;
+function ask(p,k,scroll){
+ const s=F.p[p].s[k],a=st(F)[key(p,k)];cur={p,k};focus(p,k,scroll);const B=$('sb');$('sh').hidden=false;
+ if(a)return result(p,k);
+ if(s.k==='m')B.innerHTML=`<p>اختر الإجابة من الورقة نفسها.</p><div class="row"><button data-a="close">إغلاق</button><button data-a="next">تخطّه</button></div>`;
+ else if(s.k==='tf')B.innerHTML=`<p>العبارة صح أو خطأ؟</p><div class="row"><button class="big go" data-a="v" data-v="1">صح</button><button class="big go" data-a="v" data-v="0">خطأ</button></div><div class="row"><button data-a="close">إغلاق</button><button data-a="next">تخطّه</button></div>`;
+ else if(s.k==='n'){const mx=Math.max(...F.p[p].s.filter(x=>x.k==='n').map(x=>x.a));B.innerHTML=`<p>أي رقم من العمود (أ)؟</p><div class="nums">${[...Array(mx)].map((_,i)=>`<button data-a="v" data-v="${i+1}">${i+1}</button>`).join('')}</div><div class="row"><button data-a="close">إغلاق</button><button data-a="next">تخطّه</button></div>`}
+ else{B.innerHTML=`<label for="an">اكتب إجابتك، أو جاوب في بالك</label><input id="an" autocomplete="off" dir="auto"><div class="row"><button data-a="close">إغلاق</button><button class="go" data-a="show">شوف الإجابة</button></div>`}}
+function result(p,k){
+ const s=F.p[p].s[k],a=st(F)[key(p,k)],B=$('sb');let h='';
+ if(s.k==='tf'||s.k==='n'){const t=v=>s.k==='tf'?(v?'صح':'خطأ'):v;h=`<p class="v ${a.s?'ok':'no'}">${a.s?'إجابتك صحيحة':'إجابتك: '+t(a.v)+'، والصحيح: '+t(s.a)}</p>`}
+ else if(s.k==='m')h=`<p class="v ${a.s?'ok':'no'}">${a.s?'إجابتك صحيحة':'غلط، والصحيح محدد بالأخضر'}</p>`;
+ else h=(a.v?`<p>إجابتك: <bdi>${esc(a.v)}</bdi></p>`:'')+`<p class="soft">إجابة الملف:</p>${big(p,s)}<div class="row"><button data-a="self" data-v="1" ${a.s===1?'class="go"':''}>جاوبتها صح</button><button data-a="self" data-v="0" ${a.s===0?'class="go"':''}>غلطت فيها</button></div>`;
+ B.innerHTML=h+note(s)+nav()+`<button data-a="redo" class="soft" style="background:none">أخفِها وجاوب من جديد</button>`}
+$('sb').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!cur)return;const{p,k}=cur,s=F.p[p].s[k],A=b.dataset.a;
+ if(A==='close'){$('sh').hidden=true;document.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'))}
+ if(A==='next')go(next());
+ if(A==='v'){const v=+b.dataset.v;mark(p,k,v===s.a?1:0,v);focus(p,k);result(p,k)}
+ if(A==='show'){const v=$('an').value.trim();mark(p,k,2,v||undefined);focus(p,k);result(p,k)}
+ if(A==='self'){const o=st(F)[key(p,k)];mark(p,k,+b.dataset.v,o.v);go(next())}
+ if(A==='redo'){delete st(F)[key(p,k)];save();redraw(p);stat();ask(p,k)}};
+$('sb').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='an')$('sb').querySelector('[data-a=show]').click()};
+$('pages').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=+b.dataset.p,k=+b.dataset.k,s=F.p[p].s[k];
+ if(b.dataset.n){cur={p,k};$('sh').hidden=false;$('sb').innerHTML=note(s)+`<button data-a="close">إغلاق</button>`;return}
+ if(all)return;if(s.k==='m'&&!st(F)[key(p,k)]){const o=+b.dataset.o;cur={p,k};mark(p,k,o===s.a?1:0,o);if(s.c||!$('sh').hidden){$('sh').hidden=false;result(p,k)}return}
+ ask(p,k)};
+$('fs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)location.hash=b.dataset.f};
+$('bk').onclick=()=>{location.hash=''};$('hid').onclick=()=>setAll(false);$('shw').onclick=()=>setAll(true);
+const zm=f=>{const w=$('wrap'),c=(w.scrollLeft)/w.scrollWidth,y=scrollY/document.body.scrollHeight;zoom=Math.max(.9,Math.min(3.5,zoom*f));size();w.scrollLeft=c*w.scrollWidth;scrollTo(0,y*document.body.scrollHeight)};
+$('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);
+$('rs').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للمسح';setTimeout(()=>{delete b.dataset.s;b.textContent='امسح إجاباتي وابدأ من جديد'},3000);return}delete ST[F.id];save();setAll(false);stat();scrollTo(0,0)};
+addEventListener('resize',()=>F&&size());
+const route=()=>{const h=location.hash.slice(1);if(D.some(f=>f.id===h))open_(h);else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
+addEventListener('hashchange',route);
+fetch('study/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','chem1','chem2','chem3','chem4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
+}</script></body></html>
