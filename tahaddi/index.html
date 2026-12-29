@@ -826,13 +826,14 @@ let ME=disk.get('ardh-me');if(!ME||typeof ME.p!=='number')ME={name:'',p:0,g:0,do
 if(!ME.name)try{ME.name=(localStorage.getItem('ardh-name')||'').trim().slice(0,14)}catch{}
 let top5=(disk.get('ardh-top5')||[]).filter(x=>x&&typeof x.name==='string'),rank=0,tstate='load';
 const nf=x=>Number(x).toLocaleString('en');
+let topAt=0,tries=0;
 async function syncTop(){
  try{const {uid}=await auth();
-  if(ME.g&&ME.name&&ME.sent!==ME.name+ME.g){await write('top/'+uid,{name:ME.name,p:ME.p,g:ME.g});ME.sent=ME.name+ME.g;disk.set('ardh-me',ME)}
+  if(ME.g&&ME.name&&ME.sent!==ME.name+ME.g)try{await write('top/'+uid,{name:ME.name,p:ME.p,g:ME.g});ME.sent=ME.name+ME.g;disk.set('ardh-me',ME)}catch{} // فشل الحفظ لا يمنع عرض التوب، ويعاد لاحقًا
   const l=await fsPost('runQuery',{structuredQuery:{from:[{collectionId:'top'}],orderBy:[{field:{fieldPath:'p'},direction:'DESCENDING'}],limit:5}});
-  top5=l.filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),name:d.fields.name.stringValue,p:+d.fields.p.integerValue}));disk.set('ardh-top5',top5);tstate='ok';rank=0;
-  if(ME.g&&!top5.some(x=>x.id===uid)){const c=await fsPost('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'top'}],where:{fieldFilter:{field:{fieldPath:'p'},op:'GREATER_THAN',value:enc(ME.p)}}},aggregations:[{alias:'c',count:{}}]}});rank=+(c[0]?.result?.aggregateFields?.c?.integerValue||0)+1}
- }catch{tstate='bad'}drawTop()}
+  top5=l.filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),name:d.fields.name.stringValue,p:+d.fields.p.integerValue}));disk.set('ardh-top5',top5);tstate='ok';topAt=Date.now();rank=0;
+  if(ME.g&&!top5.some(x=>x.id===uid))try{const c=await fsPost('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'top'}],where:{fieldFilter:{field:{fieldPath:'p'},op:'GREATER_THAN',value:enc(ME.p)}}},aggregations:[{alias:'c',count:{}}]}});rank=+(c[0]?.result?.aggregateFields?.c?.integerValue||0)+1}catch{}
+ tries=0}catch{if(!topAt||Date.now()-topAt>60000)tstate='bad';if(tries++<5)setTimeout(syncTop,4000*tries)}drawTop()}
 function keepMe(){disk.set('ardh-me',ME);drawTop();if(!inClaude()){syncTop();visit().catch(()=>{})}}
 function drawTop(){
  const my=au?.uid||disk.get('ardh-fb')?.uid;
@@ -943,7 +944,7 @@ if(!inClaude()&&location.protocol.startsWith('http'))$('copy').textContent='ان
 $('leave1').onclick=$('leave3').onclick=$('leave4').onclick=quit;
 $('leave2').onclick=e=>{const b=e.target;if(b.dataset.s){delete b.dataset.s;b.textContent='انسحب';return quit()}b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للانسحاب';setTimeout(()=>{delete b.dataset.s;b.textContent='انسحب'},3000)};
 $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;results()};
-function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop()}
+function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop();if(!inClaude()&&topAt&&Date.now()-topAt>20000)syncTop()}
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('name').value.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return say('اكتب اسمك أول.');say('');ME.name=n;keepMe();hello()};
 $('ren').onclick=()=>{$('name').value=ME.name;show('name1');$('name').focus()};
 hello();if(!inClaude())startBoard();
