@@ -12,6 +12,8 @@ button.q{background:var(--deep);color:#fff}:focus-visible{outline:3px solid var(
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.soft{color:var(--soft);font-size:15px}
 #kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#kpi div,details,.box{background:var(--deep);border-radius:16px;padding:14px 16px}#kpi .n{display:block;font-size:38px;color:var(--in)}
 #days{display:grid;gap:6px}#days div{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}#days i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+#subs{display:grid;gap:14px;margin-top:12px}#subs p{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}#subs i{display:block;height:16px;border-radius:4px 0 0 4px;background:var(--gold);min-width:2px;margin:4px 0}
+#hard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}#hard h3{margin:0;font-size:19px;color:var(--in)}
 .list{display:grid;gap:8px}summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:32px}summary b{font-size:18px}summary span:last-child{margin-inline-start:auto}
 details details{background:var(--sky);margin-top:8px}ol{margin:10px 0 0;padding-inline-start:26px;display:grid;gap:10px;font-size:15px}.ok{color:#a9f0b5}.no{color:#ffc2b3}.sk{color:var(--gold)}
 #msg{background:var(--in);color:var(--dark);border-radius:14px;padding:12px 16px}
@@ -22,8 +24,9 @@ details details{background:var(--sky);margin-top:8px}ol{margin:10px 0 0;padding-
 <div id="app" hidden style="display:grid;gap:18px">
 <div id="kpi"></div>
 <section class="box"><h2>الزيارات آخر 14 يومًا</h2><div id="days" style="margin-top:10px"></div></section>
+<section class="box"><h2>أكثر المواد اختبارًا</h2><div id="subs"></div></section>
+<section class="list"><h2>أكثر 5 أسئلة يغلطون فيها</h2><p class="soft">من كل مادة. السؤال اللي انتهى وقته ينحسب غلط.</p><div id="hard"></div></section>
 <section class="list"><h2>الأشخاص</h2><p class="soft">اضغط على الاسم وتطلع اختباراته، وعلى الاختبار وتطلع إجاباته.</p><div class="list" id="ppl"></div></section>
-<section class="box"><h2>أكثر الأسئلة اللي يغلطون فيها</h2><ol id="hard"></ol></section>
 <button class="q" id="re">تحديث</button></div>
 </main>
 <script type="module">
@@ -45,8 +48,12 @@ async function load(){say('جارٍ التحميل…');
  $('days').innerHTML=D.map(([t,n])=>`<div><span>${t}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join('');
  const by={};for(const r of R)(by[r.uid]??=[]).push(r);const P=[...V];for(const u in by)if(!P.some(v=>v.id===u))P.push({id:u,name:by[u][0].name,n:0,at:by[u][0].at});
  $('ppl').innerHTML=P.map(v=>{const l=by[v.id]||[];return`<details><summary><b>${esc(v.name||'ما كتب اسمه')}</b><span class="soft">${v.n} زيارة، ${l.length} اختبار</span><span class="soft">آخر دخول ${when(v.at)}</span></summary>${l.map(r=>{const left=r.n-r.done;return`<details><summary><b>${esc(r.sub)}</b><span>${r.ok} من ${r.n}</span><span class="soft">${r.solo?'تدريب':'ضد '+esc(r.vs)}، ${when(r.at)}</span></summary>${left>0?`<p class="sk">طلع قبل ما يكمّل، وباقي ${left} سؤال ما وصلها.</p>`:''}<ol>${r.d.map(([ch,k,t,a,g,ms])=>`<li>${k==='مسألة'||/^Real/.test(k)||k==='صح أم خطأ؟'?'<span class="soft">'+esc(k)+'</span> ':''}<span dir="auto">${esc(t)}</span><br>${g==null?`<span class="sk">ما جاوب، انتهى الوقت.</span> الصحيح: <bdi>${esc(a)}</bdi>`:g===a?`<span class="ok">صح: <bdi>${esc(a)}</bdi></span>`:`<span class="no">جاوب: <bdi>${esc(g)}</bdi></span>، الصحيح: <bdi>${esc(a)}</bdi>`} <span class="soft">(${(+ms/1000).toFixed(1)} ث)</span></li>`).join('')}</ol></details>`}).join('')||'<p class="soft">ما دخل أي اختبار للحين.</p>'}</details>`}).join('')||'<p class="soft">ما فيه زوار مسجلين للحين.</p>';
- const H={};for(const r of R)for(const [ch,k,t,a,g] of r.d){const h=H[k+t]??={t,ch,a,n:0,w:0};h.n++;if(g!==a)h.w++}
- $('hard').innerHTML=Object.values(H).filter(h=>h.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,15).map(h=>`<li><span dir="auto">${esc(h.t)}</span><br><span class="no">غلط أو ما جاوب ${h.w} من ${h.n}</span>، الصحيح: <bdi>${esc(h.a)}</bdi> <span class="soft">(${esc(h.ch)})</span></li>`).join('')||'<li>ما فيه أخطاء مسجلة للحين.</li>'}
+ const SUBS=['علوم الأرض والفضاء','الكيمياء','الفيزياء','الإنجليزي'];
+ const T=SUBS.map(t=>{const l=R.filter(r=>r.sub===t),d=l.reduce((s,r)=>s+r.done,0),o=l.reduce((s,r)=>s+r.ok,0);return{t,n:l.length,u:new Set(l.map(r=>r.uid)).size,pc:d?Math.round(o/d*100):null}}).sort((a,b)=>b.n-a.n||b.u-a.u),mt=Math.max(1,T[0].n);
+ $('subs').innerHTML=T.map(x=>`<div><p><b>${x.t}</b><span>${x.n} اختبار</span></p><i style="width:${x.n/mt*100}%"></i><span class="soft">${x.n?`${x.u} طالب، ونسبة الصح ${x.pc}%`:'ما اختبرها أحد للحين'}</span></div>`).join('');
+ $('hard').innerHTML=SUBS.map(t=>{const H={};for(const r of R)if(r.sub===t)for(const [ch,k,tx,a,g] of r.d){const h=H[k+tx]??={t:tx,ch,a,n:0,w:0};h.n++;if(g!==a)h.w++}
+  const l=Object.values(H).filter(h=>h.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,5);
+  return`<div class="box"><h3>${t}</h3>${l.length?'<ol>'+l.map(h=>`<li><span dir="auto">${esc(h.t)}</span><br><span class="no">غلطوا ${h.w} من ${h.n}</span>، الصحيح: <bdi>${esc(h.a)}</bdi> <span class="soft">(${esc(h.ch)})</span></li>`).join('')+'</ol>':'<p class="soft">ما فيه أخطاء مسجلة للحين.</p>'}</div>`}).join('')}
 $('re').onclick=load;
 if(window.TESTTOKEN){token=async()=>window.TESTTOKEN;load()}
 else try{const V='https://www.gstatic.com/firebasejs/10.12.2/',{initializeApp}=await import(V+'firebase-app.js'),A=await import(V+'firebase-auth.js');
