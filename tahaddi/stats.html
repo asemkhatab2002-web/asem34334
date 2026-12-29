@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات التحدي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#0b5563;--deep:#073b46;--soft:#c9e4e6;--in:#fff1b8;--gold:#ffb703;--dark:#062b33}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:#fff;font:16px/1.6 "Readex Pro",Tahoma,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 48px;display:grid;gap:18px}
+h1,h2,.n{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.15;margin:0}h1{font-size:38px}h2{font-size:27px}p{margin:0}
+button,select{font:inherit;font-weight:600;min-height:48px;border:0;border-radius:14px;padding:10px 20px;background:var(--gold);color:var(--dark);cursor:pointer}
+button.q{background:var(--deep);color:#fff}:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.soft{color:var(--soft);font-size:15px}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#kpi div,details,.box{background:var(--deep);border-radius:16px;padding:14px 16px}#kpi .n{display:block;font-size:38px;color:var(--in)}
+#days{display:grid;gap:6px}#days div{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px}#days i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+.list{display:grid;gap:8px}summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:32px}summary b{font-size:18px}summary span:last-child{margin-inline-start:auto}
+details details{background:var(--sky);margin-top:8px}ol{margin:10px 0 0;padding-inline-start:26px;display:grid;gap:10px;font-size:15px}.ok{color:#a9f0b5}.no{color:#ffc2b3}.sk{color:var(--gold)}
+#msg{background:var(--in);color:var(--dark);border-radius:14px;padding:12px 16px}
+</style></head><body><main>
+<div class="top"><h1>إحصائيات التحدي</h1><button class="q" id="out" hidden>خروج</button></div>
+<p id="msg" role="status" hidden></p>
+<section id="login" class="box" style="display:grid;gap:12px"><p>هذي الصفحة لصاحب الموقع فقط. ادخل بحساب Google حقك.</p><button id="in" disabled>دخول بحساب Google</button></section>
+<div id="app" hidden style="display:grid;gap:18px">
+<div id="kpi"></div>
+<section class="box"><h2>الزيارات آخر 14 يومًا</h2><div id="days" style="margin-top:10px"></div></section>
+<section class="list"><h2>الأشخاص</h2><p class="soft">اضغط على الاسم وتطلع اختباراته، وعلى الاختبار وتطلع إجاباته.</p><div class="list" id="ppl"></div></section>
+<section class="box"><h2>أكثر الأسئلة اللي يغلطون فيها</h2><ol id="hard"></ol></section>
+<button class="q" id="re">تحديث</button></div>
+</main>
+<script type="module">
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+const cfg={apiKey:'AIzaSyDSZG3Qqzu6THIJK5kPxkX3FxYeFNIFfRs',authDomain:'tahaddi-8ff84.firebaseapp.com',projectId:'tahaddi-8ff84',appId:'1:447995923890:web:9935f25743ebd62203a8ab'};
+const FS=(window.FBURL?.fs||'https://firestore.googleapis.com/v1')+`/projects/${cfg.projectId}/databases/(default)/documents:runQuery`;
+const dec=v=>'stringValue'in v?v.stringValue:'integerValue'in v?+v.integerValue:'booleanValue'in v?v.booleanValue:'timestampValue'in v?v.timestampValue:'mapValue'in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,dec(x)])):null;
+let token;
+async function q(col,limit){const r=await fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({structuredQuery:{from:[{collectionId:col}],orderBy:[{field:{fieldPath:'at'},direction:'DESCENDING'}],limit}})});
+ if(!r.ok)throw Object.assign(Error(r.status),{code:r.status});return(await r.json()).filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),made:d.createTime,...dec({mapValue:{fields:d.fields}})}))}
+const when=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'});
+async function load(){say('جارٍ التحميل…');
+ let V,R;try{[V,R]=await Promise.all([q('visits',500),q('rounds',500)])}catch(e){$('app').hidden=true;$('login').hidden=false;return say(e.code===403?'هذا الحساب ما له صلاحية، أو قواعد Firestore ما انحطت للحين.':'ما قدرنا نحمّل البيانات. جرّب مرة ثانية.')}
+ for(const r of R)try{r.d=JSON.parse(r.data);if(!Array.isArray(r.d))r.d=[]}catch{r.d=[]}
+ say('');$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;
+ const done=R.reduce((s,r)=>s+r.done,0),ok=R.reduce((s,r)=>s+r.ok,0);
+ $('kpi').innerHTML=[[V.length,'شخص (جهاز) دخل'],[V.reduce((s,v)=>s+v.n,0),'زيارة'],[R.length,'اختبار'],[done,'سؤال طلع لهم'],[done?Math.round(ok/done*100)+'%':'0%','نسبة الصح']].map(([n,t])=>`<div><span class="n">${n}</span>${t}</div>`).join('');
+ const D=[...Array(14)].map((_,k)=>{const d=new Date;d.setDate(d.getDate()-k);const key='d'+(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate());return[d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric'}),V.reduce((s,v)=>s+(+v.days?.[key]||0),0)]}),mx=Math.max(1,...D.map(x=>x[1]));
+ $('days').innerHTML=D.map(([t,n])=>`<div><span>${t}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join('');
+ const by={};for(const r of R)(by[r.uid]??=[]).push(r);const P=[...V];for(const u in by)if(!P.some(v=>v.id===u))P.push({id:u,name:by[u][0].name,n:0,at:by[u][0].at});
+ $('ppl').innerHTML=P.map(v=>{const l=by[v.id]||[];return`<details><summary><b>${esc(v.name||'ما كتب اسمه')}</b><span class="soft">${v.n} زيارة، ${l.length} اختبار</span><span class="soft">آخر دخول ${when(v.at)}</span></summary>${l.map(r=>{const left=r.n-r.done;return`<details><summary><b>${esc(r.sub)}</b><span>${r.ok} من ${r.n}</span><span class="soft">${r.solo?'تدريب':'ضد '+esc(r.vs)}، ${when(r.at)}</span></summary>${left>0?`<p class="sk">طلع قبل ما يكمّل، وباقي ${left} سؤال ما وصلها.</p>`:''}<ol>${r.d.map(([ch,k,t,a,g,ms])=>`<li>${k==='مسألة'||/^Real/.test(k)||k==='صح أم خطأ؟'?'<span class="soft">'+esc(k)+'</span> ':''}<span dir="auto">${esc(t)}</span><br>${g==null?`<span class="sk">ما جاوب، انتهى الوقت.</span> الصحيح: <bdi>${esc(a)}</bdi>`:g===a?`<span class="ok">صح: <bdi>${esc(a)}</bdi></span>`:`<span class="no">جاوب: <bdi>${esc(g)}</bdi></span>، الصحيح: <bdi>${esc(a)}</bdi>`} <span class="soft">(${(+ms/1000).toFixed(1)} ث)</span></li>`).join('')}</ol></details>`}).join('')||'<p class="soft">ما دخل أي اختبار للحين.</p>'}</details>`}).join('')||'<p class="soft">ما فيه زوار مسجلين للحين.</p>';
+ const H={};for(const r of R)for(const [ch,k,t,a,g] of r.d){const h=H[k+t]??={t,ch,a,n:0,w:0};h.n++;if(g!==a)h.w++}
+ $('hard').innerHTML=Object.values(H).filter(h=>h.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,15).map(h=>`<li><span dir="auto">${esc(h.t)}</span><br><span class="no">غلط أو ما جاوب ${h.w} من ${h.n}</span>، الصحيح: <bdi>${esc(h.a)}</bdi> <span class="soft">(${esc(h.ch)})</span></li>`).join('')||'<li>ما فيه أخطاء مسجلة للحين.</li>'}
+$('re').onclick=load;
+if(window.TESTTOKEN){token=async()=>window.TESTTOKEN;load()}
+else try{const V='https://www.gstatic.com/firebasejs/10.12.2/',{initializeApp}=await import(V+'firebase-app.js'),A=await import(V+'firebase-auth.js');
+ const a=A.getAuth(initializeApp(cfg));token=()=>a.currentUser.getIdToken();$('in').disabled=false;
+ $('in').onclick=()=>A.signInWithPopup(a,new A.GoogleAuthProvider).catch(e=>say(e.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة وجرّب.':/closed|cancel/.test(e.code)?'':'ما قدرنا نسجل دخولك ('+e.code+').'));
+ $('out').onclick=()=>A.signOut(a);
+ A.onAuthStateChanged(a,u=>{if(u&&!u.isAnonymous){$('out').hidden=false;load()}else{$('app').hidden=$('out').hidden=true;$('login').hidden=false}})
+}catch{say('ما قدرنا نحمّل صفحة الدخول. تأكد من الاتصال وحدّث.')}
+</script></body></html>

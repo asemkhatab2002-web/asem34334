@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // صاحب الموقع فقط
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email == 'asemkhatab2002@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function me(id) { return request.auth != null && request.auth.uid == id; }
+    function now(d) { return d.at == request.time; }
+
+    // التوب: الكل يقرأ، وكل لاعب يكتب سجله فقط
+    match /top/{uid} {
+      function ok(d) {
+        return d.keys().hasOnly(['name', 'p', 'g', 'at'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 14
+          && d.p is int && d.g is int && d.g >= 1
+          && d.p >= 0 && d.p <= d.g * 6000 && now(d);
+      }
+      allow read: if request.auth != null;
+      allow create: if me(uid) && ok(request.resource.data) && request.resource.data.g <= 50;
+      allow update: if me(uid) && ok(request.resource.data)
+        && request.resource.data.p >= resource.data.p
+        && request.resource.data.g >= resource.data.g
+        && request.resource.data.g - resource.data.g <= 50
+        && request.resource.data.p - resource.data.p <= 6000 * (request.resource.data.g - resource.data.g);
+      allow delete: if owner();
+    }
+
+    // الزيارات: صاحب الموقع فقط يقرأ
+    match /visits/{uid} {
+      function okv(d) {
+        return d.keys().hasOnly(['name', 'n', 'at', 'days'])
+          && d.name is string && d.name.size() <= 14
+          && d.n is int && d.days is map && d.days.size() <= 1000 && now(d);
+      }
+      allow read, delete: if owner();
+      allow create: if me(uid) && okv(request.resource.data) && request.resource.data.n == 1;
+      allow update: if me(uid) && okv(request.resource.data)
+        && request.resource.data.n >= resource.data.n
+        && request.resource.data.n <= resource.data.n + 1;
+    }
+
+    // الاختبارات والإجابات: صاحب الموقع فقط يقرأ
+    match /rounds/{id} {
+      function okr(d) {
+        return d.keys().hasOnly(['uid', 'name', 'sub', 'n', 'done', 'ok', 'p', 'solo', 'vs', 'data', 'at'])
+          && d.uid == request.auth.uid && id.split('_')[0] == request.auth.uid
+          && d.name is string && d.name.size() <= 14
+          && d.sub is string && d.sub.size() <= 40
+          && d.vs is string && d.vs.size() <= 120
+          && d.n is int && d.done is int && d.ok is int && d.p is int && d.solo is bool
+          && d.data is string && d.data.size() <= 60000 && now(d);
+      }
+      allow read, delete: if owner();
+      allow create, update: if request.auth != null && okr(request.resource.data);
+    }
+  }
+}

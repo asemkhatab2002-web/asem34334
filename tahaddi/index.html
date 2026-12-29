@@ -44,7 +44,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 
 <main>
 <p id="msg" role="status" hidden></p>
-<section id="name1" hidden><h1>تحدي ثالث ثانوي</h1><form id="nf" style="display:grid;gap:16px"><label for="name">اكتب اسمك مرة وحدة، ويبقى محفوظًا على هذا الجهاز<input id="name" maxlength="14" autocomplete="nickname" placeholder="اسمك أو لقبك"></label><button class="go">دخول</button><p class="note">اسمك ونقاطك يشوفها كل من يدخل الموقع في التوب.</p></form></section>
+<section id="name1" hidden><h1>تحدي ثالث ثانوي</h1><form id="nf" style="display:grid;gap:16px"><label for="name">اكتب اسمك مرة وحدة، ويبقى محفوظًا على هذا الجهاز<input id="name" maxlength="14" autocomplete="nickname" placeholder="اسمك أو لقبك"></label><button class="go">دخول</button><p class="note">اسمك ونقاطك تظهر للكل في التوب. وصاحب الموقع يشوف زياراتك وإجاباتك.</p></form></section>
 <section id="home" hidden>
 <h1>تحدي ثالث ثانوي</h1>
 <p class="note">افتح غرفة وأعط خويك الكود. اختبار واحد لكم، والنتيجة تطلع بالنهاية لما تخلصون كلكم.</p>
@@ -137,7 +137,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <g transform="translate(300 54)"><rect x="-3" y="14" width="6" height="66" fill="#dfeef0"/><path d="M-9 78H9L0 104Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#ff8fb1"/></g>
 <g transform="translate(460 54)"><rect x="-3" y="14" width="6" height="96" fill="#dfeef0"/><path d="M-9 108H9L0 134Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#7be0ff"/></g>
 </svg></div>
-<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><p id="tn"></p></div></section>
+<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><p id="tn"></p><p style="font-size:14px">زياراتك وإجاباتك تتسجل، ويشوفها صاحب الموقع فقط.</p></div></section>
 <script>{
 // بنك الأسئلة: G = مصطلحات (الخيارات من نفس المجموعة)، M = اختيار من متعدد (أول خيار هو الصحيح)، F = صح أو خطأ مع التصحيح
 const CH=['تطور الكون','الميكانيكا السماوية','المعادن','الصخور','الصفائح الأرضية','الزلازل والبراكين'];
@@ -789,27 +789,56 @@ function mqttNet(){
    if(s.id===id){a.add(k);onPeer(s,true)}});
   const to=setTimeout(()=>{if(!m.up()){m.close();rej(Error('net'))}},12000)})}
 
-/* ---------- الاسم الثابت والتوب التاريخي ----------
-   كل جهاز يحفظ مجموعه وينشره، ويعيد نشر ما يعرفه من سجلات غيره إذا نقصت من الخادم.
-   لا توجد حماية من التلاعب: لحذف سجل مزور أضف معرفه في BAN. */
-const BAN=[],TOP=ROOT+'top/',disk={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const okRec=x=>x&&typeof x==='object'&&/^[a-z0-9]{6,16}$/.test(x.id)&&!BAN.includes(x.id)&&typeof x.name==='string'&&x.name.trim()&&x.name.length<=14&&Number.isInteger(x.p)&&Number.isInteger(x.g)&&num(x.g,1,1e5)&&num(x.p,0,x.g*6000);
-let ME=disk.get('ardh-me');if(!ME||!/^[a-z0-9]{6,16}$/.test(ME.id))ME={id:(rnd()+rnd()).slice(0,14),name:'',p:0,g:0,done:[]};
+/* ---------- Firebase: الزيارات والإجابات والتوب (عن طريق REST بدون مكتبات) ----------
+   المفتاح هنا معرّف عام للمشروع وليس سرًا؛ الحماية في firestore.rules */
+const FB={key:'AIzaSyDSZG3Qqzu6THIJK5kPxkX3FxYeFNIFfRs',pid:'tahaddi-8ff84'};
+const FU=window.FBURL||{id:'https://identitytoolkit.googleapis.com/v1',tok:'https://securetoken.googleapis.com/v1',fs:'https://firestore.googleapis.com/v1'};
+const DOCS=`projects/${FB.pid}/databases/(default)/documents`;
+const disk={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let au=null,auP=null;
+const post=async(u,b,h,keep)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(b),keepalive:!!keep});const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(Error(j?.error?.status||j?.error?.message||r.status),{code:r.status});return j};
+function auth(){ // حساب مجهول ثابت لكل جهاز
+ if(au&&au.exp>Date.now()+60000)return Promise.resolve(au);
+ return auP??=(async()=>{const set=(uid,tk,rt,s)=>{au={uid,tk,exp:Date.now()+s*1000};disk.set('ardh-fb',{uid,rt});return au};
+  const o=disk.get('ardh-fb');
+  if(o?.rt)try{const j=await post(FU.tok+'/token?key='+FB.key,{grant_type:'refresh_token',refresh_token:o.rt});return set(j.user_id,j.id_token,j.refresh_token,+j.expires_in)}catch(e){if(!(e.code>=400&&e.code<500))throw e}
+  const j=await post(FU.id+'/accounts:signUp?key='+FB.key,{returnSecureToken:true});return set(j.localId,j.idToken,j.refreshToken,+j.expiresIn)})().finally(()=>auP=null)}
+const enc=v=>typeof v==='string'?{stringValue:v}:typeof v==='boolean'?{booleanValue:v}:{integerValue:String(v)};
+const fields=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,enc(v)]));
+async function fsPost(path,b,keep){const a=await auth();return post(`${FU.fs}/${DOCS}:${path}`,b,{Authorization:'Bearer '+a.tk},keep)}
+const NOW={fieldPath:'at',setToServerValue:'REQUEST_TIME'};
+const write=(doc,o,more=[],mask,keep)=>fsPost('commit',{writes:[{update:{name:`${DOCS}/${doc}`,fields:fields(o)},...(mask?{updateMask:{fieldPaths:mask}}:{}),updateTransforms:[NOW,...more]}]},keep);
+async function visit(){ // زيارة واحدة لكل جلسة
+ const {uid}=await auth();if(store.get('ardh-v'))return write('visits/'+uid,{name:ME.name},[],['name']);
+ const d=new Date,day='d'+(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()),one={integerValue:'1'};
+ await write('visits/'+uid,{name:ME.name},[{fieldPath:'n',increment:one},{fieldPath:'days.'+day,increment:one}],['name']);store.set('ardh-v',1)}
+let logged='';
+function logRound(keep){ // يحفظ أسئلة الجولة وإجابات هذا اللاعب
+ if(inClaude()||!S?.g||S.gid!==S.g.id||!S.a.length||!Q.length)return;const sig=S.g.id+S.a.length;if(sig===logged)return;logged=sig;
+ const a=S.a.slice(0,Q.length),st=stats({a});
+ const data=JSON.stringify(a.map((x,k)=>{const q=Q[k];return[CH[q.ch],q.k,q.q,q.a,x[0]>=0?q.o[x[0]]:null,x[1]]}));
+ const o={name:ME.name,sub:SUB[sub(S.g)][0],n:S.g.n,done:a.length,ok:st.ok,p:st.p,solo:S.g.roster.length<2,vs:S.g.roster.filter(id=>id!==S.id).map(id=>players[id]?.s.name||'لاعب').join('، ').slice(0,120),data},gid=S.g.id;
+ auth().then(({uid})=>write(`rounds/${uid}_${gid}`,{uid,...o},[],null,keep)).catch(()=>{if(logged===sig)logged=''})}
+addEventListener('visibilitychange',()=>{if(document.hidden)logRound(true)});
+
+/* ---------- الاسم الثابت والتوب التاريخي ---------- */
+let ME=disk.get('ardh-me');if(!ME||typeof ME.p!=='number')ME={name:'',p:0,g:0,done:[]};
 if(!ME.name)try{ME.name=(localStorage.getItem('ardh-name')||'').trim().slice(0,14)}catch{}
-const top5={},onB={};let board=null,late=false;for(const x of disk.get('ardh-top')||[])if(okRec(x))top5[x.id]=x;
-const mine=()=>({id:ME.id,name:ME.name,p:ME.p,g:ME.g});
-const ranks=()=>{if(ME.g&&ME.name)top5[ME.id]=mine();return Object.values(top5).sort((a,b)=>b.p-a.p||a.g-b.g)};
-function keepMe(){disk.set('ardh-me',ME);if(ME.g&&ME.name){board?.pub(TOP+ME.id,mine())}drawTop()}
-function drawTop(){const l=ranks();disk.set('ardh-top',l.slice(0,30));
- $('tl').innerHTML=l.slice(0,5).map((x,k)=>`<li${x.id===ME.id?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===ME.id?' (أنت)':''}</span><span class="big">${x.p.toLocaleString('en')}</span></li>`).join('');
- const r=l.findIndex(x=>x.id===ME.id)+1;
- $('tn').textContent=!l.length?(board?.up()?'ما فيه أحد للحين. كمّلوا أول تحدي وتطلع الأسماء هنا.':late?'ما قدرنا نحمّل التوب الحين.':'جارٍ تحميل التوب…'):r>5?`مجموعك ${ME.p.toLocaleString('en')} نقطة، وترتيبك ${r}.`:!ME.g?'كمّل تحدي مع خويك ويدخل اسمك في الترتيب.':'المجموع من كل التحديات، والتدريب لوحدك ما ينحسب.'}
-function startBoard(){
- board=mq(TOP+'+',null,k=>{onB[k]={};if(ME.g&&ME.name)board.pub(TOP+ME.id,mine(),k);drawTop();
-  setTimeout(()=>{for(const x of ranks().slice(0,30))if(x.id!==ME.id&&!((onB[k][x.id]??-1)>=x.p))board.pub(TOP+x.id,x,k)},5000)},(k,top,x)=>{
-  if(!okRec(x)||top!==TOP+x.id||x.id===ME.id)return;(onB[k]??={})[x.id]=x.p;
-  if(!(top5[x.id]?.g>x.g)&&(Object.keys(top5).length<2000||top5[x.id])){top5[x.id]={id:x.id,name:x.name,p:x.p,g:x.g};clearTimeout(drawTop.t);drawTop.t=setTimeout(drawTop,150)}});
- setTimeout(()=>{late=true;drawTop()},12000)}
+let top5=(disk.get('ardh-top5')||[]).filter(x=>x&&typeof x.name==='string'),rank=0,tstate='load';
+const nf=x=>Number(x).toLocaleString('en');
+async function syncTop(){
+ try{const {uid}=await auth();
+  if(ME.g&&ME.name&&ME.sent!==ME.name+ME.g){await write('top/'+uid,{name:ME.name,p:ME.p,g:ME.g});ME.sent=ME.name+ME.g;disk.set('ardh-me',ME)}
+  const l=await fsPost('runQuery',{structuredQuery:{from:[{collectionId:'top'}],orderBy:[{field:{fieldPath:'p'},direction:'DESCENDING'}],limit:5}});
+  top5=l.filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),name:d.fields.name.stringValue,p:+d.fields.p.integerValue}));disk.set('ardh-top5',top5);tstate='ok';rank=0;
+  if(ME.g&&!top5.some(x=>x.id===uid)){const c=await fsPost('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'top'}],where:{fieldFilter:{field:{fieldPath:'p'},op:'GREATER_THAN',value:enc(ME.p)}}},aggregations:[{alias:'c',count:{}}]}});rank=+(c[0]?.result?.aggregateFields?.c?.integerValue||0)+1}
+ }catch{tstate='bad'}drawTop()}
+function keepMe(){disk.set('ardh-me',ME);drawTop();if(!inClaude()){syncTop();visit().catch(()=>{})}}
+function drawTop(){
+ const my=au?.uid||disk.get('ardh-fb')?.uid;
+ $('tl').innerHTML=top5.map((x,k)=>`<li${x.id===my?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===my?' (أنت)':''}</span><span class="big">${nf(x.p)}</span></li>`).join('');
+ $('tn').textContent=tstate==='bad'?'ما قدرنا نحدّث التوب الحين.'+(ME.g?' مجموعك '+nf(ME.p)+' نقطة ومحفوظ على جهازك.':''):tstate==='load'&&!top5.length?'جارٍ تحميل التوب…':!top5.length?'ما فيه أحد للحين. كمّلوا أول تحدي وتطلع الأسماء هنا.':rank?`مجموعك ${nf(ME.p)} نقطة، وترتيبك ${rank}.`:!ME.g?'كمّل تحدي مع خويك ويدخل اسمك في الترتيب.':'المجموع من كل التحديات، والتدريب لوحدك ما ينحسب.'}
+function startBoard(){syncTop();visit().catch(()=>{})}
 function bank(){ // يضيف نقاط الجولة للمجموع مرة واحدة، للتحديات فقط
  if(S.g.roster.length<2||ME.done.includes(S.g.id))return;
  ME.p+=stats({a:S.a}).p;ME.g++;ME.done=[...ME.done,S.g.id].slice(-20);keepMe()}
@@ -829,7 +858,7 @@ async function enter(code,h){
   if(!S)return;if(!ok){quit();return say('ما لقينا غرفة بالكود '+code+'. تأكد إن خويك فاتح الغرفة.')}
   if(Object.values(players).filter(p=>p.on).length>MAXP){quit();return say('الغرفة ممتلئة.')}
   say('');if(phase==='home')show('lobby');sync()},250)}
-function quit(){clear();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');hello()}
+function quit(){clear();if(S?.g)logRound();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');hello()}
 
 /* ---------- الغرفة ---------- */
 const plist=()=>Object.values(players).filter(p=>p.on).map(p=>p.s).sort((a,b)=>b.host-a.host||(a.id<b.id?-1:1));
@@ -873,13 +902,13 @@ function ask(){
  tick=setInterval(()=>{const e=Date.now()-t0;bar.style.width=Math.max(0,100-e/L/10)+'%';if(e>=L*1000)reply(-1)},100)}
 function reply(k){
  if(answered||phase!=='play')return;answered=true;clear();
- S.a=[...S.a,[k,Math.min(limOf(Q[i],S.g.lim)*1000,Date.now()-t0)]];push();drills();
+ S.a=[...S.a,[k,Math.min(limOf(Q[i],S.g.lim)*1000,Date.now()-t0)]];push();drills();if(S.a.length%10===0)logRound();
  [...$('opts').children].forEach((b,j)=>{b.disabled=true;b.classList.toggle('pick',j===k)});
  later(()=>{i++;i>=S.g.n?finish():ask()},350)}
 
 /* ---------- انتظار البقية ---------- */
 const pending=()=>S.g.roster.filter(id=>!skipped.has(id)&&(fin[id]?.a.length||0)<S.g.n);
-function finish(){clear();bank();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
+function finish(){clear();bank();logRound();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
 function waiting(){
  if(phase!=='wait')return;const w=pending();if(!w.length)return finish();
  const nm=id=>fin[id]?.name||players[id]?.s.name||'لاعب',now=Date.now();
