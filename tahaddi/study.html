@@ -47,7 +47,7 @@ let D=[],F=null,all=false,cur=null,zoom=1,io;
 const hit=(s,o)=>o===s.a||o===s.a2;
 const st=f=>ST[f.id]??={},key=(p,k)=>p+'-'+k,total=f=>f.p.reduce((s,p)=>s+p.s.length,0);
 const score=f=>{const v=Object.values(ST[f.id]||{});return[v.length,v.filter(x=>x.s===1).length]};
-const url=(p,q)=>`study/${F.id}${p+1}${q?'q':''}.webp`;
+const url=(p,q)=>`study/${F.id}${p+1}${q?'q':''}.webp${F.id==='earth'&&p===21?'?v=2':''}`;
 function list(){
  const g={};for(const f of D)(g[f.sub]??=[]).push(f);
  $('fs').innerHTML=Object.entries(g).map(([s,l])=>`<h2>${esc(s)}</h2>`+l.map(f=>{const[n,o]=score(f),t=total(f);return`<button class="f" data-f="${f.id}"><b>${esc(f.t)}</b><i><u style="width:${n/t*100}%"></u></i><span class="soft">${n?`جاوبت ${n} من ${t}، منها ${o} صح`:`${t} سؤال وفراغ، ${f.p.length===1?'صفحة وحدة':f.p.length===2?'صفحتان':f.p.length+(f.p.length>10?' صفحة':' صفحات')}`}</span></button>`}).join('')).join('')}
@@ -117,7 +117,7 @@ $('rs').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textConten
 addEventListener('resize',()=>F&&size());
 const route=()=>{const [h0,pg]=location.hash.slice(1).split('@'),h=h0.replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h)){open_(h);if(+pg>1)requestAnimationFrame(()=>{const e=$('pages').children[pg-1];if(e)scrollBy(0,e.getBoundingClientRect().top-$('bar').offsetHeight-8)})}else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
 addEventListener('hashchange',route);
-fetch('study/data.json?v=5').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);for(const f of D)f.p.forEach((P,p)=>P.s.forEach((x,k)=>{const a=st(f)[key(p,k)];if(a&&a.v!==undefined&&(x.k==='tf'||x.k==='n'))a.s=x.any||a.v===x.a?1:0}));save();route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
+fetch('study/data.json?v=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);{const e=ST.earth;if(e&&!ST.m22){const n={};for(const k in e){const [a,b]=k.split('-').map(Number);if(a!==21||b<5)n[k]=e[k];else if(b>6)n['21-'+(b-2)]=e[k]}ST.earth=n}ST.m22=1}for(const f of D)f.p.forEach((P,p)=>P.s.forEach((x,k)=>{const a=st(f)[key(p,k)];if(a&&a.v!==undefined&&(x.k==='tf'||x.k==='n'))a.s=x.any||a.v===x.a?1:0}));save();route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
 }</script><script>
 /* وقت الموقع: ثوانٍ تتجمع على الجهاز والصفحة ظاهرة وفيه حركة خلال آخر 5 دقائق */
 {let last=Date.now(),act=last;for(const e of['pointerdown','keydown','scroll','touchstart'])addEventListener(e,()=>act=Date.now(),{passive:true,capture:true});
