@@ -35,7 +35,7 @@ label,.lab{display:grid;gap:6px;color:var(--soft);font-size:15px}
 body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:100%;margin:0 auto}
 #earth{position:relative;height:212px;flex:none;margin-top:auto;overflow:hidden;pointer-events:none}
 #top{background:var(--mantle);padding:8px 16px 40px;flex:none;position:relative}#top>div{width:100%;max-width:568px;margin:auto;display:grid;gap:10px;color:var(--dark)}
-#tl li{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:8px 16px;font-size:18px}#tl li b{width:22px;color:var(--inner)}#tl li .big{margin-inline-start:auto;font-size:26px}#tl li.me{background:var(--inner);color:var(--dark)}#tl li.me b{color:var(--dark)}#tn{font-weight:600;font-size:15px}
+#tl li{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:14px;padding:8px 16px;font-size:18px}#tmore{color:#fff;width:100%}#tl li b{min-width:24px;color:var(--inner)}#tl li .big{margin-inline-start:auto;font-size:26px}#tl li.me{background:var(--inner);color:var(--dark)}#tl li.me b{color:var(--dark)}#tn{font-weight:600;font-size:15px}
 #hi{font-weight:600;font-size:18px}.hi{display:flex;align-items:center;justify-content:space-between;gap:10px}.hi button{padding-inline:0}
 #earth svg{position:absolute;top:0;left:50%;width:max(100%,760px);transform:translateX(-50%);height:auto}
 #stu{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--inner);color:var(--dark);font-weight:600;text-decoration:none}.or{display:flex;gap:10px}#code{letter-spacing:.3em;text-align:center;font-size:22px;direction:ltr}
@@ -141,7 +141,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <g transform="translate(300 54)"><rect x="-3" y="14" width="6" height="66" fill="#dfeef0"/><path d="M-9 78H9L0 104Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#ff8fb1"/></g>
 <g transform="translate(460 54)"><rect x="-3" y="14" width="6" height="96" fill="#dfeef0"/><path d="M-9 108H9L0 134Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#7be0ff"/></g>
 </svg></div>
-<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><p id="tn"></p><p style="font-size:14px">زياراتك وإجاباتك تتسجل، ويشوفها صاحب الموقع فقط.</p></div></section>
+<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><button id="tmore" aria-controls="tl" hidden>مشاهدة المزيد</button><p id="tn"></p><p style="font-size:14px">زياراتك وإجاباتك تتسجل، ويشوفها صاحب الموقع فقط.</p></div></section>
 <script>{
 // بنك الأسئلة: G = مصطلحات (الخيارات من نفس المجموعة)، M = اختيار من متعدد (أول خيار هو الصحيح)، F = صح أو خطأ مع التصحيح
 const CH=['تطور الكون','الميكانيكا السماوية','المعادن','الصخور','الصفائح الأرضية','الزلازل والبراكين'];
@@ -1471,20 +1471,21 @@ addEventListener('visibilitychange',()=>{if(document.hidden)logRound(true)});
 /* ---------- الاسم الثابت والتوب التاريخي ---------- */
 let ME=disk.get('ardh-me');if(!ME||typeof ME.p!=='number')ME={name:'',p:0,g:0,done:[]};
 if(!ME.name)try{ME.name=(localStorage.getItem('ardh-name')||'').trim().slice(0,14)}catch{}
-let top5=(disk.get('ardh-top5')||[]).filter(x=>x&&typeof x.name==='string'),rank=0,tstate='load';
+let top5=(disk.get('ardh-top5')||[]).filter(x=>x&&typeof x.name==='string'),rank=0,topAll=false,tstate='load';
 const nf=x=>Number(x).toLocaleString('en');
 let topAt=0,tries=0;
 async function syncTop(){
  try{const {uid}=await auth();
   if(ME.g&&ME.name&&ME.sent!==ME.name+ME.g)try{await write('top/'+uid,{name:ME.name,p:ME.p,g:ME.g});ME.sent=ME.name+ME.g;disk.set('ardh-me',ME)}catch{} // فشل الحفظ لا يمنع عرض التوب، ويعاد لاحقًا
-  const l=await fsPost('runQuery',{structuredQuery:{from:[{collectionId:'top'}],orderBy:[{field:{fieldPath:'p'},direction:'DESCENDING'}],limit:5}});
-  top5=l.filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),name:d.fields.name.stringValue,p:+d.fields.p.integerValue}));disk.set('ardh-top5',top5);tstate='ok';topAt=Date.now();rank=0;
+  const l=await fsPost('runQuery',{structuredQuery:{from:[{collectionId:'top'}],orderBy:[{field:{fieldPath:'p'},direction:'DESCENDING'}],limit:20}});
+  top5=l.filter(x=>x.document).map(({document:d})=>({id:d.name.split('/').pop(),name:d.fields.name.stringValue,p:+d.fields.p.integerValue}));disk.set('ardh-top5',top5);tstate='ok';topAt=Date.now();rank=top5.findIndex(x=>x.id===uid)+1;if(rank<6)rank=0;
   if(ME.g&&!top5.some(x=>x.id===uid))try{const c=await fsPost('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'top'}],where:{fieldFilter:{field:{fieldPath:'p'},op:'GREATER_THAN',value:enc(ME.p)}}},aggregations:[{alias:'c',count:{}}]}});rank=+(c[0]?.result?.aggregateFields?.c?.integerValue||0)+1}catch{}
  tries=0}catch{if(!topAt||Date.now()-topAt>60000)tstate='bad';if(tries++<5)setTimeout(syncTop,4000*tries)}drawTop()}
 function keepMe(){disk.set('ardh-me',ME);drawTop();if(!inClaude()){syncTop();visit().catch(()=>{})}}
 function drawTop(){
  const my=au?.uid||disk.get('ardh-fb')?.uid;
- $('tl').innerHTML=top5.map((x,k)=>`<li${x.id===my?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===my?' (أنت)':''}</span><span class="big">${nf(x.p)}</span></li>`).join('');
+ $('tmore').hidden=top5.length<6;$('tmore').textContent=topAll?'عرض أقل':'مشاهدة المزيد';$('tmore').setAttribute('aria-expanded',topAll);
+ $('tl').innerHTML=(topAll?top5:top5.slice(0,5)).map((x,k)=>`<li${x.id===my?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===my?' (أنت)':''}</span><span class="big">${nf(x.p)}</span></li>`).join('');
  $('tn').textContent=tstate==='bad'?'ما قدرنا نحدّث التوب الحين.'+(ME.g?' مجموعك '+nf(ME.p)+' نقطة ومحفوظ على جهازك.':''):tstate==='load'&&!top5.length?'جارٍ تحميل التوب…':!top5.length?'ما فيه أحد للحين. كمّل أول اختبار ويطلع اسمك هنا.':rank?`مجموعك ${nf(ME.p)} نقطة، وترتيبك ${rank}.`:!ME.g?'كمّل أي اختبار ويدخل اسمك في الترتيب.':'المجموع من التحديات والتدريب. مراجعة الأخطاء ما تنحسب.'}
 function startBoard(){syncTop();visit().catch(()=>{})}
 function bank(){ // يضيف نقاط الجولة للمجموع مرة واحدة: التحديات والتدريب، وليس مراجعة الأخطاء
@@ -1603,6 +1604,7 @@ $('join').onclick=()=>{const c=digits($('code').value);if(needName())return;if(c
 $('code').oninput=e=>e.target.value=digits(e.target.value);$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 $('bopen').onclick=()=>{badSub=-1;show('bad');drawBad()};$('bback').onclick=()=>hello();$('bgo').onclick=reviewBad;
 $('bsub').onclick=e=>{const b=e.target.closest('button');if(b){badSub=+b.dataset.v;drawBad()}};
+$('tmore').onclick=()=>{topAll=!topAll;drawTop();if(!topAll)$('top').scrollIntoView({block:'nearest'})};
 $('bl').onclick=e=>{const b=e.target.closest('button');if(b){delete BAD[b.dataset.k];disk.set('ardh-bad',BAD);drawBad()}};
 $('solo').onclick=()=>{S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};say('');show('lobby');lobby()};
 $('start').onclick=start;$('again').onclick=()=>{clear();if(S.g?.bad){quit();show('bad');return drawBad()}show('lobby');lobby()};
