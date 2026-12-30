@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}
 #live h2{font-size:21px;margin-bottom:6px}#live .crop{margin-block:8px}
 #kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center;font-size:14px;line-height:1.4}
 #kpi b{display:block;font:800 30px/1.1 "Baloo Bhaijaan 2",sans-serif}
-.list{padding-block:26px}.list>h2{font-size:26px;margin-bottom:14px}#files h3.sb{grid-column:1/-1;font-size:20px;margin-top:6px}
+.list{padding-block:26px}.sb{scroll-margin-top:12px}.list>h2{font-size:26px;margin-bottom:14px}#files h3.sb{grid-column:1/-1;font-size:20px;margin-top:6px}
 #files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .f{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center;text-align:start;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;font-weight:400}
 .f.here{border-color:var(--mark)}
@@ -98,6 +98,15 @@ button:disabled{opacity:.4;cursor:default}
 #acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #toast{position:fixed;z-index:20;top:12px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--mark);color:#14205a;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 6px 20px #0004}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.fold{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:14px 16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;margin-top:22px}
+.fold svg{flex:none;width:52px;height:44px}.fold b{display:block;font:800 22px/1.2 "Baloo Bhaijaan 2",sans-serif}.fold span span{display:block;font-weight:400;font-size:14px;color:var(--soft);line-height:1.5}
+#jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#fold h3{font-size:20px;margin:26px 0 4px}#fold .it{border-top:2px solid var(--line)}
+.goq{display:block;width:100%;padding:0;background:none;color:inherit;border:0;text-align:start;font:inherit;line-height:1.5}.goq .crop{margin-top:8px}
+.nb{margin-top:8px;padding:8px 12px;border-radius:10px;background:light-dark(#efeaff,#2b2263);white-space:pre-wrap;overflow-wrap:anywhere}.nb b{display:block;font-size:13px}
+#nt{border-top:2px solid var(--line);margin-top:12px;padding-top:8px}#nt>button{margin-top:8px}
+#nf{width:100%;margin-top:8px;font:16px/1.6 "Readex Pro",Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:2px solid #7a3ff2;border-radius:10px;padding:8px 12px;resize:vertical}
+.z.nt::after{content:"";position:absolute;top:0;right:0;border:.75cqw solid;border-color:#7a3ff2 #7a3ff2 transparent transparent}
 </style>
 </head>
 <body>
@@ -114,13 +123,20 @@ button:disabled{opacity:.4;cursor:default}
   <p id="hp"></p><button class="y" id="resume" hidden></button>
   <div id="live" hidden></div><div id="kpi"></div>
 </div></section>
+<div class="in"><button class="fold" id="toFold"><svg viewBox="0 0 52 44" aria-hidden="true"><path d="M2 8a4 4 0 0 1 4-4h13l5 6h22a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#ffd84a"/><path d="M20 21l12 12M32 21L20 33" stroke="#c4202f" stroke-width="4.5" stroke-linecap="round"/></svg><span><b>مجلد الأخطاء</b><span id="fcnt"></span></span></button></div>
 <section class="list in" id="mon" hidden>
   <h2>متابعة الإجابات</h2>
   <div class="tabs" id="tabs"></div>
   <div class="row"><button class="alt" id="ansT"></button><button class="alt" id="allT">اسمح بإعادة كل الأخطاء</button></div>
   <div id="its"></div><button class="alt" id="more">عرض المزيد</button>
 </section>
-<section class="list in"><h2>الملفات</h2><div id="files"></div></section>
+<section class="list in"><h2>الملفات</h2><div id="jump"></div><div id="files"></div></section>
+</main>
+
+<main id="fold" hidden>
+<div class="top"><div class="in"><button class="alt" id="fback">رجوع</button><h2>مجلد الأخطاء</h2></div></div>
+<section class="list in"><div class="tabs" id="ftabs"></div><p class="soft" id="fhint" style="margin:0"></p><button class="alt" id="fans" style="margin-top:12px"></button>
+<div id="fits"></div><button class="alt" id="fmore" style="margin-top:12px">عرض المزيد</button></section>
 </main>
 
 <main id="read" hidden>
@@ -139,6 +155,7 @@ button:disabled{opacity:.4;cursor:default}
   <div id="crop"></div><div id="chips"></div>
   <textarea id="field" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اكتب إجابتك بالإنجليزي"></textarea>
   <p id="msg" aria-live="polite"></p><div id="info"></div><div id="acts"></div>
+  <div id="nt"><div id="nv"></div><textarea id="nf" rows="2" maxlength="800" hidden></textarea><button class="alt" id="nb"></button></div>
 </div></section>
 </main>
 <div id="toast" role="status" hidden></div>
@@ -171,11 +188,23 @@ async function unlock(code){
 let FILES=[],BY={},DIR='';
 function setFiles(l){FILES=l;BY={};FILES.forEach((f,fi)=>{f.z=[];f.p.forEach(p=>p.z.forEach((z,i)=>f.z.push({...z,p,fi,id:p.n+'-'+i})));f.z.forEach(z=>BY[z.id]=z)})}
 const bin=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return new Uint8Array(await r.arrayBuffer())};
-let who=null,sup=false,rk=null,sk=null,A={},R={},D={},NET=null,ups=new Set;
+let who=null,sup=false,rk=null,sk=null,A={},R={},D={},N={},NR={},from='#home',fold=false,NET=null,ups=new Set;
 let cur=-1,view='w',zoom=innerWidth<700?1.6:1,sel=null,ans=false,tab='new',lim=12,wipe=0;
 let L=null,alive=new Set,seen=0;
 const rec=z=>(R[z.fi]||{})[z.id],stat=z=>{const s=rec(z)?.s;return s&&s!=='open'?s:''};
-const keep=()=>disk.set(who.sk,{R,D,seen});
+const keep=()=>disk.set(who.sk,{R,D,seen,N,NR});
+/* الملاحظات: N[ملف][سؤال]={s:{v,t} من الطالب, m:{v,t} من المشرف}، كل طرف يغيّر ملاحظته فقط */
+const note=(z,w)=>{const n=(N[z.fi]||{})[z.id]?.[w];return n?.v?n:null},mine=()=>sup?'m':'s',other=()=>sup?'s':'m';
+const fresh=z=>{const n=note(z,other());return!!n&&n.t>(NR[z.id]||0)},noted=z=>note(z,'s')||note(z,'m');
+const NW=w=>w==='s'?(sup?'ملاحظة الطالب':'ملاحظتك'):(sup?'ملاحظتك للطالب':'ملاحظة المشرف');
+const nbox=z=>['s','m'].map(w=>{const n=note(z,w);return n?`<div class="nb"><b>${NW(w)} <span class="soft">${when(n.t)}</span></b>${esc(n.v)}</div>`:''}).join('');
+function putN(z,v){const o=((N[z.fi]??={})[z.id]??={}),w=mine();o[w]={v,t:Math.max(Date.now(),(o[w]?.t||0)+1)};keep();clearTimeout(tm['n'+z.fi]);tm['n'+z.fi]=setTimeout(()=>pubN(z.fi),200);changed(z.fi,[z.id])}
+async function pubN(i,k){if(N[i]&&Object.keys(N[i]).length)NET?.pub(T()+'n/'+i+'/'+who.r,await seal(rk,N[i]),k)}
+function mergeN(i,m){const ch=[];for(const id in m){if(BY[id]?.fi!==i)continue;for(const w of['s','m']){const n=m[id]?.[w],o=N[i]?.[id]?.[w];
+  if(!n||!Number.isFinite(n.t)||typeof n.v!=='string'||o&&o.t>=n.t)continue;((N[i]??={})[id]??={})[w]={v:n.v.slice(0,800),t:n.t};ch.push(id);
+  if(sel?.id===id&&w===other())NR[id]=n.t;
+  if(w===other()&&n.v&&n.t>Date.now()-90000)toast((sup?'ملاحظة من الطالب: ':'ملاحظة من المشرف: ')+pos(BY[id]))}}
+  if(ch.length){keep();changed(i,ch)}}
 const count=i=>{const c={ok:0,bad:0,wait:0,all:0};for(const z of i==null?FILES.flatMap(f=>f.z):FILES[i].z){c.all++;const s=stat(z);if(s==='ok')c.ok++;else if(s==='wait')c.wait++;else if(s)c.bad++}c.left=c.all-c.ok-c.bad-c.wait;return c};
 const bar=c=>`<u style="width:${c.ok/c.all*100}%"></u><s style="width:${c.bad/c.all*100}%"></s><i style="width:${c.wait/c.all*100}%"></i>`;
 const pos=z=>`${FILES[z.fi].t}، الإجابة ${FILES[z.fi].z.indexOf(z)+1}`;
@@ -208,12 +237,12 @@ const T=()=>who.room.t,tm={};
 async function pubNow(i,k){if(R[i]&&Object.keys(R[i]).length)NET?.pub(T()+'r/'+i+'/'+who.r,await seal(rk,R[i]),k)}
 const pub=i=>{clearTimeout(tm[i]);tm[i]=setTimeout(()=>pubNow(i),200)};
 function connect(){
-  NET=mq(T()+'#',sup?null:T()+'live',k=>{ups.add(k);netUI();if(!sup)live(k);setTimeout(()=>Object.keys(R).forEach(i=>pubNow(i,k)),3000)},
+  NET=mq(T()+'#',sup?null:T()+'live',k=>{ups.add(k);netUI();if(!sup)live(k);setTimeout(()=>{Object.keys(R).forEach(i=>pubNow(i,k));Object.keys(N).forEach(i=>pubN(i,k))},3000)},
    k=>{ups.delete(k);gone(k);netUI()},async(k,top,v)=>{
     const [a,i,by]=top.slice(T().length).split('/');
     if(a==='live'){if(!sup)return;if(!v)return gone(k);try{const l=JSON.parse(td.decode(await open_(rk,un64(v))));alive.add(k);if(!L||l.at>=L.at){L=l;seen=Date.now();liveUI()}}catch{}return}
-    if(a!=='r'||!FILES[i]||by===who.r&&!v||!v)return;
-    try{merge(+i,JSON.parse(td.decode(await open_(rk,un64(v)))))}catch{}
+    if(a!=='r'&&a!=='n'||!FILES[i]||!v)return;
+    try{(a==='n'?mergeN:merge)(+i,JSON.parse(td.decode(await open_(rk,un64(v)))))}catch{}
    })}
 function gone(k){if(alive.delete(k)&&!alive.size){seen=Date.now();keep();liveUI()}}
 function merge(i,m){
@@ -226,7 +255,7 @@ function merge(i,m){
 let ht=0;
 function changed(i,ids){
   if(cur===i&&view==='w'){ids.forEach(id=>paint(BY[id]));stats();if(sel&&ids.includes(sel.id))dock()}
-  if(cur<0){clearTimeout(ht);ht=setTimeout(()=>cur<0&&home(),150)}}
+  if(cur<0){clearTimeout(ht);ht=setTimeout(()=>cur<0&&refresh(),150)}}
 // مكان الطالب الآن، يُرسل للمشرف
 let lt=0;
 async function live(k){if(sup||!NET)return;const z=sel;NET.pub(T()+'live',await seal(rk,{f:cur,q:z?.id||'',d:z&&!stat(z)?String(D[z.id]??'').slice(0,1500):'',off:document.hidden,at:Date.now()}),k)}
@@ -253,7 +282,8 @@ function home(){
   let sb='';$('files').innerHTML=FILES.map((f,i)=>{const c=count(i),h=f.s!==sb?`<h3 class="sb">${sb=f.s}</h3>`:'';return h+`<button class="f" data-i="${i}"><img src="${DIR}p/t${i}.webp" alt="" loading="lazy"><div><h3>${f.t}</h3><span>${f.d}</span><span>${c.left<c.all?`حل ${c.all-c.left} من ${c.all}، صح ${c.ok}، خطأ ${c.bad}${c.wait?`، ينتظر ${c.wait}`:''}`:`${c.all} إجابة`}</span><div class="bar">${bar(c)}</div></div></button>`}).join('');
   $('resume').hidden=sup;const i=FILES.findIndex((f,i)=>{const c=count(i);return c.left&&c.left<c.all}),j=i<0?FILES.findIndex((f,i)=>count(i).left):i;
   $('resume').textContent=(i<0?'ابدأ من ':'كمّل ')+(FILES[j]?.t||'');$('resume').dataset.i=j;if(j<0)$('resume').hidden=true;
-  $('mon').hidden=!sup;if(sup)monitor();liveUI()}
+  $('mon').hidden=!sup;if(sup)monitor();foldInfo();
+  const gs=[...new Set(FILES.map(f=>f.s))];$('jump').innerHTML=gs.length>1?gs.map((g,i)=>`<button class="alt" data-g="${i}">${g}</button>`).join(''):'';liveUI()}
 function liveUI(){
   const e=$('live');e.hidden=!sup&&ups.size>0;if(e.hidden)return paintHere();
   if(!sup){e.innerHTML=`<span class="dot idle"></span>غير متصل الآن. إجاباتك محفوظة وتوصل للمشرف أول ما يرجع الاتصال.`;return}
@@ -273,6 +303,20 @@ function monitor(){
   const l=all.filter(x=>TABS[tab][1](x[1].s)),W=Math.min(760,$('its').clientWidth||340);
   $('its').innerHTML=l.slice(0,lim).map(([z,r])=>`<div class="it" data-id="${z.id}"><div class="row"><b>${pos(z)}</b><b class="${r.s==='ok'?'okc':r.s==='bad'?'badc':''}">${NAME[r.s]}</b><span class="soft r">${when(r.t)}</span></div><div style="margin-top:8px">${crop(z,W)}</div><p>إجابته: ${said(z,r.v)}</p>${ans?`<p>الصحيح: ${good(z)}</p>`:''}<div class="row">${btns(z)}<button class="alt" data-go="${z.id}">افتحه في الصفحة</button></div></div>`).join('')||`<p class="soft">${tab==='bad'?'ما فيه أخطاء مسجلة.':tab==='wait'?'ما فيه شيء ينتظر تصحيحك.':'ما وصلت أي إجابة للحين. أول ما يحل الطالب تظهر هنا.'}</p>`;
   $('more').hidden=l.length<=lim}
+/* ---------- مجلد الأخطاء ---------- */
+const FT={bad:['الأخطاء',z=>{const r=rec(z);return!!r&&(r.s==='bad'||r.s==='shown'||r.s==='open'&&r.h?.length>0)}],fix:['صحّحها بعد الإعادة',z=>{const r=rec(z);return r?.s==='ok'&&r.h?.length>0}],note:['الملاحظات',z=>!!noted(z)]};
+let ftab='bad',flim=25,fy=0;
+const allz=f=>FILES.flatMap(x=>x.z).filter(f);
+function foldInfo(){const n=allz(FT.note[1]),w=n.filter(fresh).length;$('fcnt').textContent=`${allz(FT.bad[1]).length} خطأ، ${n.length} ملاحظة`+(w?`، منها ${w} جديدة`:'')}
+function folder(){
+  $('ftabs').innerHTML=Object.entries(FT).map(([k,[t,f]])=>`<button data-ft="${k}" aria-pressed="${k===ftab}">${t} (${allz(f).length})</button>`).join('');
+  $('fhint').textContent={bad:'اضغط على أي سؤال ينقلك إلى مكانه في النموذج.',fix:'أسئلة أخطأ فيها الطالب ثم حلها صح.',note:sup?'ملاحظات الطالب وملاحظاتك على الأسئلة.':'ملاحظاتك وملاحظات المشرف. تكتبها من داخل السؤال.'}[ftab];
+  $('fans').hidden=!sup;$('fans').textContent=ans?'أخفِ الإجابات الصحيحة':'أظهر الإجابات الصحيحة';
+  const l=allz(FT[ftab][1]),W=Math.min(760,$('fits').clientWidth||340);let g=-1;
+  $('fits').innerHTML=l.slice(0,flim).map(z=>{const r=rec(z)||{},s=stat(z),h=g!==z.fi?`<h3>${FILES[g=z.fi].t} (${l.filter(q=>q.fi===z.fi).length})</h3>`:'';
+    return h+`<div class="it" data-id="${z.id}"><button class="goq" data-go="${z.id}"><span class="row"><b>الإجابة ${FILES[z.fi].z.indexOf(z)+1}، صفحة ${FILES[z.fi].p.indexOf(z.p)+1}</b>${r.s?`<b class="${s==='ok'?'okc':s==='bad'?'badc':''}">${sup||s!=='wait'&&s!=='shown'&&r.s!=='open'?NAME[r.s]:{wait:'عند المشرف',shown:'أرسلها لك المشرف',open:'مسموح لك تعيدها'}[r.s]}</b>`:''}${fresh(z)?'<b class="okc">ملاحظة جديدة</b>':''}</span>${crop(z,W)}</button>${s?`<p>${sup?'إجابته':'إجابتك'}: ${said(z,r.v)}</p>`:''}${r.h?.length?`<p class="soft">محاولات خاطئة سابقة: ${r.h.map(v=>said(z,v)).join('، ')}</p>`:''}${sup&&ans?`<p>الصحيح: ${good(z)}</p>`:''}${nbox(z)}<div class="row"><button data-go="${z.id}">افتحه في النموذج</button>${sup&&s?btns(z).replace('class=""','class="alt"'):''}</div></div>`}).join('')||`<p class="soft" style="margin-top:20px">${{bad:'ما فيه أخطاء الآن.',fix:'ما فيه أسئلة مصححة للحين.',note:'ما فيه ملاحظات للحين. افتح أي سؤال واكتب ملاحظتك تحته.'}[ftab]}</p>`;
+  $('fmore').hidden=l.length<=flim}
+const refresh=()=>fold?folder():home();
 const btns=z=>{const s=stat(z),b=(a,t,c='alt')=>`<button class="${c}" data-a="${a}">${t}</button>`;return(s?b('open','اسمح بإعادة الحل',''):'')+(s&&s!=='ok'?b('ok','احسبها صح'):'')+(s==='ok'||s==='wait'?b('bad','احسبها خطأ'):'')+(s!=='ok'&&s!=='shown'?b('shown','أرسل الإجابة للطالب'):'')};
 function act(z,a){const r=rec(z)||{};
   if(a==='open')put(z,{s:'open',v:'',a:undefined,h:[...(r.h||[]),...(r.s==='bad'&&r.v!==''?[r.v]:[])].slice(-5)});
@@ -293,7 +337,7 @@ function size(){const w=Math.min(980,$('wrap').clientWidth-16)*zoom;document.que
 const els=z=>document.querySelectorAll(`#wrap [data-id="${z.id}"]`);
 function paint(z){
   const r=rec(z)||{},s=stat(z),here=sup&&alive.size>0&&L?.q===z.id,dr=s?'':sup?(here?L.d:''):D[z.id]??'',show=sup&&ans;
-  els(z).forEach(e=>{e.classList.toggle('now',sel===z);e.classList.toggle('here',here);
+  const nn=!!noted(z);els(z).forEach(e=>{e.classList.toggle('now',sel===z);e.classList.toggle('nt',nn&&!(+e.dataset.j>0));e.classList.toggle('here',here);
     if(z.k==='c'){const j=+e.dataset.j;e.classList.toggle('lock',!!s);
       e.classList.toggle('pick',!s&&dr!==''&&+dr===j);e.classList.toggle('sel',(s==='bad'||s==='shown')&&r.v!==''&&+r.v===j);
       e.classList.toggle('good',s==='ok'&&+r.v===j||s==='shown'&&r.a===j||show&&right(z)===j);return}
@@ -310,7 +354,7 @@ function stats(){
 
 /* ---------- خانة السؤال ---------- */
 function openQ(z,scroll){
-  const old=sel;sel=z;if(old)paint(old);paint(z);$('dock').hidden=false;const f=FILES[cur];
+  const old=sel;sel=z;if(old)paint(old);paint(z);$('dock').hidden=false;$('nf').hidden=true;{const n=note(z,other());if(n&&fresh(z)){NR[z.id]=n.t;keep()}}const f=FILES[cur];
   $('lab').textContent=`الإجابة ${f.z.indexOf(z)+1} من ${f.z.length}، صفحة ${f.p.indexOf(z.p)+1}`;
   $('field').value=D[z.id]??'';$('field').rows=z.k==='o'&&z.r[3]>60?4:1;dock();liveSoon();
   if(!sup&&z.k!=='c'&&!z.ch&&!stat(z))$('field').focus({preventScroll:true});
@@ -332,7 +376,9 @@ function dock(){
     $('info').innerHTML=s&&s!=='shown'||s&&z.k==='o'?`<p>إجابتك: ${said(z,r.v)}</p>`:'';if(s==='shown'&&z.k!=='c')$('info').innerHTML+=`<div class="a" style="margin-top:8px"><span class="en">${esc(r.a)}</span></div>`;
     $('acts').innerHTML=(s?'':`<button id="sub" ${String(D[z.id]??'').trim()===''?'disabled':''}>${z.k==='o'?'أرسل للمشرف':'أكّد الإجابة'}</button>`)+'<button class="y" data-nx>السؤال التالي</button>';
   }
+  $('nv').innerHTML=nbox(z);nbtn();
   document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px')}
+const nbtn=()=>{$('nb').textContent=!$('nf').hidden?'احفظ الملاحظة':note(sel,mine())?'عدّل ملاحظتك':sup?'اكتب ملاحظة للطالب':'اكتب ملاحظة على السؤال'};
 function close(){const o=sel;sel=null;$('dock').hidden=true;document.documentElement.style.setProperty('--dock','0px');if(o&&cur>=0)paint(o);liveSoon()}
 const draft=v=>{D[sel.id]=v;keep();paint(sel);liveSoon()};
 let busy=false;
@@ -348,15 +394,15 @@ function next(){
 /* ---------- التنقل والأزرار ---------- */
 let jump=null;
 function route(){
-  if(!who)return;const m=/^#file-(\d+)$/.exec(location.hash),i=m?m[1]-1:-1;sel=null;$('dock').hidden=true;document.documentElement.style.setProperty('--dock','0px');
-  cur=FILES[i]?i:-1;view='w';wipe=0;$('home').hidden=cur>=0;$('read').hidden=cur<0;scrollTo(0,0);cur>=0?draw():home();
+  if(!who)return;fold=location.hash==='#mistakes';const m=/^#file-(\d+)$/.exec(location.hash),i=m?m[1]-1:-1;sel=null;$('dock').hidden=true;document.documentElement.style.setProperty('--dock','0px');
+  cur=FILES[i]?i:-1;view='w';wipe=0;$('home').hidden=cur>=0||fold;$('fold').hidden=!fold;$('read').hidden=cur<0;scrollTo(0,0);cur>=0?draw():refresh();if(cur<0){from=fold?'#mistakes':'#home';if(fold)scrollTo(0,fy);fy=0}
   if(jump&&jump.fi===cur){openQ(jump,true)}jump=null;liveSoon()}
 const go=h=>{if(location.hash===h)route();else location.hash=h};
-const goto=z=>{jump=z;go('#file-'+(z.fi+1))};
-const flip=()=>{ans=!ans;ses.set('nb-ans',ans);if(cur>=0&&view==='w')FILES[cur].z.forEach(z=>paint(z));if(sel)dock();if(cur<0)home()};
+const goto=z=>{jump=z;if(fold)fy=scrollY;go('#file-'+(z.fi+1))};
+const flip=()=>{ans=!ans;ses.set('nb-ans',ans);if(cur>=0&&view==='w')FILES[cur].z.forEach(z=>paint(z));if(sel)dock();if(cur<0)refresh()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!who)return;const d=b.dataset;
-  if('ans'in d&&sup)return flip();if('nx'in d)return next();if(d.go&&sup)return goto(BY[d.go]);
+  if('ans'in d&&sup)return flip();if('nx'in d)return next();if(d.go)return goto(BY[d.go]);if(d.ft){ftab=d.ft;flim=25;return folder()}if(d.g)return document.querySelectorAll('#files .sb')[d.g]?.scrollIntoView({behavior:'smooth'});
   if(d.a&&sup)return act(BY[b.closest('.it')?.dataset.id]||sel,d.a);
   if(d.t&&sup){tab=d.t;lim=12;return monitor()}
   if(b.id==='sub')return submit();
@@ -364,9 +410,11 @@ document.addEventListener('click',e=>{
   if(b.classList.contains('z')){const z=BY[d.id];if(sel!==z)openQ(z);if(z.k==='c'&&!sup&&!stat(z)){draft(+d.j);dock()}}});
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){draft(e.target.textContent);dock()}};
 $('field').oninput=e=>{draft(e.target.value);const s=$('sub');if(s)s.disabled=!e.target.value.trim()};
+$('nb').onclick=()=>{const f=$('nf');if(f.hidden){f.hidden=false;f.value=note(sel,mine())?.v||'';f.setAttribute('aria-label',sup?'ملاحظتك للطالب':'ملاحظتك على السؤال');f.placeholder=sup?'مثال: راجع قاعدة since و for':'مثال: ما فهمت هذا السؤال';nbtn();f.focus();return}
+  const v=f.value.trim(),o=note(sel,mine())?.v||'';f.hidden=true;if(v!==o){putN(sel,v);toast(v?(sup?'وصلت ملاحظتك للطالب':'انحفظت ملاحظتك وتوصل للمشرف'):'انحذفت ملاحظتك')}dock()};
 $('field').onkeydown=e=>{if(e.key==='Enter'&&sel.k==='t'){e.preventDefault();submit()}};
 $('resume').onclick=e=>go('#file-'+(+e.currentTarget.dataset.i+1));
-$('back').onclick=()=>go('#home');$('nextf').onclick=()=>go('#file-'+(cur+2));$('x').onclick=close;
+$('back').onclick=()=>go(from);$('toFold').onclick=()=>{fy=0;go('#mistakes')};$('fback').onclick=()=>go('#home');$('fans').onclick=flip;$('fmore').onclick=()=>{flim+=25;folder()};$('nextf').onclick=()=>go('#file-'+(cur+2));$('x').onclick=close;
 $('mW').onclick=()=>{view='w';draw()};$('mK').onclick=()=>{close();view='k';draw()};
 $('ansT').onclick=flip;$('more').onclick=()=>{lim+=20;monitor()};
 $('allT').onclick=()=>{let n=0;FILES.forEach(f=>f.z.forEach(z=>{if(stat(z)==='bad'){act(z,'open');n++}}));toast(`سمحت له بإعادة ${n} سؤال`)};
@@ -382,7 +430,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',()=>{$('dock')
 /* ---------- الدخول ---------- */
 async function enter(w){
   who=w;sup=w.r==='m';rk=await aes(un64(w.room.k));DIR=w.dir+'/';setFiles(JSON.parse(td.decode(await open_(rk,await bin(DIR+'d.bin')))));
-  const o=disk.get(w.sk)||{};R=o.R||{};D=o.D||{};seen=o.seen||0;ans=!!ses.get('nb-ans');
+  const o=disk.get(w.sk)||{};R=o.R||{};D=o.D||{};N=o.N||{};NR=o.NR||{};seen=o.seen||0;ans=!!ses.get('nb-ans');
   if(sup){sk=await aes(un64(w.sup));A=JSON.parse(td.decode(await open_(sk,await bin(DIR+'a.bin'))))}
   connect();
   if(!sup&&!Object.keys(R).length){$('lmsg').textContent='نسترجع تقدمك…';await new Promise(r=>setTimeout(r,3500))}
