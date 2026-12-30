@@ -95,17 +95,17 @@ function result(p,k){
  if(s.k==='tf'||s.k==='n'){const t=v=>s.k==='tf'?(v?'صح':'خطأ'):v;h=`<p class="v ${a.s?'ok':'no'}">${a.s?'إجابتك صحيحة':'إجابتك: '+t(a.v)+'، والصحيح: '+t(s.a)}</p>`}
  else if(s.k==='m')h=`<p class="v ${a.s?'ok':'no'}">${a.s?'إجابتك صحيحة':'غلط، والصحيح محدد بالأخضر'}</p>`;
  else h=(a.v?`<p>إجابتك: <bdi>${esc(a.v)}</bdi></p>`:'')+`<p class="soft">إجابة الملف:</p>${big(p,s)}<div class="row"><button data-a="self" data-v="1" ${a.s===1?'class="go"':''}>جاوبتها صح</button><button data-a="self" data-v="0" ${a.s===0?'class="go"':''}>غلطت فيها</button></div>`;
- B.innerHTML=h+note(s)+nav()+`<button data-a="redo" class="soft" style="background:none">أخفِها وجاوب من جديد</button>`}
+ B.innerHTML=h+(s.any?'':note(s))+nav()+`<button data-a="redo" class="soft" style="background:none">أخفِها وجاوب من جديد</button>`}
 $('sb').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!cur)return;const{p,k}=cur,s=F.p[p].s[k],A=b.dataset.a;
  if(A==='close'){$('sh').hidden=true;document.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'))}
  if(A==='next')go(next());
- if(A==='v'){const v=+b.dataset.v;mark(p,k,v===s.a?1:0,v);focus(p,k);result(p,k)}
+ if(A==='v'){const v=+b.dataset.v;mark(p,k,s.any||v===s.a?1:0,v);focus(p,k);result(p,k)}
  if(A==='show'){const v=$('an').value.trim();mark(p,k,2,v||undefined);focus(p,k);result(p,k)}
  if(A==='self'){const o=st(F)[key(p,k)];mark(p,k,+b.dataset.v,o.v);go(next())}
  if(A==='redo'){delete st(F)[key(p,k)];save();redraw(p);stat();ask(p,k)}};
 $('sb').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='an')$('sb').querySelector('[data-a=show]').click()};
 $('pages').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=+b.dataset.p,k=+b.dataset.k,s=F.p[p].s[k];
- if(b.dataset.n){cur={p,k};$('sh').hidden=false;$('sb').innerHTML=note(s)+`<button data-a="close">إغلاق</button>`;return}
+ if(b.dataset.n){cur={p,k};$('sh').hidden=false;$('sb').innerHTML=note(s)+`<button data-a="close">إغلاق</button>`+(s.any&&!all?'<button data-a="redo" class="soft" style="background:none">أخفِها وجاوب من جديد</button>':'');return}
  if(all)return;if(s.k==='m'&&!st(F)[key(p,k)]){const o=+b.dataset.o;cur={p,k};mark(p,k,hit(s,o)?1:0,o);if(s.c||!$('sh').hidden){$('sh').hidden=false;result(p,k)}return}
  ask(p,k)};
 $('fs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)location.hash=b.dataset.f};
@@ -117,7 +117,7 @@ $('rs').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textConten
 addEventListener('resize',()=>F&&size());
 const route=()=>{const [h0,pg]=location.hash.slice(1).split('@'),h=h0.replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h)){open_(h);if(+pg>1)requestAnimationFrame(()=>{const e=$('pages').children[pg-1];if(e)scrollBy(0,e.getBoundingClientRect().top-$('bar').offsetHeight-8)})}else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
 addEventListener('hashchange',route);
-fetch('study/data.json?v=3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
+fetch('study/data.json?v=4').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);for(const f of D)f.p.forEach((P,p)=>P.s.forEach((x,k)=>{const a=x.any&&st(f)[key(p,k)];if(a&&!a.s)a.s=1}));save();route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
 }</script><script>
 /* وقت الموقع: ثوانٍ تتجمع على الجهاز والصفحة ظاهرة وفيه حركة خلال آخر 5 دقائق */
 {let last=Date.now(),act=last;for(const e of['pointerdown','keydown','scroll','touchstart'])addEventListener(e,()=>act=Date.now(),{passive:true,capture:true});
