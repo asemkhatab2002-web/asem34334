@@ -44,6 +44,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const KEY='ardh-study';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch{}};
 let D=[],F=null,all=false,cur=null,zoom=1,io;
+const hit=(s,o)=>o===s.a||o===s.a2;
 const st=f=>ST[f.id]??={},key=(p,k)=>p+'-'+k,total=f=>f.p.reduce((s,p)=>s+p.s.length,0);
 const score=f=>{const v=Object.values(ST[f.id]||{});return[v.length,v.filter(x=>x.s===1).length]};
 const url=(p,q)=>`study/${F.id}${p+1}${q?'q':''}.webp`;
@@ -55,7 +56,7 @@ const pad=(b,m)=>[b[0]-m,b[1]-m,b[2]+m,b[3]+m];
 const crop=(b,P,p)=>{const w=b[2]-b[0],h=b[3]-b[1];return`background-image:url(${url(p)});background-size:${P.w/w*100}% ${P.h/h*100}%;background-position:${b[0]/(P.w-w)*100}% ${b[1]/(P.h-h)*100}%`};
 function layer(p){ // يرسم أماكن الإجابات فوق الصفحة
  const P=F.p[p],S=st(F);return P.s.map((s,k)=>{const a=S[key(p,k)],d=`data-p="${p}" data-k="${k}"`;let h='';
-  if(s.k==='m')h=s.r.map((b,o)=>{const c=all?(o===s.a?'ok':''):a?(o===s.a?'ok':o===a.v?'no':''):'';return`<button class="op ${c}" ${d} data-o="${o}" style="${pc(b,P)}" aria-label="خيار ${o+1}"></button>`}).join('');
+  if(s.k==='m')h=s.r.map((b,o)=>{const c=all?(hit(s,o)?'ok':''):a?(hit(s,o)?'ok':o===a.v?'no':''):'';return`<button class="op ${c}" ${d} data-o="${o}" style="${pc(b,P)}" aria-label="خيار ${o+1}"></button>`}).join('');
   else{h=s.r.map((b,j)=>{const m=s.k==='t'?1.5:2.5,q=pad(b,m);return`<button class="sl ${a?'s'+a.s:''}" ${d} style="${pc(q,P)};${a&&!all?crop(q,P,p):''}" aria-label="${a?'إجابة مكشوفة':'فراغ، اضغط للإجابة'}" ${j?'tabindex="-1"':''}></button>`}).join('');
    if(a&&!all&&s.x)h+=s.x.map(b=>`<span class="cor" style="${pc(b,P)};${crop(b,P,p)}"></span>`).join('')}
   if(s.c&&(a||all)){const b=s.k==='m'?s.r[s.a]:s.r[0];h+=`<button class="nt" ${d} data-n="1" style="left:calc(${b[2]/P.w*100}% - 8px);top:calc(${b[1]/P.h*100}% - 10px)" aria-label="تنبيه على الإجابة">!</button>`}
@@ -105,7 +106,7 @@ $('sb').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!cur)return;cons
 $('sb').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='an')$('sb').querySelector('[data-a=show]').click()};
 $('pages').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const p=+b.dataset.p,k=+b.dataset.k,s=F.p[p].s[k];
  if(b.dataset.n){cur={p,k};$('sh').hidden=false;$('sb').innerHTML=note(s)+`<button data-a="close">إغلاق</button>`;return}
- if(all)return;if(s.k==='m'&&!st(F)[key(p,k)]){const o=+b.dataset.o;cur={p,k};mark(p,k,o===s.a?1:0,o);if(s.c||!$('sh').hidden){$('sh').hidden=false;result(p,k)}return}
+ if(all)return;if(s.k==='m'&&!st(F)[key(p,k)]){const o=+b.dataset.o;cur={p,k};mark(p,k,hit(s,o)?1:0,o);if(s.c||!$('sh').hidden){$('sh').hidden=false;result(p,k)}return}
  ask(p,k)};
 $('fs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)location.hash=b.dataset.f};
 $('bk').onclick=()=>{location.hash=''};$('hid').onclick=()=>setAll(false);$('shw').onclick=()=>setAll(true);
@@ -113,7 +114,7 @@ const zm=f=>{const w=$('wrap'),c=(w.scrollLeft)/w.scrollWidth,y=scrollY/document
 $('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);
 $('rs').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للمسح';setTimeout(()=>{delete b.dataset.s;b.textContent='امسح إجاباتي وابدأ من جديد'},3000);return}delete ST[F.id];save();setAll(false);stat();scrollTo(0,0)};
 addEventListener('resize',()=>F&&size());
-const route=()=>{const h=location.hash.slice(1);if(D.some(f=>f.id===h))open_(h);else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
+const route=()=>{const h=location.hash.slice(1).replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h))open_(h);else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
 addEventListener('hashchange',route);
-fetch('study/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','chem1','chem2','chem3','chem4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
+fetch('study/data.json?v=2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
 }</script></body></html>
