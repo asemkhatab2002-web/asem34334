@@ -109,12 +109,13 @@ $('pages').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const p
  if(all)return;if(s.k==='m'&&!st(F)[key(p,k)]){const o=+b.dataset.o;cur={p,k};mark(p,k,hit(s,o)?1:0,o);if(s.c||!$('sh').hidden){$('sh').hidden=false;result(p,k)}return}
  ask(p,k)};
 $('fs').onclick=e=>{const b=e.target.closest('[data-f]');if(b)location.hash=b.dataset.f};
-$('bk').onclick=()=>{location.hash=''};$('hid').onclick=()=>setAll(false);$('shw').onclick=()=>setAll(true);
+const NG=/[?&]night/.test(location.search);if(NG){$('bk').textContent='ارجع لخطتك';const a=document.querySelector('#list a.b');a.href='./#night';a.textContent='ارجع لخطتك'}
+$('bk').onclick=()=>{if(NG)location.href='./#night';else location.hash=''};$('hid').onclick=()=>setAll(false);$('shw').onclick=()=>setAll(true);
 const zm=f=>{const w=$('wrap'),c=(w.scrollLeft)/w.scrollWidth,y=scrollY/document.body.scrollHeight;zoom=Math.max(.9,Math.min(3.5,zoom*f));size();w.scrollLeft=c*w.scrollWidth;scrollTo(0,y*document.body.scrollHeight)};
 $('zi').onclick=()=>zm(1.25);$('zo').onclick=()=>zm(.8);
 $('rs').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للمسح';setTimeout(()=>{delete b.dataset.s;b.textContent='امسح إجاباتي وابدأ من جديد'},3000);return}delete ST[F.id];save();setAll(false);stat();scrollTo(0,0)};
 addEventListener('resize',()=>F&&size());
-const route=()=>{const h=location.hash.slice(1).replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h))open_(h);else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
+const route=()=>{const [h0,pg]=location.hash.slice(1).split('@'),h=h0.replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h)){open_(h);if(+pg>1)requestAnimationFrame(()=>{const e=$('pages').children[pg-1];if(e)scrollBy(0,e.getBoundingClientRect().top-$('bar').offsetHeight-8)})}else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
 addEventListener('hashchange',route);
 fetch('study/data.json?v=3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
 }</script></body></html>

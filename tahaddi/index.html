@@ -53,6 +53,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 <div class="lab"><label for="code">معك كود؟</label><div class="or"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="join">ادخل</button></div></div>
 <div class="row"><button id="solo">تدرّب لوحدك</button><button id="bopen">أخطائي <span class="tag" id="bn">0</span></button></div>
 <a id="stu" href="study.html">ملفات المذاكرة</a>
+<button id="nopen">ليلة الاختبار: خطة على وقتك</button>
 </section>
 <section id="bad" hidden><h1>مجلد أخطائي</h1><p class="note" id="bnote"></p><div class="chips" id="bsub"></div><button class="go" id="bgo"></button><ul id="bl"></ul><button class="quiet" id="bback">الصفحة الرئيسية</button></section>
 <style>
@@ -64,6 +65,24 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:8px 14px;min-height:44px;font-weight:400}
 .chips button[aria-pressed=true]{background:var(--inner);color:var(--dark);font-weight:600}
 </style>
+<style>
+#nnow{background:var(--inner);color:var(--dark);border-radius:22px;padding:18px;display:grid;gap:10px}#nnow .note{color:var(--dark);font-weight:600}#nnow button:not(.go):not(.quiet){color:#fff}#nnow .quiet{color:var(--dark)}
+.go2{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:var(--outer);color:var(--dark);font-weight:600;font-size:18px;text-decoration:none}
+#nb{height:10px;background:var(--deep);border-radius:5px;overflow:hidden}#nb i{display:block;height:100%;background:var(--inner);border-radius:5px}
+#nl li{background:var(--deep);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}#nl b{font-weight:600}#nl .note{flex:none;font-size:14px}#nl .dn b{color:var(--soft);font-weight:400}
+#nlate{background:var(--deep);border:2px solid var(--outer);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+</style>
+<section id="night" hidden>
+<div id="nform" style="display:grid;gap:16px"><h1>ليلة الاختبار</h1><p class="note">قل لنا المادة وكم باقي لك، ونعطيك خطة جاهزة تبدأ بأضعف فصولك.</p>
+<div class="lab"><span>اختبارك في</span><div class="chips" id="nsub"></div></div>
+<div class="lab"><span>الفصول الداخلة</span><div class="chips" id="nchs"></div></div>
+<div class="lab"><span>كم باقي على الاختبار؟</span><div class="chips" id="nh"></div></div>
+<p class="note" id="nnote"></p><button class="go" id="nmake">سوّ الخطة</button><button class="quiet" id="nx">ارجع لخطتي الحالية</button></div>
+<div id="nplan" style="display:grid;gap:16px"><h1 id="nt"></h1><div id="nb"><i></i></div><p class="note" id="ns"></p>
+<div id="nlate"><p></p><button id="nre">رتّب الباقي على وقتي</button></div><div id="nnow"></div>
+<h2>خطتك</h2><ul id="nl"></ul><p class="note" id="nskip"></p><button id="nnew">خطة جديدة</button></div>
+<button class="quiet" id="nback">الصفحة الرئيسية</button>
+</section>
 <section id="lobby" hidden>
 <div class="codebox" id="cbox"><span class="note">كود الغرفة</span><span class="big" id="lcode"></span><button id="copy">انسخ الكود</button></div>
 <div id="pwrap"><h2>اللاعبون</h2><ul id="plist" style="margin-top:8px"></ul></div>
@@ -1311,6 +1330,91 @@ const MT=[
 [22,"ما الصورة القياسية للمعادلة $x^2+y^2+12x−8y+36=0$؟","$(x+6)^2+(y−4)^2=16$","$(x−6)^2+(y+4)^2=16$","$(x+6)^2+(y−4)^2=36$","$(x+6)^2+(y−4)^2=4$"],
 [22,"ما الصورة القياسية للمعادلة $x^2+4y^2−6x+16y−11=0$؟","$\\f{(x−3)^2}{36}+\\f{(y+2)^2}{9}=1$","$\\f{(x+3)^2}{36}+\\f{(y−2)^2}{9}=1$","$\\f{(x−3)^2}{9}+\\f{(y+2)^2}{36}=1$","$\\f{(x−3)^2}{36}−\\f{(y+2)^2}{9}=1$"]
 ];
+/* ---------- ليلة الاختبار: خطة مذاكرة على الوقت الباقي، تبدأ بالفصول الأضعف. كلها محفوظة على جهاز اللاعب ---------- */
+const FILE={0:'earth@2',1:'earth@6',2:'earth@9',3:'earth@14',4:'earth@20',5:'earth@23',6:'kim1',7:'kim2',8:'kim3',9:'kim4',10:'phys',11:'phys',12:'phys',13:'phys',14:'phys',15:'eng1',16:'eng2',17:'rt',18:'rt'};
+const SLEEP={8:5,9:5,10:6,12:7};let NP=null,nset={sub:0,chs:null,h:4},nedit=false;
+function noteCh(q,k){const o=disk.get('ardh-ch')||{};o[q.ch]=((o[q.ch]||'')+(k===q.c?1:0)).slice(-24);disk.set('ardh-ch',o)} // آخر 24 إجابة لكل فصل
+function level(ch){ // من التدريب والتحديات، ونصف وزن لملف المذاكرة إذا كان للفصل ملف خاص فيه
+ const s=(disk.get('ardh-ch')||{})[ch]||'';let n=s.length,bad=[...s].filter(x=>x==='0').length;
+ if([6,7,8,9,15,16].includes(ch)){const v=Object.values((disk.get('ardh-study')||{})[FILE[ch]]||{}).filter(x=>x.s===0||x.s===1),w=Math.min(1,24/(v.length||1))/2;n+=v.length*w;bad+=v.filter(x=>x.s===0).length*w}
+ const b=Math.min(12,Object.keys(BAD).filter(k=>BYKEY[k]?.ch===ch).length)/2;
+ return{n:Math.round(n),pct:n?Math.round((1-bad/n)*100):0,weak:(bad+b+1)/(n+b+2)}}
+const lvText=ch=>{const l=level(ch);return l.n<4?'ما نعرف مستواك فيه للحين':(l.pct<50?'ضعيف':l.pct<80?'متوسط':'قوي')+'، جاوبت صح '+l.pct+'%'};
+const secs=sb=>sb===4?60:sb===2?30:15;
+const f5=x=>Math.max(5,Math.floor(x/5)*5);
+function steps(sb,chs,W,diag,studied){ // يوزع W دقيقة
+ const sec=secs(sb),qm=n=>Math.ceil(n*sec/60),avail=c=>pool({chs:c,k:0}).length,out=[];
+ const need=diag?chs.filter(c=>level(c).n<4):[];
+ let head=[];if(need.length){const n=Math.min(20,need.reduce((s,c)=>s+Math.min(avail([c]),W<=60?2:W<=120?3:4),0));head=[{t:'diag',chs:need,n,m:qm(n)+2}]}
+ const tail=[],bm=W<=60?5:W<=180?10:20,xn=Math.min(avail(chs),W<=60?10:W<=120?15:W<=180?20:W<=240?30:40);
+ if(W>=30)tail.push({t:'bad',m:bm});tail.push({t:'exam',n:xn,chs,m:qm(xn)+3});
+ const sum=l=>l.reduce((s,x)=>s+x.m,0);
+ const todo=[...studied].sort((a,b)=>level(b).weak-level(a).weak);let skip=[];
+ const make=f=>{const R=(W-sum(head)-sum(tail))*f,k=Math.min(todo.length,Math.floor(R/12));const use=todo.slice(0,Math.max(0,k));skip=todo.slice(use.length);
+  const tw=use.reduce((s,c)=>s+level(c).weak,0),share=use.map(c=>{const m=R*(.4/use.length+.6*level(c).weak/tw);return{c,m,r:Math.max(1,Math.ceil(m/55))}}),mid=[];
+  for(let r=0;r<Math.max(0,...share.map(x=>x.r));r++)for(const x of share)if(r<x.r){const m=x.m/x.r,n=Math.max(5,Math.min(sb===4?15:25,avail([x.c]),Math.round(m*(sb===4?.55:.35)*60/sec/5)*5));const tm=qm(n)+1;mid.push({t:'study',ch:x.c,r,m:f5(m-tm)},{t:'train',ch:x.c,r,n,m:tm})}
+  const all=[...head,...mid,...tail],res=[];let run=0;
+  all.forEach((x,k)=>{if(run>=50&&x.t!=='train'&&k<all.length-(x.t==='exam'?0:0)){res.push({t:'rest',m:10});run=0}res.push(x);run+=x.m});return res};
+ let best=make(1);for(let f=.95;sum(best)>W&&f>.2;f-=.05)best=make(f);
+ if(sum(best)>W)best=best.filter(x=>x.t!=='bad'); // وقت ضيق جدًا
+ return{list:best,skip}}
+const work=h=>Math.min(5,h-(SLEEP[h]||0))*60;
+function makePlan(){
+ const chs=nset.chs,W=work(nset.h),now=Date.now(),r=steps(nset.sub,chs,W,true,chs);
+ if(SLEEP[nset.h])r.list.push({t:'sleep',m:0,h:SLEEP[nset.h]});
+ NP={sub:nset.sub,chs,h:nset.h,end:now+W*60000,exam:now+nset.h*3600000,list:r.list,skip:r.skip};nedit=false;keepPlan()}
+const keepPlan=()=>{disk.set('ardh-night',NP);drawNight()};
+const cur=()=>NP?NP.list.findIndex(x=>!x.d):-1;
+function replan(){ // يبقي المنجز ويعيد توزيع الوقت الباقي على الفصول اللي ما خلصت
+ const done=NP.list.filter(x=>x.d),rest=NP.list.filter(x=>!x.d),W=Math.floor((NP.end-Date.now())/60000);if(W<10)return;
+ const left=NP.chs.filter(c=>rest.some(x=>x.ch===c)||NP.skip.includes(c)||!done.some(x=>x.ch===c)),r=steps(NP.sub,NP.chs,W,false,left);
+ const sl=rest.filter(x=>x.t==='sleep');for(const x of r.list)if(x.t==='study'&&done.some(y=>y.t==='study'&&y.ch===x.ch&&y.d!==2))x.r=1;NP.list=[...done,...r.list.filter(x=>x.t!=='bad'||rest.some(y=>y.t==='bad')),...sl];NP.skip=r.skip}
+function stepDone(k,v){ // v: نتيجة الاختبار أو تخطي
+ const x=NP?.list[k];if(!x||x.d)return;x.d=v||1;if(x.t==='diag'&&x.d!==2)replan();
+ const w=k+1;if(x.t==='exam'&&NP.list[w]?.t==='rest')NP.list[w].d=1;keepPlan()}
+function nightRound(k){ // جولات الخطة تدريب عادي وتنحسب نقاطها
+ const x=NP.list[k],chs=x.t==='train'?[x.ch]:x.chs;S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};
+ const g={id:rnd(),seed:Math.floor(Math.random()*4294967296),chs,k:0,n:Math.min(x.n,pool({chs,k:0}).length),lim:20,roster:[S.id],plan:k,even:x.t==='diag'};S.g=g;begin(g)}
+const nightBad=()=>bads().filter(k=>NP.chs.includes(BYKEY[k].ch)).slice(0,20);
+function evenPick(g,r){ // عدد متساوي من كل فصل
+ const by=g.chs.map(c=>shuf(POOL.filter(x=>x.ch===c),r)),out=[];for(let j=0;out.length<g.n&&by.some(b=>b[j]);j++)for(const b of by)if(b[j]&&out.length<g.n)out.push(b[j]);return shuf(out,r)}
+function nightEnd(){if(S?.g?.plan==null||!NP)return;const st=stats({a:S.a});stepDone(S.g.plan,{ok:st.ok,n:S.g.n})}
+const clock=t=>{const d=new Date(t),h=d.getHours();return(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+(h<12?' ص':' م')};
+const dq=m=>m+(m>2&&m<11?' دقائق':' دقيقة'),mins=m=>m<60?dq(m):(h=>h===1?'ساعة':h===2?'ساعتين':h+(h>10?' ساعة':' ساعات'))(Math.floor(m/60))+(m%60?' و'+dq(m%60):'');
+function label(x){const c=x.ch!=null?CH[x.ch]:'';return{
+ diag:['اختبار تحديد المستوى',x.n+' سؤال موزعة على الفصول. بعده نرتب الخطة على مستواك.'],
+ study:[(x.r?'راجع مرة ثانية: ':'ذاكر: ')+c,x.ch!=null?(x.ch>18?'راجع القوانين وحل أمثلة من كتابك. ':x.ch>9&&x.ch<15?'ورقة الفيزياء تجمع كل الفصول، ركّز على أسئلة هذا الفصل. ':'')+lvText(x.ch)+'.':''],
+ train:['اختبر نفسك: '+c,x.n+' سؤال من هذا الفصل فقط.'],rest:['راحة','قم من مكانك واشرب ماء.'],
+ bad:['راجع أخطاءك','الأسئلة اللي غلطت فيها من هذي الفصول.'],exam:['الاختبار النهائي',x.n+' سؤال من كل الفصول، مثل الاختبار الحقيقي.'],
+ sleep:['نم '+mins((x.h||0)*60),'النوم يثبت اللي ذاكرته. لا تعوضه بمذاكرة زيادة.']}[x.t]}
+function drawNight(){
+ if(phase!=='night')return;const f=!NP||nedit;$('nform').hidden=!f;$('nplan').hidden=f;
+ if(f){nset.chs??=SUB[nset.sub][1];const c=(id,l,on,go)=>{$(id).innerHTML=l.map(([v,t])=>`<button data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.v);drawNight()}}};
+  c('nsub',SUB.map((x,k)=>[k,x[0]]),v=>nset.sub===v,v=>nset={...nset,sub:v,chs:SUB[v][1]});
+  c('nchs',SUB[nset.sub][1].map(k=>[k,CH[k]]),v=>nset.chs.includes(v),v=>{const l=nset.chs.includes(v)?nset.chs.filter(x=>x!==v):[...nset.chs,v].sort((a,b)=>a-b);if(l.length)nset.chs=l});
+  c('nh',[1,2,3,4,5,6,8,10,12].map(v=>[v,mins(v*60)]),v=>nset.h===v,v=>nset.h=v);
+  const W=work(nset.h),sl=SLEEP[nset.h];$('nnote').textContent='المذاكرة '+mins(W)+' مع الراحات'+(sl?'، والباقي نوم ('+mins(sl*60)+') وتجهيز.':nset.h*60>W?'، والباقي راحة وتجهيز.':'.');$('nx').hidden=!NP;return}
+ const L=NP.list,k=cur(),now=Date.now(),wk=L.filter(x=>x.t!=='sleep'),tot=wk.reduce((s,x)=>s+x.m,0),dn=wk.filter(x=>x.d).reduce((s,x)=>s+x.m,0),left=tot-dn,late=Math.round((now+left*60000-NP.end)/60000),room=Math.floor((NP.end-now)/60000);
+ $('nt').textContent='ليلة اختبار '+SUB[NP.sub][0];$('nb').firstElementChild.style.width=(tot?dn/tot*100:100)+'%';
+ const over=k<0||L[k].t==='sleep';
+ $('ns').textContent=over?'خلصت الخطة كلها. بالتوفيق!':`خلصت ${wk.filter(x=>x.d).length} من ${wk.length} خطوة، وباقي ${mins(left)}. تخلص تقريبًا ${clock(now+left*60000)}.`;
+ const lt=!over&&late>10;$('nlate').hidden=!lt;if(lt){$('nlate').firstElementChild.textContent=room<10?'وقت الخطة انتهى. سوّ خطة جديدة على الوقت اللي باقي لك.':'تأخرت عن الخطة '+mins(late)+'.';$('nre').hidden=room<10}
+ let t=now;
+ $('nnow').hidden=k<0;if(k<0)$('nnow').innerHTML='';else{const x=L[k],[a,b]=label(x),bn=x.t==='bad'?nightBad().length:0,file=x.t==='study'&&!inClaude()&&FILE[x.ch];
+  const go=x.t==='diag'||x.t==='train'||x.t==='exam'?'<button class="go" data-a="go">ابدأ</button>':x.t==='bad'&&bn?`<button class="go" data-a="bad">راجع ${bn} سؤال</button>`:file?`<a class="go2" href="study.html?night=1#${file}">افتح ملف المذاكرة</a>`:'';
+  $('nnow').innerHTML=`<span class="note">${x.t==='sleep'?'آخر خطوة':'الحين، '+mins(x.m)}</span><h2>${esc(a)}</h2><p>${esc(x.t==='bad'&&!bn?'ما عندك أخطاء في هذي الفصول. كمّل للخطوة اللي بعدها.':b)}</p>${go}${x.t==='sleep'?'':['study','rest'].includes(x.t)||x.t==='bad'&&!bn?`<button data-a="ok" ${go?'':'class="go"'}>خلصتها</button>`:'<button data-a="skip" class="quiet">تخطّها</button>'}`}
+ $('nl').innerHTML=L.map((x,j)=>{const [a]=label(x),r=x.d&&x.d.n?`${x.d.ok} من ${x.d.n}`:x.d===2?'تخطيتها':x.d?'تمت':'';let w='';if(!x.d){w=x.t==='sleep'?'':clock(t);t+=x.m*60000}
+  return j===k?'':`<li class="${x.d?'dn':''}"><b>${esc(a)}</b><span class="note">${r||(x.t==='sleep'?'':w+'، '+mins(x.m))}</span></li>`}).join('');
+ $('nskip').hidden=!NP.skip.length;$('nskip').textContent='الوقت ما يكفي كل الفصول، فركزنا على الأضعف. ما دخل في المذاكرة: '+NP.skip.map(c=>CH[c]).join('، ')+'. أسئلتها موجودة في الاختبار النهائي.'}
+function openNight(){NP=disk.get('ardh-night');if(!NP||!Array.isArray(NP.list)||!SUB[NP.sub]||NP.exam+6*3600000<Date.now())NP=null;nedit=false;show('night');drawNight()}
+function nightHome(){const p=disk.get('ardh-night'),on=p&&Array.isArray(p.list)&&p.exam>Date.now()&&p.list.some(x=>!x.d&&x.t!=='sleep'),w=on?p.list.filter(x=>x.t!=='sleep'):[];
+ $('nopen').textContent=on?`كمّل خطة ليلة الاختبار (${w.filter(x=>x.d).length} من ${w.length})`:'ليلة الاختبار: خطة على وقتك'}
+function bindNight(){
+ $('nopen').onclick=()=>openNight();$('nback').onclick=()=>hello();$('nmake').onclick=()=>{makePlan();scrollTo(0,0)};$('nx').onclick=()=>{nedit=false;drawNight()};
+ $('nnew').onclick=()=>{nset={sub:NP?.sub??0,chs:NP?.chs||null,h:4};nedit=true;drawNight();scrollTo(0,0)};$('nre').onclick=()=>{replan();keepPlan()};
+ $('nnow').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a,k=cur();if(!a||k<0)return;
+  if(a==='go')nightRound(k);if(a==='bad')reviewBad(nightBad(),k);if(a==='ok'||a==='skip'){stepDone(k,a==='ok'?1:2);scrollTo(0,0)}};
+ setInterval(()=>{if(phase==='night'&&!nedit&&NP)drawNight()},30000)}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#ff8fb1','#7be0ff','#c5f277','#ffd166','#d9b8ff','#ffffff'],MAXP=6;
 // نص مختلط: المعادلات والأرقام تُعرض من اليسار لليمين
@@ -1356,7 +1460,7 @@ const MIX={2:[9/40,'مسائل','نظري'],3:[1/2,'Real Talk','قواعد']};
 function split(g){const a=pool(g),p=a.filter(x=>x.sp).length,t=a.length-p,n=Math.min(g.n,a.length);let k=Math.min(p,Math.round(n*MIX[sub(g)][0]));k=Math.max(k,n-t);return[k,n-k]}
 function pick(g,r){const a=shuf(pool(g),r);if(!MIX[sub(g)])return a.slice(0,g.n);const[k,t]=split(g);return shuf([...a.filter(x=>x.sp).slice(0,k),...a.filter(x=>!x.sp).slice(0,t)],r)}
 const limOf=(q,lim)=>q?.pr?lim*3:lim; // وقت المسألة ثلاثة أضعاف
-function build(g){const r=rng(g.seed),p=g.bad?shuf(g.bad.map(k=>BYKEY[k]).filter(Boolean),r):pick(g,r);
+function build(g){const r=rng(g.seed),p=g.bad?shuf(g.bad.map(k=>BYKEY[k]).filter(Boolean),r):g.even?evenPick(g,r):pick(g,r);
  return p.map(x=>{if(x.flip&&r()<.5)x={...x,...x.flip};const o=x.tf?['صح','خطأ']:shuf([x.a,...shuf(x.w,r).slice(0,3)],r);return{...x,o,c:o.indexOf(x.a)}})}
 
 /* ---------- الحالة: كل لاعب ينشر حالته كاملة فقط ---------- */
@@ -1367,7 +1471,7 @@ const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{retur
 const save=()=>{store.set('ardh2',S);try{window.claude?.hot?.snapshot?.(()=>({S}))}catch{}};
 const push=()=>{S.v++;players[S.id]={s:S,on:true};track();save();net?.send(S)};
 const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
-const show=id=>{for(const x of['name1','home','bad','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';$('top').hidden=id!=='home'||inClaude();phase=id;scrollTo(0,0)};
+const show=id=>{for(const x of['name1','home','bad','night','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';$('top').hidden=id!=='home'||inClaude();phase=id;scrollTo(0,0)};
 const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 function valid(s){ // بيانات اللاعبين الآخرين غير موثوقة: تحقق قبل الاستخدام
  if(!s||typeof s!=='object'||typeof s.id!=='string'||s.id.length>12||typeof s.name!=='string'||!num(s.v,0,1e9)||!Array.isArray(s.a)||s.a.length>60)return false;
@@ -1522,9 +1626,9 @@ function drawBad(){
  $('bgo').hidden=!l.length;$('bgo').textContent=l.length>40?'راجع آخر 40 غلط':'راجع أخطاءك ('+l.length+')';
  $('bnote').textContent=all.length?'جاوب السؤال صح في المراجعة وينشال من المجلد. المراجعة ما تنحسب في نقاطك.':'ما عندك أخطاء للحين. أي سؤال تغلط فيه أو ينتهي وقته ينضاف هنا تلقائيًا.';
  $('bl').innerHTML=l.map(k=>{const q=BYKEY[k],b=BAD[k];return`<li><span class="note">${esc(CH[q.ch])}${b.n>1?'، غلطت فيه '+b.n+' مرات':''}</span><div>${rich(q.q)}</div><div class="a">الصحيح: ${ltr(q.a)}${q.fix?' ('+rich(q.fix)+')':''}</div><div class="m">${b.g==null?'ما جاوبت، انتهى الوقت':b.g!==q.a&&b.a===q.a?'إجابتك: '+ltr(String(b.g)):''}</div><button data-k="${esc(k)}" class="quiet">احذفه من المجلد</button></li>`}).join('')}
-function reviewBad(){
- const l=badList().slice(0,40);if(!l.length)return;S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};
- const g={id:rnd(),seed:Math.floor(Math.random()*4294967296),chs:[BYKEY[l[0]].ch],k:0,n:l.length,lim:30,roster:[S.id],bad:l};S.g=g;begin(g)}
+function reviewBad(l,plan){
+ l??=badList().slice(0,40);if(!l.length)return;S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};
+ const g={id:rnd(),seed:Math.floor(Math.random()*4294967296),chs:[BYKEY[l[0]].ch],k:0,n:l.length,lim:30,roster:[S.id],bad:l,...(plan==null?{}:{plan})};S.g=g;begin(g)}
 
 function quit(){clear();if(S?.g)logRound();net?.close();net=null;S=null;players={};skipped.clear();store.set('ardh2',null);try{window.claude?.hot?.snapshot?.(()=>({}))}catch{}busy(false);say('');hello()}
 
@@ -1570,13 +1674,13 @@ function ask(){
  tick=setInterval(()=>{const e=Date.now()-t0;bar.style.width=Math.max(0,100-e/L/10)+'%';if(e>=L*1000)reply(-1)},100)}
 function reply(k){
  if(answered||phase!=='play')return;answered=true;clear();
- S.a=[...S.a,[k,Math.min(limOf(Q[i],S.g.lim)*1000,Date.now()-t0)]];push();drills();noteBad(Q[i],k);if(S.a.length%10===0)logRound();
+ S.a=[...S.a,[k,Math.min(limOf(Q[i],S.g.lim)*1000,Date.now()-t0)]];push();drills();noteBad(Q[i],k);noteCh(Q[i],k);if(S.a.length%10===0)logRound();
  [...$('opts').children].forEach((b,j)=>{b.disabled=true;b.classList.toggle('pick',j===k)});
  later(()=>{i++;i>=S.g.n?finish():ask()},350)}
 
 /* ---------- انتظار البقية ---------- */
 const pending=()=>S.g.roster.filter(id=>!skipped.has(id)&&(fin[id]?.a.length||0)<S.g.n);
-function finish(){clear();bank();logRound();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
+function finish(){clear();bank();logRound();nightEnd();if(pending().length){show('wait');waiting();tick=setInterval(waiting,1000)}else{show('end');results()}}
 function waiting(){
  if(phase!=='wait')return;const w=pending();if(!w.length)return finish();
  const nm=id=>fin[id]?.name||players[id]?.s.name||'لاعب',now=Date.now();
@@ -1593,7 +1697,7 @@ function results(){
  $('tab').innerHTML=r.map(x=>`<div class="res"><header><span class="dot" style="background:${colr(x.s.id)}"></span><span>${esc(x.s.name)}</span><span class="big">${x.p}</span></header>
  <div class="three"><span><b>${x.ok} من ${S.g.n}</b>إجابة صحيحة</span><span><b>${Math.round(x.ok/S.g.n*100)}%</b>الدقة</span><span><b>${x.avg==null?'لا يوجد':x.avg.toFixed(1)+' ث'}</b>متوسط السرعة</span></div>
  ${solo?'':`<div class="row" style="justify-content:start">${x.ok===best&&best?'<span class="tag" style="flex:none">الأدق</span>':''}${x.avg!=null&&x.avg===fast?'<span class="tag" style="flex:none">الأسرع</span>':''}${x.n<S.g.n?'<span class="note">ما كمّل الجولة</span>':''}</div>`}</div>`).join('');
- $('again').hidden=!S.host;$('again').textContent=S.g.bad?'ارجع لمجلد الأخطاء':'جولة ثانية';$('enote').textContent=(S.g.bad?'اللي جاوبته صح انشال من مجلد أخطائك. ':inClaude()?'':'مجموعك التاريخي صار '+ME.p.toLocaleString('en')+' نقطة. ')+(S.host?'السرعة محسوبة من الإجابات الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.');
+ $('again').hidden=!S.host;$('again').textContent=S.g.plan!=null?'ارجع لخطتك':S.g.bad?'ارجع لمجلد الأخطاء':'جولة ثانية';$('enote').textContent=(S.g.bad?'اللي جاوبته صح انشال من مجلد أخطائك. ':inClaude()?'':'مجموعك التاريخي صار '+ME.p.toLocaleString('en')+' نقطة. ')+(S.host?'السرعة محسوبة من الإجابات الصحيحة فقط.':'صاحب الغرفة يقدر يبدأ جولة ثانية وتدخلها تلقائيًا.');
  $('rw').setAttribute('aria-pressed',!revAll);$('ra').setAttribute('aria-pressed',revAll);
  const l=Q.map((q,k)=>[q,S.a[k],k]).filter(([q,x])=>revAll||!x||x[0]!==q.c);
  $('rev').innerHTML=l.map(([q,x,k])=>`<li><span class="note">${k+1}. ${esc(q.k)}</span><div>${rich(q.q)}</div><div class="a">الصحيح: ${ltr(q.a)}${q.fix?' ('+rich(q.fix)+')':''}</div>${x&&x[0]===q.c?'':`<div class="m">إجابتك: ${x&&x[0]>=0?ltr(q.o[x[0]]):'ما جاوبت'}</div>`}${solo?'':r.filter(z=>z.s.id!==S.id).map(z=>{const y=z.s.a[k];return`<div class="${y&&y[0]===q.c?'a':'m'}">${esc(z.s.name)}: ${y&&y[0]>=0?ltr(q.o[y[0]]??''):'ما جاوب'}</div>`}).join('')}</li>`).join('')||'<li>ولا غلطة. كل إجاباتك صحيحة.</li>'}
@@ -1602,12 +1706,12 @@ function results(){
 $('create').onclick=()=>{if(!needName())enter(String(1000+Math.floor(Math.random()*9000)),true)};
 $('join').onclick=()=>{const c=digits($('code').value);if(needName())return;if(c.length!==4)return say('الكود 4 أرقام.');enter(c,false)};
 $('code').oninput=e=>e.target.value=digits(e.target.value);$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
-$('bopen').onclick=()=>{badSub=-1;show('bad');drawBad()};$('bback').onclick=()=>hello();$('bgo').onclick=reviewBad;
+$('bopen').onclick=()=>{badSub=-1;show('bad');drawBad()};$('bback').onclick=()=>hello();$('bgo').onclick=()=>reviewBad();
 $('bsub').onclick=e=>{const b=e.target.closest('button');if(b){badSub=+b.dataset.v;drawBad()}};
 $('tmore').onclick=()=>{topAll=!topAll;drawTop();if(!topAll)$('top').scrollIntoView({block:'nearest'})};
 $('bl').onclick=e=>{const b=e.target.closest('button');if(b){delete BAD[b.dataset.k];disk.set('ardh-bad',BAD);drawBad()}};
 $('solo').onclick=()=>{S=fresh('0000',true);S.solo=true;players={[S.id]:{s:S,on:true}};say('');show('lobby');lobby()};
-$('start').onclick=start;$('again').onclick=()=>{clear();if(S.g?.bad){quit();show('bad');return drawBad()}show('lobby');lobby()};
+$('start').onclick=start;$('again').onclick=()=>{clear();if(S.g?.plan!=null){quit();return openNight()}if(S.g?.bad){quit();show('bad');return drawBad()}show('lobby');lobby()};
 $('skip').onclick=()=>{pending().forEach(x=>skipped.add(x));finish()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)reply(+b.dataset.k)};
 $('copy').onclick=async e=>{const web=!inClaude()&&location.protocol.startsWith('http'),t=web?location.href.split('#')[0]+'#'+S.code:S.code;try{await navigator.clipboard.writeText(t);e.target.textContent='تم النسخ'}catch{e.target.textContent='انسخه يدويًا: '+S.code}setTimeout(()=>$('copy').textContent=web?'انسخ رابط الغرفة':'انسخ الكود',2000)};
@@ -1615,10 +1719,10 @@ if(!inClaude()&&location.protocol.startsWith('http'))$('copy').textContent='ان
 $('leave1').onclick=$('leave3').onclick=$('leave4').onclick=quit;
 $('leave2').onclick=e=>{const b=e.target;if(b.dataset.s){delete b.dataset.s;b.textContent='انسحب';return quit()}b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية للانسحاب';setTimeout(()=>{delete b.dataset.s;b.textContent='انسحب'},3000)};
 $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;results()};
-function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop();$('bn').textContent=bads().length;if(!inClaude()&&topAt&&Date.now()-topAt>20000)syncTop()}
+function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop();$('bn').textContent=bads().length;nightHome();if(!inClaude()&&topAt&&Date.now()-topAt>20000)syncTop()}
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('name').value.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return say('اكتب اسمك أول.');say('');ME.name=n;keepMe();hello()};
 $('ren').onclick=()=>{$('name').value=ME.name;show('name1');$('name').focus()};
-$('stu').hidden=inClaude();hello();if(!inClaude())startBoard();
+$('stu').hidden=inClaude();bindNight();hello();if(ME.name&&location.hash==='#night'&&!store.get('ardh2'))openNight();if(!inClaude())startBoard();
 opts();{const c=location.hash.slice(1);if(/^\d{4}$/.test(c))$('code').value=c}
 async function resume(old){
  if(!old||!valid(old)||S)return;S=old;players={[S.id]:{s:S,on:true}};
