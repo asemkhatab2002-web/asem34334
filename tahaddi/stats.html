@@ -17,6 +17,7 @@ button.q{background:var(--deep);color:#fff}:focus-visible{outline:3px solid var(
 .list{display:grid;gap:8px}summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:32px}summary b{font-size:18px}summary span:last-child{margin-inline-start:auto}
 details details{background:var(--sky);margin-top:8px}ol{margin:10px 0 0;padding-inline-start:26px;display:grid;gap:10px;font-size:15px}.ok{color:#a9f0b5}.no{color:#ffc2b3}.sk{color:var(--gold)}
 #msg{background:var(--in);color:var(--dark);border-radius:14px;padding:12px 16px}
+.more summary span:last-child{margin:0}details.more{background:none;padding:0;border:0;margin:0}details.more summary{cursor:pointer;list-style:none;font-weight:600;min-height:44px;padding:8px;display:flex;justify-content:center;align-items:center;border:1px solid currentColor;border-radius:12px;margin-top:8px}.more summary::-webkit-details-marker{display:none}.more[open] summary span:first-child,.more:not([open]) summary span:last-child{display:none}
 </style></head><body><main>
 <div class="top"><h1>إحصائيات التحدي</h1><button class="q" id="out" hidden>خروج</button></div>
 <p id="msg" role="status" hidden></p>
@@ -25,7 +26,7 @@ details details{background:var(--sky);margin-top:8px}ol{margin:10px 0 0;padding-
 <div id="kpi"></div>
 <section class="box"><h2>الزيارات آخر 14 يومًا</h2><div id="days" style="margin-top:10px"></div></section>
 <section class="box"><h2>أكثر المواد اختبارًا</h2><div id="subs"></div></section>
-<section class="list"><h2>أكثر 5 أسئلة يغلطون فيها</h2><p class="soft">من كل مادة. السؤال اللي انتهى وقته ينحسب غلط.</p><div id="hard"></div></section>
+<section class="list"><h2>أكثر 10 أسئلة يغلطون فيها</h2><p class="soft">من كل مادة. النسبة هي عدد مرات الغلط من عدد مرات ظهور السؤال، والسؤال اللي انتهى وقته ينحسب غلط.</p><div id="hard"></div></section>
 <section class="list"><h2>الأشخاص</h2><p class="soft">اضغط على الاسم وتطلع اختباراته، وعلى الاختبار وتطلع إجاباته.</p><div class="list" id="ppl"></div></section>
 <button class="q" id="re">تحديث</button></div>
 </main>
@@ -52,8 +53,8 @@ async function load(){say('جارٍ التحميل…');
  const T=SUBS.map(t=>{const l=R.filter(r=>r.sub===t),d=l.reduce((s,r)=>s+r.done,0),o=l.reduce((s,r)=>s+r.ok,0);return{t,n:l.length,u:new Set(l.map(r=>r.uid)).size,pc:d?Math.round(o/d*100):null}}).sort((a,b)=>b.n-a.n||b.u-a.u),mt=Math.max(1,T[0].n);
  $('subs').innerHTML=T.map(x=>`<div><p><b>${x.t}</b><span>${x.n} اختبار</span></p><i style="width:${x.n/mt*100}%"></i><span class="soft">${x.n?`${x.u} طالب، ونسبة الصح ${x.pc}%`:'ما اختبرها أحد للحين'}</span></div>`).join('');
  $('hard').innerHTML=SUBS.map(t=>{const H={};for(const r of R)if(r.sub===t)for(const [ch,k,tx,a,g] of r.d){const h=H[k+tx]??={t:tx,ch,a,n:0,w:0};h.n++;if(g!==a)h.w++}
-  const l=Object.values(H).filter(h=>h.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,5);
-  return`<div class="box"><h3>${t}</h3>${l.length?'<ol>'+l.map(h=>`<li><span dir="auto">${esc(h.t)}</span><br><span class="no">غلطوا ${h.w} من ${h.n}</span>، الصحيح: <bdi>${esc(h.a)}</bdi> <span class="soft">(${esc(h.ch)})</span></li>`).join('')+'</ol>':'<p class="soft">ما فيه أخطاء مسجلة للحين.</p>'}</div>`}).join('')}
+  const l=Object.values(H).filter(h=>h.w).sort((a,b)=>b.w-a.w||b.w/b.n-a.w/a.n).slice(0,10),row=h=>`<li><span dir="auto">${esc(h.t)}</span><br><span class="no">غلطوا ${h.w} من ${h.n} (<bdi>${Math.round(h.w/h.n*100)}%</bdi>)</span>، الصحيح: <bdi>${esc(h.a)}</bdi> <span class="soft">(${esc(h.ch)})</span></li>`;
+  return`<div class="box"><h3>${t}</h3>${l.length?'<ol>'+l.slice(0,5).map(row).join('')+'</ol>'+(l.length>5?`<details class="more"><summary><span>عرض المزيد (${l.length-5})</span><span>عرض أقل</span></summary><ol start="6">${l.slice(5).map(row).join('')}</ol></details>`:''):'<p class="soft">ما فيه أخطاء مسجلة للحين.</p>'}</div>`}).join('')}
 $('re').onclick=load;
 if(window.TESTTOKEN){token=async()=>window.TESTTOKEN;load()}
 else try{const V='https://www.gstatic.com/firebasejs/10.12.2/',{initializeApp}=await import(V+'firebase-app.js'),A=await import(V+'firebase-auth.js');
