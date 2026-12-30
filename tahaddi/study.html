@@ -118,4 +118,8 @@ addEventListener('resize',()=>F&&size());
 const route=()=>{const [h0,pg]=location.hash.slice(1).split('@'),h=h0.replace(/^chem(?=[1-4]$)/,'kim');if(D.some(f=>f.id===h)){open_(h);if(+pg>1)requestAnimationFrame(()=>{const e=$('pages').children[pg-1];if(e)scrollBy(0,e.getBoundingClientRect().top-$('bar').offsetHeight-8)})}else{F=null;$('view').hidden=$('sh').hidden=true;$('list').hidden=false;list();scrollTo(0,0)}};
 addEventListener('hashchange',route);
 fetch('study/data.json?v=3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=['earth','kim1','kim2','kim3','kim4','phys','eng1','eng2','rt'].map(i=>d.find(f=>f.id===i)).filter(Boolean);route()}).catch(()=>$('ld').textContent='ما قدرنا نحمّل الملفات. تأكد من الاتصال وحدّث الصفحة.');
-}</script></body></html>
+}</script><script>
+/* وقت الموقع: ثوانٍ تتجمع على الجهاز والصفحة ظاهرة وفيه حركة خلال آخر 5 دقائق */
+{let last=Date.now(),act=last;for(const e of['pointerdown','keydown','scroll','touchstart'])addEventListener(e,()=>act=Date.now(),{passive:true,capture:true});
+ setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(document.hidden||n-act>300000||d>15000)return;try{localStorage.setItem('ardh-t',(+localStorage.getItem('ardh-t')||0)+d)}catch{}},5000)}
+</script></body></html>

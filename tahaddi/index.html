@@ -44,7 +44,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 
 <main>
 <p id="msg" role="status" hidden></p>
-<section id="name1" hidden><h1>تحدي ثالث ثانوي</h1><form id="nf" style="display:grid;gap:16px"><label for="name">اكتب اسمك مرة وحدة، ويبقى محفوظًا على هذا الجهاز<input id="name" maxlength="14" autocomplete="nickname" placeholder="اسمك أو لقبك"></label><button class="go">دخول</button><p class="note">اسمك ونقاطك تظهر للكل في التوب. وصاحب الموقع يشوف زياراتك وإجاباتك.</p></form></section>
+<section id="name1" hidden><h1>تحدي ثالث ثانوي</h1><form id="nf" style="display:grid;gap:16px"><label for="name">اكتب اسمك مرة وحدة، ويبقى محفوظًا على هذا الجهاز<input id="name" maxlength="14" autocomplete="nickname" placeholder="اسمك أو لقبك"></label><button class="go">دخول</button><p class="note">اسمك ونقاطك تظهر للكل في التوب. وصاحب الموقع يشوف زياراتك ووقتك في الموقع وإجاباتك.</p></form></section>
 <section id="home" hidden>
 <h1>تحدي ثالث ثانوي</h1>
 <p class="note">افتح غرفة وأعط خويك الكود. اختبار واحد لكم، والنتيجة تطلع بالنهاية لما تخلصون كلكم.</p>
@@ -160,7 +160,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <g transform="translate(300 54)"><rect x="-3" y="14" width="6" height="66" fill="#dfeef0"/><path d="M-9 78H9L0 104Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#ff8fb1"/></g>
 <g transform="translate(460 54)"><rect x="-3" y="14" width="6" height="96" fill="#dfeef0"/><path d="M-9 108H9L0 134Z" fill="#fff"/><rect x="-17" y="-8" width="34" height="26" rx="6" fill="#7be0ff"/></g>
 </svg></div>
-<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><button id="tmore" aria-controls="tl" hidden>مشاهدة المزيد</button><p id="tn"></p><p style="font-size:14px">زياراتك وإجاباتك تتسجل، ويشوفها صاحب الموقع فقط.</p></div></section>
+<section id="top" hidden><div><h2>التوب التاريخي</h2><ul id="tl"></ul><button id="tmore" aria-controls="tl" hidden>مشاهدة المزيد</button><p id="tn"></p><p style="font-size:14px">زياراتك ووقتك في الموقع وإجاباتك تتسجل، ويشوفها صاحب الموقع فقط.</p></div></section>
 <script>{
 // بنك الأسئلة: G = مصطلحات (الخيارات من نفس المجموعة)، M = اختيار من متعدد (أول خيار هو الصحيح)، F = صح أو خطأ مع التصحيح
 const CH=['تطور الكون','الميكانيكا السماوية','المعادن','الصخور','الصفائح الأرضية','الزلازل والبراكين'];
@@ -1563,6 +1563,14 @@ async function visit(){ // زيارة واحدة لكل جلسة
  const {uid}=await auth();if(store.get('ardh-v'))return write('visits/'+uid,{name:ME.name},[],['name']);
  const d=new Date,day='d'+(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()),one={integerValue:'1'};
  await write('visits/'+uid,{name:ME.name},[{fieldPath:'n',increment:one},{fieldPath:'days.'+day,increment:one}],['name']);store.set('ardh-v',1)}
+/* وقت الموقع: ثوانٍ تتجمع على الجهاز والصفحة ظاهرة وفيه حركة خلال آخر 5 دقائق */
+{let last=Date.now(),act=last;for(const e of['pointerdown','keydown','scroll','touchstart'])addEventListener(e,()=>act=Date.now(),{passive:true,capture:true});
+ setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(document.hidden||n-act>300000||d>15000)return;try{localStorage.setItem('ardh-t',(+localStorage.getItem('ardh-t')||0)+d)}catch{}},5000)}
+let sendT=false;
+function flushTime(keep){ // يرسل الوقت المتجمع إلى سجل الزيارة، ويرجعه إذا فشل
+ const s=Math.min(7200,Math.floor((disk.get('ardh-t')||0)/1000));if(inClaude()||sendT||s<30||!ME.name)return;sendT=true;disk.set('ardh-t',disk.get('ardh-t')-s*1000);
+ auth().then(({uid})=>write('visits/'+uid,{name:ME.name},[{fieldPath:'days.s',increment:{integerValue:String(s)}}],['name'],keep)).catch(()=>disk.set('ardh-t',(disk.get('ardh-t')||0)+s*1000)).finally(()=>sendT=false)}
+setInterval(()=>flushTime(),300000);
 let logged='';
 function logRound(keep){ // يحفظ أسئلة الجولة وإجابات هذا اللاعب
  if(inClaude()||!S?.g||S.gid!==S.g.id||!S.a.length||!Q.length)return;const sig=S.g.id+S.a.length;if(sig===logged)return;logged=sig;
@@ -1570,7 +1578,7 @@ function logRound(keep){ // يحفظ أسئلة الجولة وإجابات هذ
  const data=JSON.stringify(a.map((x,k)=>{const q=Q[k];return[CH[q.ch],q.k,plain(q.q),plain(q.a),x[0]>=0?plain(q.o[x[0]]):null,x[1]]}));
  const o={name:ME.name,sub:S.g.bad?'مراجعة الأخطاء':SUB[sub(S.g)][0],n:S.g.n,done:a.length,ok:st.ok,p:st.p,solo:S.g.roster.length<2,vs:S.g.roster.filter(id=>id!==S.id).map(id=>players[id]?.s.name||'لاعب').join('، ').slice(0,120),data},gid=S.g.id;
  auth().then(({uid})=>write(`rounds/${uid}_${gid}`,{uid,...o},[],null,keep)).catch(()=>{if(logged===sig)logged=''})}
-addEventListener('visibilitychange',()=>{if(document.hidden)logRound(true)});
+addEventListener('visibilitychange',()=>{if(document.hidden){logRound(true);flushTime(true)}});
 
 /* ---------- الاسم الثابت والتوب التاريخي ---------- */
 let ME=disk.get('ardh-me');if(!ME||typeof ME.p!=='number')ME={name:'',p:0,g:0,done:[]};
@@ -1591,7 +1599,7 @@ function drawTop(){
  $('tmore').hidden=top5.length<6;$('tmore').textContent=topAll?'عرض أقل':'مشاهدة المزيد';$('tmore').setAttribute('aria-expanded',topAll);
  $('tl').innerHTML=(topAll?top5:top5.slice(0,5)).map((x,k)=>`<li${x.id===my?' class="me"':''}><b>${k+1}</b><span>${esc(x.name)}${x.id===my?' (أنت)':''}</span><span class="big">${nf(x.p)}</span></li>`).join('');
  $('tn').textContent=tstate==='bad'?'ما قدرنا نحدّث التوب الحين.'+(ME.g?' مجموعك '+nf(ME.p)+' نقطة ومحفوظ على جهازك.':''):tstate==='load'&&!top5.length?'جارٍ تحميل التوب…':!top5.length?'ما فيه أحد للحين. كمّل أول اختبار ويطلع اسمك هنا.':rank?`مجموعك ${nf(ME.p)} نقطة، وترتيبك ${rank}.`:!ME.g?'كمّل أي اختبار ويدخل اسمك في الترتيب.':'المجموع من التحديات والتدريب. مراجعة الأخطاء ما تنحسب.'}
-function startBoard(){syncTop();visit().catch(()=>{})}
+function startBoard(){syncTop();visit().then(()=>flushTime()).catch(()=>{})}
 function bank(){ // يضيف نقاط الجولة للمجموع مرة واحدة: التحديات والتدريب، وليس مراجعة الأخطاء
  if(S.g.bad||ME.done.includes(S.g.id))return;
  ME.p+=stats({a:S.a}).p;ME.g++;ME.done=[...ME.done,S.g.id].slice(-20);keepMe()}
