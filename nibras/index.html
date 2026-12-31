@@ -6,6 +6,8 @@
 <meta name="description" content="نبراس: مذاكرة تفاعلية بمتابعة المشرف">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="نبراس"><meta name="theme-color" content="#2443c9">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Readex+Pro:wght@400;600&family=Patrick+Hand&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10183a);--ink:light-dark(#14205a,#eef1ff);--soft:light-dark(#4d5788,#b3bce6);--pen:#2443c9;--deep:light-dark(#2443c9,#1b2f94);--mark:#ffd84a;--line:light-dark(#cfd6f3,#33407f);--card:light-dark(#fff,#19234f);--ok:light-dark(#0b7a3e,#5fdc98);--bad:light-dark(#c4202f,#ff8f97)}
@@ -108,6 +110,18 @@ button:disabled{opacity:.4;cursor:default}
 #nf{width:100%;margin-top:8px;font:16px/1.6 "Readex Pro",Tahoma,sans-serif;color:var(--ink);background:var(--bg);border:2px solid #7a3ff2;border-radius:10px;padding:8px 12px;resize:vertical}
 .z.nt::after{content:"";position:absolute;top:0;right:0;border:.75cqw solid;border-color:#7a3ff2 #7a3ff2 transparent transparent}
 .en.ma{direction:revert;font-family:"Readex Pro",Tahoma,sans-serif}.z.ma{font-family:"Readex Pro",Tahoma,sans-serif}#field.ma{direction:revert;text-align:start;font-family:"Readex Pro",Tahoma,sans-serif}
+.ph{display:block;padding:0;margin-top:8px;min-height:0;background:light-dark(#eef1fb,#0d1430);color:inherit;border:2px solid var(--line);border-radius:12px;overflow:hidden;max-width:100%}
+.ph img{display:block;max-width:100%;max-height:230px;min-height:60px;min-width:90px;object-fit:contain}.ph img:not([src]){display:none}.ph span{display:block;padding:14px 16px;font-weight:400}.ph img[src]+span{display:none}
+#att{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}#att .ph{margin:0}#att .ph img{max-height:120px}
+.cam{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px dashed var(--mark);border-radius:12px;font:600 15px/1.2 "Readex Pro",Tahoma,sans-serif;cursor:pointer}.cam svg{width:24px;height:20px;flex:none}.cam:focus-within{outline:3px solid #ff8a1f;outline-offset:2px}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+button.good{background:#0b7d40;color:#fff;border-color:transparent}button.wrong{background:#c4202f;color:#fff;border-color:transparent}
+#view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b1023;color:#fff}#view[open]{display:flex;flex-direction:column}
+#vb{flex:1;overflow:auto;display:flex;min-height:0}#vb img{margin:auto;display:block;cursor:zoom-in}
+#va{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#ios{max-width:360px;border:0;border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}#ios ol{margin:10px 0 16px;padding-inline-start:22px}#ios::backdrop{background:#0b1023aa}
+.fsb{display:inline-flex;align-items:center;gap:8px;padding-inline:12px}.fsb svg{width:20px;height:20px;flex:none}@media(max-width:480px){.fsb.m span{display:none}}
+#vb{direction:ltr}@media(max-width:480px){#ht:has(~.m){font-size:25px}}
 </style>
 </head>
 <body>
@@ -120,7 +134,7 @@ button:disabled{opacity:.4;cursor:default}
 
 <main id="home" hidden>
 <section class="hero"><div class="in">
-  <div class="row"><h1 id="ht"></h1><button class="alt out r" id="out">خروج</button></div>
+  <div class="row"><h1 id="ht"></h1><button class="alt out r fsb" id="fs"></button><button class="alt out" id="out">خروج</button></div>
   <p id="hp"></p><button class="y" id="resume" hidden></button>
   <div id="live" hidden></div><div id="kpi"></div>
 </div></section>
@@ -155,11 +169,14 @@ button:disabled{opacity:.4;cursor:default}
   <header><span id="lab"></span><button id="x" aria-label="إغلاق">×</button></header>
   <div id="crop"></div><div id="chips"></div>
   <textarea id="field" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اكتب إجابتك"></textarea>
+  <div id="att" hidden><label class="cam"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="11" r="4"/></svg><span id="ct"></span><input type="file" id="cam" accept="image/*"></label><button class="ph" id="dph" data-ph><img alt="صورة حلك" id="dpi"><span></span></button><button class="alt" id="dpx">احذف الصورة</button></div>
   <p id="msg" aria-live="polite"></p><div id="info"></div><div id="acts"></div>
   <div id="nt"><div id="nv"></div><textarea id="nf" rows="2" maxlength="800" hidden></textarea><button class="alt" id="nb"></button></div>
 </div></section>
 </main>
 <div id="toast" role="status" hidden></div>
+<dialog id="view" aria-label="صورة الحل"><div id="vb"><img alt="صورة حل الطالب" id="vi"></div><div id="va"></div></dialog>
+<dialog id="ios"><h2>ملء الشاشة في الآيفون</h2><ol><li>افتح الموقع في سفاري.</li><li>اضغط زر المشاركة (مربع وفيه سهم لفوق).</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li></ol><p>افتح الموقع بعدها من الأيقونة الجديدة ويشتغل بملء الشاشة.</p><button id="iosx">تمام</button></dialog>
 
 <script src="auth.js"></script>
 <script>
@@ -209,6 +226,44 @@ function mergeN(i,m){const ch=[];for(const id in m){if(BY[id]?.fi!==i)continue;f
   if(sel?.id===id&&w===other())NR[id]=n.t;
   if(w===other()&&n.v&&n.t>Date.now()-90000)toast((sup?'ملاحظة من الطالب: ':'ملاحظة من المشرف: ')+pos(BY[id]))}}
   if(ch.length){keep();changed(i,ch)}}
+/* ---------- صور الحل ----------
+   السجل يحمل img=وقت الصورة، والصورة نفسها مشفّرة في موضوع مستقل وتنزل عند الحاجة فقط */
+const idb=new Promise(ok=>{try{const q=indexedDB.open('nibras',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch{ok(null)}});
+const PM={},DP={},PT=()=>T().slice(0,-1)+'-p/',pk=id=>who.sk+'|'+id;
+async function pget(k){const d=await idb;if(!d)return null;return new Promise(ok=>{try{const q=d.transaction('p').objectStore('p').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch{ok(null)}})}
+async function pset(k,v){const d=await idb;if(d)try{const o=d.transaction('p','readwrite').objectStore('p');v?o.put(v,k):o.delete(k)}catch{}}
+const blob=b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));
+async function photo(z){const t=rec(z)?.img;if(!t)return null;if(PM[z.id]?.i===t)return PM[z.id];const o=await pget(pk(z.id));if(o?.i!==t)return null;return PM[z.id]={i:t,b:o.b,u:blob(o.b)}}
+const phs=()=>document.querySelectorAll('img[data-pi]').forEach(async e=>{const z=BY[e.dataset.pi],p=z&&await photo(z);if(p&&e.isConnected)e.src=p.u});
+const pbox=(z,r)=>r.img?`<button class="ph" data-ph="${z.id}" aria-label="كبّر صورة الحل"><img data-pi="${z.id}" alt="صورة الحل"><span>الصورة في الطريق…</span></button>`:'';
+const saidR=(z,r)=>r.img&&(r.v===''||r.v==null)?'صورة':said(z,r.v);
+async function pubP(z,k){const p=await photo(z);if(p)NET?.pub(PT()+z.id,await seal(rk,{i:p.i,b:b64(p.b)}),k)}
+let nt=0;
+async function need(k){ // اطلب الصور الناقصة: من الشبكة أولًا ثم من جهاز الطرف الثاني
+  const l=[];for(const i in R)for(const id in R[i])if(R[i][id].img&&BY[id]&&!await photo(BY[id]))l.push(id);
+  l.forEach(id=>NET?.sub(PT()+id,k));clearTimeout(nt);if(!l.length)return;
+  nt=setTimeout(async()=>{const q=[];for(const id of l)if(rec(BY[id])?.img&&!await photo(BY[id]))q.push(id);if(q.length){NET?.pub(T()+'g/'+who.r,await seal(rk,{q,at:Date.now()}));nt=setTimeout(()=>need(),30000)}},5000)}
+async function gotP(id,o){const z=BY[id];if(!z||!Number.isFinite(o.i)||typeof o.b!=='string'||rec(z)?.img!==o.i||await photo(z))return;
+  const b=un64(o.b);PM[id]={i:o.i,b,u:blob(b)};pset(pk(id),{i:o.i,b});phs();if(vz===z)openV(z)}
+async function shrink(f){ // تصغير الصورة على الجهاز قبل الإرسال
+  let im;try{im=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{im=await new Promise((ok,no)=>{const e=new Image;e.onload=()=>ok(e);e.onerror=no;e.src=URL.createObjectURL(f)})}
+  const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,c=document.createElement('canvas');let b;
+  for(const [m,q] of[[1500,.62],[1300,.55],[1100,.5],[900,.45],[700,.4]]){const s=Math.min(1,m/Math.max(w,h));c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',q));if(b&&b.size<=130000)break}
+  if(!b)throw 0;return new Uint8Array(await b.arrayBuffer())}
+async function setDP(z,b){if(DP[z.id])URL.revokeObjectURL(DP[z.id].u);if(b){DP[z.id]={b,u:blob(b)};pset(pk('d:'+z.id),{b})}else{delete DP[z.id];pset(pk('d:'+z.id))}if(sel===z)dock();paint(z);liveSoon()}
+async function getDP(z){if(DP[z.id]||sup||stat(z)||z.k==='c')return;const o=await pget(pk('d:'+z.id));if(o&&!DP[z.id]&&!stat(z)){DP[z.id]={b:o.b,u:blob(o.b)};if(sel===z)dock()}}
+let vz=null,vs=1,vr=0;
+async function openV(z){const p=stat(z)||rec(z)?.img?await photo(z):null,u=p?.u||DP[z.id]?.u;if(!u)return toast('الصورة لسا ما وصلت. خل الموقع مفتوح عند الطالب شوي.');
+  if(vz!==z){vs=1;vr=0}vz=z;const i=$('vi');i.src=u;vfit();
+  const s=stat(z);$('va').innerHTML=(sup&&s?`${s!=='ok'?'<button class="good" data-va="ok">صح</button>':''}${s!=='bad'?'<button class="wrong" data-va="bad">خطأ</button>':''}`:'')+'<button class="alt" data-va="turn">لفّ الصورة</button><button class="y" data-va="x">إغلاق</button>';
+  if(!$('view').open)$('view').showModal();vfit()}
+function vfit(){const i=$('vi'),B=$('vb');if(!i.naturalWidth){i.onload=vfit;return}const t=vr%2,w=t?i.naturalHeight:i.naturalWidth,h=t?i.naturalWidth:i.naturalHeight,k=Math.min(B.clientWidth/w,B.clientHeight/h)*vs;
+  i.style.width=i.naturalWidth*k+'px';i.style.height=i.naturalHeight*k+'px';i.style.maxWidth='none';i.style.flex='none';const d=t?(i.naturalHeight-i.naturalWidth)*k/2:0;i.style.margin=t?`auto`:'auto';i.style.transform=`rotate(${vr*90}deg)`;
+  if(t){i.style.marginInline=`max(${d}px,calc((100% - ${i.naturalWidth*k}px)/2))`;i.style.marginBlock=`max(${-d}px,calc((${B.clientHeight}px - ${i.naturalHeight*k}px)/2))`}}
+$('vi').onclick=()=>{vs=vs===1?2.4:1;$('vi').style.cursor=vs===1?'zoom-in':'zoom-out';vfit()};
+$('view').onclose=()=>{vz=null;$('vi').removeAttribute('src')};
+$('va').onclick=e=>{const a=e.target.dataset.va,z=vz;if(!a||!z)return;if(a==='turn'){vr=(vr+1)%4;return vfit()}if(a!=='x')act(z,a);$('view').close()};
 const count=i=>{const c={ok:0,bad:0,wait:0,all:0};for(const z of i==null?FILES.flatMap(f=>f.z):FILES[i].z){c.all++;const s=stat(z);if(s==='ok')c.ok++;else if(s==='wait')c.wait++;else if(s)c.bad++}c.left=c.all-c.ok-c.bad-c.wait;return c};
 const bar=c=>`<u style="width:${c.ok/c.all*100}%"></u><s style="width:${c.bad/c.all*100}%"></s><i style="width:${c.wait/c.all*100}%"></i>`;
 const pos=z=>`${FILES[z.fi].t}، الإجابة ${FILES[z.fi].z.indexOf(z)+1}`;
@@ -236,14 +291,16 @@ function mq(sub,will,onup,ondown,onmsg){
     if(type===3){const tl=body[0]<<8|body[1];onmsg(k,td.decode(body.slice(2,2+tl)),td.decode(body.slice(2+tl+(qos?2:0))))}}};
   ws.onclose=()=>{clearInterval(ping);if(ws.ok)ondown(k);ws.ok=false;if(!closed)setTimeout(()=>open(k),2500)};ws.onerror=()=>{}};
  BROKERS.forEach((_,k)=>open(k));
- return{pub(top,v,k){k==null?socks.forEach(w=>put(w,top,v)):put(socks[k],top,v)},close(){closed=true;if(will)socks.forEach(w=>put(w,will,null));socks.forEach(w=>w?.close())}}}
-const T=()=>who.room.t,tm={};
+ return{sub(top,k){socks.forEach((w,j)=>{if((k==null||j===k)&&w?.ok&&w.readyState===1)w.send(pkt(0x82,[0,2,...str(top),0]))})},pub(top,v,k){k==null?socks.forEach(w=>put(w,top,v)):put(socks[k],top,v)},close(){closed=true;if(will)socks.forEach(w=>put(w,will,null));socks.forEach(w=>w?.close())}}}
+const T=()=>who.room.t,tm={},asked={};
 async function pubNow(i,k){if(R[i]&&Object.keys(R[i]).length)NET?.pub(T()+'r/'+i+'/'+who.r,await seal(rk,R[i]),k)}
 const pub=i=>{clearTimeout(tm[i]);tm[i]=setTimeout(()=>pubNow(i),200)};
 function connect(){
-  NET=mq(T()+'#',sup?null:T()+'live',k=>{ups.add(k);netUI();if(!sup)live(k);setTimeout(()=>{Object.keys(R).forEach(i=>pubNow(i,k));Object.keys(N).forEach(i=>pubN(i,k))},3000)},
+  NET=mq(T()+'#',sup?null:T()+'live',k=>{ups.add(k);netUI();if(!sup)live(k);setTimeout(()=>{Object.keys(R).forEach(i=>pubNow(i,k));Object.keys(N).forEach(i=>pubN(i,k));need(k)},3000)},
    k=>{ups.delete(k);gone(k);netUI()},async(k,top,v)=>{
+    if(top.startsWith(PT())){if(v)try{await gotP(top.slice(PT().length),JSON.parse(td.decode(await open_(rk,un64(v)))))}catch{}return}
     const [a,i,by]=top.slice(T().length).split('/');
+    if(a==='g'){if(v&&i!==who.r)try{const o=JSON.parse(td.decode(await open_(rk,un64(v))));if(o.at>(asked[k]||0)&&Math.abs(Date.now()-o.at)<600000){asked[k]=o.at;for(const id of o.q)if(BY[id])await pubP(BY[id],k)}}catch{}return}
     if(a==='live'){if(!sup)return;if(!v)return gone(k);try{const l=JSON.parse(td.decode(await open_(rk,un64(v))));alive.add(k);if(!L||l.at>=L.at){L=l;seen=Date.now();liveUI()}}catch{}return}
     if(a!=='r'&&a!=='n'||!FILES[i]||!v)return;
     try{(a==='n'?mergeN:merge)(+i,JSON.parse(td.decode(await open_(rk,un64(v)))))}catch{}
@@ -254,15 +311,16 @@ function merge(i,m){
     if(BY[id]?.fi!==i||!r||!Number.isFinite(r.t)||!['ok','bad','wait','shown','open'].includes(r.s)||o&&o.t>=r.t)continue;
     if(!sup&&o&&o.s!==r.s){const n=pos(BY[id]);toast(r.s==='open'?'سمح لك المشرف بإعادة الحل: '+n:r.s==='shown'?'أرسل لك المشرف إجابة: '+n:'صحّح لك المشرف: '+n)}
     if(!sup&&r.s==='open'&&o&&o.s!=='open')delete D[id];
+    if(r.img&&!Number.isFinite(r.img))delete r.img;if(sup&&r.img&&r.s==='wait'&&r.img!==o?.img&&r.img>Date.now()-90000)toast('أرسل الطالب صورة حل: '+pos(BY[id]));
     (R[i]??={})[id]=r;ch.push(id)}
-  if(ch.length){keep();changed(i,ch)}}
+  if(ch.length){keep();changed(i,ch);if(ch.some(id=>R[i][id].img))need()}}
 let ht=0;
 function changed(i,ids){
   if(cur===i&&view==='w'){ids.forEach(id=>paint(BY[id]));stats();if(sel&&ids.includes(sel.id))dock()}
   if(cur<0){clearTimeout(ht);ht=setTimeout(()=>cur<0&&refresh(),150)}}
 // مكان الطالب الآن، يُرسل للمشرف
 let lt=0;
-async function live(k){if(sup||!NET)return;const z=sel;NET.pub(T()+'live',await seal(rk,{f:cur,q:z?.id||'',d:z&&!stat(z)?String(D[z.id]??'').slice(0,1500):'',off:document.hidden,at:Date.now()}),k)}
+async function live(k){if(sup||!NET)return;const z=sel;NET.pub(T()+'live',await seal(rk,{f:cur,q:z?.id||'',d:z&&!stat(z)?String(D[z.id]??'').slice(0,1500)||(DP[z.id]?'(أرفق صورة، وما أرسلها للحين)':''):'',off:document.hidden,at:Date.now()}),k)}
 const liveSoon=()=>{if(sup)return;clearTimeout(lt);lt=setTimeout(()=>live(),350)};
 const netUI=()=>{if(cur<0)liveUI()};
 
@@ -306,8 +364,8 @@ function monitor(){
   $('tabs').innerHTML=Object.entries(TABS).map(([k,[t,f]])=>`<button data-t="${k}" aria-pressed="${k===tab}">${t} (${all.filter(x=>f(x[1].s)).length})</button>`).join('');
   $('ansT').textContent=ans?'أخفِ الإجابات الصحيحة':'أظهر الإجابات الصحيحة';$('allT').hidden=tab!=='bad'||!all.some(x=>x[1].s==='bad');
   const l=all.filter(x=>TABS[tab][1](x[1].s)),W=Math.min(760,$('its').clientWidth||340);
-  $('its').innerHTML=l.slice(0,lim).map(([z,r])=>`<div class="it" data-id="${z.id}"><div class="row"><b>${pos(z)}</b><b class="${r.s==='ok'?'okc':r.s==='bad'?'badc':''}">${NAME[r.s]}</b><span class="soft r">${when(r.t)}</span></div><div style="margin-top:8px">${crop(z,W)}</div><p>إجابته: ${said(z,r.v)}</p>${ans?`<p>الصحيح: ${good(z)}</p>`:''}<div class="row">${btns(z)}<button class="alt" data-go="${z.id}">افتحه في الصفحة</button></div></div>`).join('')||`<p class="soft">${tab==='bad'?'ما فيه أخطاء مسجلة.':tab==='wait'?'ما فيه شيء ينتظر تصحيحك.':'ما وصلت أي إجابة للحين. أول ما يحل الطالب تظهر هنا.'}</p>`;
-  $('more').hidden=l.length<=lim}
+  $('its').innerHTML=l.slice(0,lim).map(([z,r])=>`<div class="it" data-id="${z.id}"><div class="row"><b>${pos(z)}</b><b class="${r.s==='ok'?'okc':r.s==='bad'?'badc':''}">${NAME[r.s]}</b><span class="soft r">${when(r.t)}</span></div><div style="margin-top:8px">${crop(z,W)}</div><p>إجابته: ${saidR(z,r)}</p>${pbox(z,r)}${ans?`<p>الصحيح: ${good(z)}</p>`:''}<div class="row">${btns(z)}<button class="alt" data-go="${z.id}">افتحه في الصفحة</button></div></div>`).join('')||`<p class="soft">${tab==='bad'?'ما فيه أخطاء مسجلة.':tab==='wait'?'ما فيه شيء ينتظر تصحيحك.':'ما وصلت أي إجابة للحين. أول ما يحل الطالب تظهر هنا.'}</p>`;
+  $('more').hidden=l.length<=lim;phs()}
 /* ---------- مجلد الأخطاء ---------- */
 const FT={bad:['الأخطاء',z=>{const r=rec(z);return!!r&&(r.s==='bad'||r.s==='shown'||r.s==='open'&&r.h?.length>0)}],fix:['صحّحها بعد الإعادة',z=>{const r=rec(z);return r?.s==='ok'&&r.h?.length>0}],note:['الملاحظات',z=>!!noted(z)]};
 let ftab='bad',flim=25,fy=0;
@@ -319,12 +377,12 @@ function folder(){
   $('fans').hidden=!sup;$('fans').textContent=ans?'أخفِ الإجابات الصحيحة':'أظهر الإجابات الصحيحة';
   const l=allz(FT[ftab][1]),W=Math.min(760,$('fits').clientWidth||340);let g=-1;
   $('fits').innerHTML=l.slice(0,flim).map(z=>{const r=rec(z)||{},s=stat(z),h=g!==z.fi?`<h3>${FILES[g=z.fi].t} (${l.filter(q=>q.fi===z.fi).length})</h3>`:'';
-    return h+`<div class="it" data-id="${z.id}"><button class="goq" data-go="${z.id}"><span class="row"><b>الإجابة ${FILES[z.fi].z.indexOf(z)+1}، صفحة ${FILES[z.fi].p.indexOf(z.p)+1}</b>${r.s?`<b class="${s==='ok'?'okc':s==='bad'?'badc':''}">${sup||s!=='wait'&&s!=='shown'&&r.s!=='open'?NAME[r.s]:{wait:'عند المشرف',shown:'أرسلها لك المشرف',open:'مسموح لك تعيدها'}[r.s]}</b>`:''}${fresh(z)?'<b class="okc">ملاحظة جديدة</b>':''}</span>${crop(z,W)}</button>${s?`<p>${sup?'إجابته':'إجابتك'}: ${said(z,r.v)}</p>`:''}${r.h?.length?`<p class="soft">محاولات خاطئة سابقة: ${r.h.map(v=>said(z,v)).join('، ')}</p>`:''}${sup&&ans?`<p>الصحيح: ${good(z)}</p>`:''}${nbox(z)}<div class="row"><button data-go="${z.id}">افتحه في النموذج</button>${sup&&s?btns(z).replace('class=""','class="alt"'):''}</div></div>`}).join('')||`<p class="soft" style="margin-top:20px">${{bad:'ما فيه أخطاء الآن.',fix:'ما فيه أسئلة مصححة للحين.',note:'ما فيه ملاحظات للحين. افتح أي سؤال واكتب ملاحظتك تحته.'}[ftab]}</p>`;
-  $('fmore').hidden=l.length<=flim}
+    return h+`<div class="it" data-id="${z.id}"><button class="goq" data-go="${z.id}"><span class="row"><b>الإجابة ${FILES[z.fi].z.indexOf(z)+1}، صفحة ${FILES[z.fi].p.indexOf(z.p)+1}</b>${r.s?`<b class="${s==='ok'?'okc':s==='bad'?'badc':''}">${sup||s!=='wait'&&s!=='shown'&&r.s!=='open'?NAME[r.s]:{wait:'عند المشرف',shown:'أرسلها لك المشرف',open:'مسموح لك تعيدها'}[r.s]}</b>`:''}${fresh(z)?'<b class="okc">ملاحظة جديدة</b>':''}</span>${crop(z,W)}</button>${s?`<p>${sup?'إجابته':'إجابتك'}: ${saidR(z,r)}</p>`+pbox(z,r):''}${r.h?.length?`<p class="soft">محاولات خاطئة سابقة: ${r.h.map(v=>said(z,v)).join('، ')}</p>`:''}${sup&&ans?`<p>الصحيح: ${good(z)}</p>`:''}${nbox(z)}<div class="row"><button data-go="${z.id}">افتحه في النموذج</button>${sup&&s?btns(z).replace('class=""','class="alt"'):''}</div></div>`}).join('')||`<p class="soft" style="margin-top:20px">${{bad:'ما فيه أخطاء الآن.',fix:'ما فيه أسئلة مصححة للحين.',note:'ما فيه ملاحظات للحين. افتح أي سؤال واكتب ملاحظتك تحته.'}[ftab]}</p>`;
+  $('fmore').hidden=l.length<=flim;phs()}
 const refresh=()=>fold?folder():home();
-const btns=z=>{const s=stat(z),b=(a,t,c='alt')=>`<button class="${c}" data-a="${a}">${t}</button>`;return(s?b('open','اسمح بإعادة الحل',''):'')+(s&&s!=='ok'?b('ok','احسبها صح'):'')+(s==='ok'||s==='wait'?b('bad','احسبها خطأ'):'')+(s!=='ok'&&s!=='shown'?b('shown','أرسل الإجابة للطالب'):'')};
+const btns=z=>{const s=stat(z),b=(a,t,c='alt')=>`<button class="${c}" data-a="${a}">${t}</button>`;const op=s?b('open','اسمح بإعادة الحل',s==='wait'?'alt':''):'';return(s==='wait'?'':op)+(s&&s!=='ok'?b('ok',s==='wait'?'صح':'احسبها صح',s==='wait'?'good':'alt'):'')+(s==='ok'||s==='wait'?b('bad',s==='wait'?'خطأ':'احسبها خطأ',s==='wait'?'wrong':'alt'):'')+(s!=='ok'&&s!=='shown'?b('shown','أرسل الإجابة للطالب'):'')+(s==='wait'?op:'')};
 function act(z,a){const r=rec(z)||{};
-  if(a==='open')put(z,{s:'open',v:'',a:undefined,h:[...(r.h||[]),...(r.s==='bad'&&r.v!==''?[r.v]:[])].slice(-5)});
+  if(a==='open')put(z,{s:'open',v:'',a:undefined,img:undefined,h:[...(r.h||[]),...(r.s==='bad'?r.v!==''?[r.v]:r.img?['صورة']:[]:[])].slice(-5)});
   else if(a==='shown')put(z,{v:r.v??'',s:a,a:z.k==='c'?right(z):rtxt(z)});
   else put(z,{s:a});
   toast({open:'سمحت له بإعادة السؤال',ok:'انحسبت صحيحة',bad:'انحسبت خاطئة',shown:'وصلت الإجابة للطالب'}[a])}
@@ -347,7 +405,7 @@ function paint(z){
       e.classList.toggle('pick',!s&&dr!==''&&+dr===j);e.classList.toggle('sel',(s==='bad'||s==='shown')&&r.v!==''&&+r.v===j);
       e.classList.toggle('good',s==='ok'&&+r.v===j||s==='shown'&&r.a===j||show&&right(z)===j);return}
     for(const c of['ok','bad','wait','shown'])e.classList.toggle(c,s===c);
-    const kk=!s&&!dr&&show,t=String(s==='shown'&&z.k==='t'?r.a:s?r.v:dr||(kk?rtxt(z):''));
+    const kk=!s&&!dr&&show,t=String(s==='shown'&&z.k==='t'?r.a:s?r.v||(r.img?'صورة':''):dr||(!sup&&DP[z.id]?'صورة':'')||(kk?rtxt(z):''));
     e.textContent=t;e.classList.toggle('key',kk);e.classList.toggle('e',!t&&!s);const[, ,w,h]=z.r;
     e.style.fontSize=(z.k==='o'?Math.min(20,Math.max(8,Math.sqrt(w*h/((t.length+20)*.62)))):Math.min(h*.86,w/Math.max(1,t.length*.46),26))/10+'cqw'})}
 function stats(){
@@ -361,35 +419,36 @@ function stats(){
 function openQ(z,scroll){
   const old=sel;sel=z;if(old)paint(old);paint(z);$('dock').hidden=false;$('nf').hidden=true;{const n=note(z,other());if(n&&fresh(z)){NR[z.id]=n.t;keep()}}const f=FILES[cur];
   $('lab').textContent=`الإجابة ${f.z.indexOf(z)+1} من ${f.z.length}، صفحة ${f.p.indexOf(z.p)+1}`;
-  $('field').classList.toggle('ma',!!z.m);$('field').dir=z.m?'auto':'ltr';$('field').value=D[z.id]??'';$('field').rows=z.k==='o'&&z.r[3]>60?4:1;dock();liveSoon();
+  $('field').classList.toggle('ma',!!z.m);$('field').dir=z.m?'auto':'ltr';$('field').value=D[z.id]??'';$('field').rows=z.k==='o'&&z.r[3]>60?3:1;dock();getDP(z);liveSoon();
   if(!sup&&z.k!=='c'&&!z.ch&&!stat(z))$('field').focus({preventScroll:true});
   if(scroll)requestAnimationFrame(()=>{const e=els(z)[0];if(!e)return;const r=e.getBoundingClientRect(),w=$('wrap'),top=110,free=innerHeight-$('dock').offsetHeight-top;
     scrollBy({top:r.top-top-free/2+r.height/2});const b=w.getBoundingClientRect();w.scrollBy({left:r.left-b.left-w.clientWidth/2+r.width/2})})}
 function dock(){
   const z=sel,r=rec(z)||{},s=stat(z),wr=!sup&&!s&&z.k!=='c'&&!z.ch,m=$('msg');
-  $('field').hidden=!wr;$('chips').hidden=sup||!!s||!z.ch;
+  $('field').hidden=!wr;$('att').hidden=!wr;{const p=wr&&DP[z.id];$('ct').textContent=p?'غيّر الصورة':'صوّر حلك أو اختر صورة';$('dph').hidden=$('dpx').hidden=!p;$('dph').dataset.ph=z.id;p?$('dpi').src=p.u:$('dpi').removeAttribute('src')}$('chips').hidden=sup||!!s||!z.ch;
   $('chips').innerHTML=(z.ch||[]).map(c=>`<button aria-pressed="${D[z.id]===c}">${c}</button>`).join('');
   $('crop').innerHTML=z.k==='c'||z.k==='o'&&z.r[3]>90?'':crop(z,Math.min(860,$('dock').firstElementChild.clientWidth)-32);
   m.className=s==='ok'?'okc':s==='bad'?'badc':'';
   if(sup){
     const here=alive.size&&L?.q===z.id;
     m.textContent=s?'الحالة: '+NAME[s]:r.s==='open'?NAME.open+'، وما حله للحين':here?'الطالب في هذا السؤال الآن':'ما حله للحين';
-    $('info').innerHTML=(s?`<p>إجابته: ${said(z,r.v)}</p>`:here&&L.d!==''?`<p>${z.k==='c'?'محدد الآن':'يكتب الآن'}: ${said(z,L.d)}</p>`:'')+(r.h?.length?`<p class="soft">محاولات خاطئة سابقة: ${r.h.map(v=>said(z,v)).join('، ')}</p>`:'')+(ans?`<div class="a" style="margin-top:8px">الصحيح${A[z.id]?.[1]?' (إجابة مقترحة، ليست في نموذج الملف)':z.k==='o'?' (نموذج، وتُقبل صياغته)':''}: ${good(z)}</div>`:'');
+    $('info').innerHTML=(s?`<p>إجابته: ${saidR(z,r)}</p>`+pbox(z,r):here&&L.d!==''?`<p>${z.k==='c'?'محدد الآن':'يكتب الآن'}: ${said(z,L.d)}</p>`:'')+(r.h?.length?`<p class="soft">محاولات خاطئة سابقة: ${r.h.map(v=>said(z,v)).join('، ')}</p>`:'')+(ans?`<div class="a" style="margin-top:8px">الصحيح${A[z.id]?.[1]?' (إجابة مقترحة، ليست في نموذج الملف)':z.k==='o'?' (نموذج، وتُقبل صياغته)':''}: ${good(z)}</div>`:'');
     $('acts').innerHTML=`<button class="y" data-ans>${ans?'أخفِ الإجابة':'أظهر الإجابة'}</button>`+btns(z)+'<button class="alt" data-nx>التالي</button>';
   }else{
-    m.textContent={ok:'إجابة صحيحة',bad:'إجابة خاطئة. السؤال مقفل لين يسمح لك المشرف بإعادته.',wait:'وصلت إجابتك للمشرف وينتظر تصحيحه.',shown:'هذه الإجابة الصحيحة من المشرف.'}[s]||(r.s==='open'?'سمح لك المشرف بإعادة هذا السؤال. ':'')+(z.k==='c'?(D[z.id]===undefined?'اختر الإجابة من الصفحة':'متأكد من اختيارك؟ لك محاولة واحدة.'):z.ch?'اختر ثم أكّد. لك محاولة واحدة.':z.k==='o'?'اكتب حلك وخطواتك، والمشرف يصححه.':z.m?'اكتب الناتج النهائي. الكسر اكتبه كذا: 3/4، والعدد الكسري: 2 3/4':'لك محاولة واحدة، راجع الإملاء قبل التأكيد.');
-    $('info').innerHTML=s&&s!=='shown'||s&&z.k==='o'?`<p>إجابتك: ${said(z,r.v)}</p>`:'';if(s==='shown'&&z.k!=='c')$('info').innerHTML+=`<div class="a" style="margin-top:8px"><span class="${ec(z)}" dir="auto">${esc(r.a)}</span></div>`;
-    $('acts').innerHTML=(s?'':`<button id="sub" ${String(D[z.id]??'').trim()===''?'disabled':''}>${z.k==='o'?'أرسل للمشرف':'أكّد الإجابة'}</button>`)+'<button class="y" data-nx>السؤال التالي</button>';
+    m.textContent={ok:'إجابة صحيحة',bad:'إجابة خاطئة. السؤال مقفل لين يسمح لك المشرف بإعادته.',wait:'وصلت إجابتك للمشرف وينتظر تصحيحه.',shown:'هذه الإجابة الصحيحة من المشرف.'}[s]||(r.s==='open'?'سمح لك المشرف بإعادة هذا السؤال. ':'')+(z.k==='c'?(D[z.id]===undefined?'اختر الإجابة من الصفحة':'متأكد من اختيارك؟ لك محاولة واحدة.'):z.ch?'اختر ثم أكّد. لك محاولة واحدة.':DP[z.id]?'الصورة جاهزة. أرسلها والمشرف يحدد صح أو خطأ.':z.k==='o'?'اكتب حلك أو صوّره من دفترك، والمشرف يصححه.':z.m?'اكتب الناتج النهائي. الكسر اكتبه كذا: 3/4، والعدد الكسري: 2 3/4':'لك محاولة واحدة، راجع الإملاء قبل التأكيد.');
+    $('info').innerHTML=s&&s!=='shown'||s&&(z.k==='o'||r.img)?`<p>إجابتك: ${saidR(z,r)}</p>`+pbox(z,r):'';if(s==='shown'&&z.k!=='c')$('info').innerHTML+=`<div class="a" style="margin-top:8px"><span class="${ec(z)}" dir="auto">${esc(r.a)}</span></div>`;
+    $('acts').innerHTML=(s?'':`<button id="sub" ${String(D[z.id]??'').trim()===''&&!DP[z.id]?'disabled':''}>${z.k==='o'||DP[z.id]?'أرسل للمشرف':'أكّد الإجابة'}</button>`)+'<button class="y" data-nx>السؤال التالي</button>';
   }
-  $('nv').innerHTML=nbox(z);nbtn();
+  $('nv').innerHTML=nbox(z);nbtn();phs();
   document.documentElement.style.setProperty('--dock',$('dock').offsetHeight+'px')}
 const nbtn=()=>{$('nb').textContent=!$('nf').hidden?'احفظ الملاحظة':note(sel,mine())?'عدّل ملاحظتك':sup?'اكتب ملاحظة للطالب':'اكتب ملاحظة على السؤال'};
 function close(){const o=sel;sel=null;$('dock').hidden=true;document.documentElement.style.setProperty('--dock','0px');if(o&&cur>=0)paint(o);liveSoon()}
 const draft=v=>{D[sel.id]=v;keep();paint(sel);liveSoon()};
 let busy=false;
 async function submit(){
-  const z=sel,v=z&&String(D[z.id]??'').trim();if(!z||!v||busy||stat(z)||sup)return;busy=true;
-  try{const ok=z.k==='o'?null:(await Promise.all((z.k==='c'?[v]:z.m?mtry(v):[norm(v)]).map(x=>hash(z.id+'|'+x)))).some(x=>z.h.includes(x));if(!stat(z)){delete D[z.id];put(z,{v:z.k==='c'?+v:v,s:ok==null?'wait':ok?'ok':'bad'})}}finally{busy=false}
+  const z=sel,v=z&&String(D[z.id]??'').trim();if(!z||!v&&!DP[z.id]||busy||stat(z)||sup)return;busy=true;
+  try{const p=DP[z.id];if(p){const i=Date.now();PM[z.id]={i,b:p.b,u:p.u};pset(pk(z.id),{i,b:p.b});delete DP[z.id];pset(pk('d:'+z.id));delete D[z.id];put(z,{v:v||'',s:'wait',img:i});await pubP(z);toast('انرسلت الصورة للمشرف');return}
+    const ok=z.k==='o'?null:(await Promise.all((z.k==='c'?[v]:z.m?mtry(v):[norm(v)]).map(x=>hash(z.id+'|'+x)))).some(x=>z.h.includes(x));if(!stat(z)){delete D[z.id];put(z,{v:z.k==='c'?+v:v,s:ok==null?'wait':ok?'ok':'bad'})}}finally{busy=false}
   liveSoon()}
 function next(){
   const l=FILES[cur].z,i=sel?l.indexOf(sel):-1;if(sup)return openQ(l[(i+1)%l.length],true);
@@ -407,16 +466,18 @@ const goto=z=>{jump=z;if(fold)fy=scrollY;go('#file-'+(z.fi+1))};
 const flip=()=>{ans=!ans;ses.set('nb-ans',ans);if(cur>=0&&view==='w')FILES[cur].z.forEach(z=>paint(z));if(sel)dock();if(cur<0)refresh()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!who)return;const d=b.dataset;
-  if('ans'in d&&sup)return flip();if('nx'in d)return next();if(d.go)return goto(BY[d.go]);if(d.ft){ftab=d.ft;flim=25;return folder()}if(d.g)return document.querySelectorAll('#files .sb')[d.g]?.scrollIntoView({behavior:'smooth'});
+  if(d.ph)return openV(BY[d.ph]);if('ans'in d&&sup)return flip();if('nx'in d)return next();if(d.go)return goto(BY[d.go]);if(d.ft){ftab=d.ft;flim=25;return folder()}if(d.g)return document.querySelectorAll('#files .sb')[d.g]?.scrollIntoView({behavior:'smooth'});
   if(d.a&&sup)return act(BY[b.closest('.it')?.dataset.id]||sel,d.a);
   if(d.t&&sup){tab=d.t;lim=12;return monitor()}
   if(b.id==='sub')return submit();
   if(b.classList.contains('f'))return go('#file-'+(+d.i+1));
   if(b.classList.contains('z')){const z=BY[d.id];if(sel!==z)openQ(z);if(z.k==='c'&&!sup&&!stat(z)){draft(+d.j);dock()}}});
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){draft(e.target.textContent);dock()}};
-$('field').oninput=e=>{draft(e.target.value);const s=$('sub');if(s)s.disabled=!e.target.value.trim()};
+$('field').oninput=e=>{draft(e.target.value);const s=$('sub');if(s)s.disabled=!e.target.value.trim()&&!DP[sel.id]};
 $('nb').onclick=()=>{const f=$('nf');if(f.hidden){f.hidden=false;f.value=note(sel,mine())?.v||'';f.setAttribute('aria-label',sup?'ملاحظتك للطالب':'ملاحظتك على السؤال');f.placeholder=sup?'مثال: راجع قاعدة since و for':'مثال: ما فهمت هذا السؤال';nbtn();f.focus();return}
   const v=f.value.trim(),o=note(sel,mine())?.v||'';f.hidden=true;if(v!==o){putN(sel,v);toast(v?(sup?'وصلت ملاحظتك للطالب':'انحفظت ملاحظتك وتوصل للمشرف'):'انحذفت ملاحظتك')}dock()};
+$('cam').onchange=async e=>{const f=e.target.files[0],z=sel;e.target.value='';if(!f||!z||stat(z))return;$('msg').textContent='نجهّز الصورة…';try{await setDP(z,await shrink(f))}catch{dock();toast('ما قدرنا نفتح الصورة. جرّب صورة ثانية.')}};
+$('dpx').onclick=()=>setDP(sel,null);
 $('field').onkeydown=e=>{if(e.key==='Enter'&&sel.k==='t'){e.preventDefault();submit()}};
 $('resume').onclick=e=>go('#file-'+(+e.currentTarget.dataset.i+1));
 $('back').onclick=()=>go(from);$('toFold').onclick=()=>{fy=0;go('#mistakes')};$('fback').onclick=()=>go('#home');$('fans').onclick=flip;$('fmore').onclick=()=>{flim+=25;folder()};$('nextf').onclick=()=>go('#file-'+(cur+2));$('x').onclick=close;
@@ -424,13 +485,26 @@ $('mW').onclick=()=>{view='w';draw()};$('mK').onclick=()=>{close();view='k';draw
 $('ansT').onclick=flip;$('more').onclick=()=>{lim+=20;monitor()};
 $('allT').onclick=()=>{let n=0;FILES.forEach(f=>f.z.forEach(z=>{if(stat(z)==='bad'){act(z,'open');n++}}));toast(`سمحت له بإعادة ${n} سؤال`)};
 $('fAllow').onclick=()=>{let n=0;FILES[cur].z.forEach(z=>{if(stat(z)==='bad'){act(z,'open');n++}});toast(`سمحت له بإعادة ${n} سؤال`)};
-$('fReset').onclick=()=>{if(!wipe){wipe=1;stats();setTimeout(()=>{wipe=0;if(cur>=0)stats()},4000);return}wipe=0;FILES[cur].z.forEach(z=>rec(z)&&put(z,{s:'open',v:'',a:undefined,h:[]}));toast('انمسح حل الملف كامل')};
+$('fReset').onclick=()=>{if(!wipe){wipe=1;stats();setTimeout(()=>{wipe=0;if(cur>=0)stats()},4000);return}wipe=0;FILES[cur].z.forEach(z=>rec(z)&&put(z,{s:'open',v:'',a:undefined,img:undefined,h:[]}));toast('انمسح حل الملف كامل')};
 const zm=d=>{const y=scrollY/document.body.scrollHeight;zoom=Math.min(2.6,Math.max(.8,zoom+d));size();scrollTo(0,y*document.body.scrollHeight)};
 $('zi').onclick=()=>zm(.25);$('zo').onclick=()=>zm(-.25);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)close()});
-addEventListener('resize',()=>{if(cur>=0)size()});addEventListener('hashchange',route);
+addEventListener('resize',()=>{if(cur>=0)size();if(vz)vfit()});addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(who&&!sup)live()});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{$('dock').style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'});
+
+/* ---------- ملء الشاشة ----------
+   في الجوال يشتغل من أول لمسة، ومن يطفيه من الزر ما يرجع له */
+const root=document.documentElement,rq=root.requestFullscreen||root.webkitRequestFullscreen,fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true,touch=matchMedia('(pointer:coarse)').matches;
+let fsNo=disk.get('nb-fs')===0,picking=0;
+const fsGo=()=>{try{const p=rq?.call(root,{navigationUI:'hide'});p?.catch?.(()=>{})}catch{}};
+const fsUI=()=>{$('fs').hidden=app&&!fsOn();const t=fsOn()?'صغّر الشاشة':'ملء الشاشة';$('fs').innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${fsOn()?'M7 2v5H2M13 2v5h5M7 18v-5H2M13 18v-5h5':'M2 7V2h5M18 7V2h-5M2 13v5h5M18 13v5h-5'}"/></svg><span>${t}</span>`;$('fs').setAttribute('aria-label',t);$('fs').classList.toggle('m',sup)};
+$('fs').onclick=()=>{if(fsOn()){fsNo=true;disk.set('nb-fs',0);(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(rq){fsNo=false;disk.set('nb-fs',1);fsGo()}else $('ios').showModal()};
+$('iosx').onclick=()=>$('ios').close();$('cam').addEventListener('click',()=>picking=Date.now());
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{if(!fsOn()&&Date.now()-picking>300000)fsNo=true;fsUI()});
+document.addEventListener('click',e=>{if(touch&&rq&&!app&&!fsNo&&!fsOn()&&!e.target.closest('input,textarea,label,#fs'))fsGo()},true);
+fsUI();
 
 /* ---------- الدخول ---------- */
 async function enter(w){
@@ -439,7 +513,7 @@ async function enter(w){
   if(sup){sk=await aes(un64(w.sup));A=JSON.parse(td.decode(await open_(sk,await bin(DIR+'a.bin'))))}
   connect();
   if(!sup&&!Object.keys(R).length){$('lmsg').textContent='نسترجع تقدمك…';await new Promise(r=>setTimeout(r,3500))}
-  $('login').hidden=true;$('lmsg').textContent='';$('code').value='';route()}
+  $('login').hidden=true;fsUI();$('lmsg').textContent='';$('code').value='';route()}
 $('lf').onsubmit=async e=>{e.preventDefault();
   const c=$('code').value.normalize('NFC').trim().replace(/\s+/g,' ').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!c)return $('code').focus();
   $('go').disabled=true;$('lmsg').textContent='لحظة…';
