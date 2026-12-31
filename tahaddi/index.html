@@ -1340,7 +1340,7 @@ function bindNight(){
 /* ---------- الاختبارات: الأسئلة اللي جت فعلًا في اختبار المدرسة، بترتيب الخيارات نفسه ----------
    mc: [السؤال، رقم الصحيح، الخيارات...] بدرجتين. tf: [العبارة، 1|0، التصحيح] بدرجة */
 const EX=[
- {id:'earth',name:'علم الأرض',left:1,mc:[
+ {id:'earth',name:'علم الأرض',left:0,mc:[
   ['في مجرة درب التبانة لا نشاهد النجوم حديثة الولادة إلا في',1,'هالة','ذراع','نواة','هالة'],
   ['أي النجوم أقل حرارة؟',1,'الشمس','العمالقة الحمراء','الأقزام البيضاء','كلها حارة'],
   ['ما الفترة التي تستغرقها الشمس لتكمل دورة كاملة حول نواة مجرة درب التبانة؟',0,'200 مليون سنة','200 مليار سنة','200 بليون سنة','200 تريليون سنة'],
@@ -1368,13 +1368,15 @@ const EX=[
   ['اللب الداخلي هو المسؤول عن المغناطيسية الأرضية',0,'الصحيح: اللب الخارجي'],
   ['التسونامي وانهيار المباني والتربة من مخاطر البراكين',0,'الصحيح: من مخاطر الزلازل'],
   ['عندما تواجه أمواج S و أمواج P حدودًا فاصلة بين مواد مختلفة فإن سرعتها واتجاهها يتغيران',1],
-  ['يوجد نوعان من البريق: الفلزي واللافلزي',1]]},
+  ['يوجد نوعان من البريق: الفلزي واللافلزي',1],
+  ['يوجد محطتان فضائيتان، محطة الفضاء الدولية ISS ومحطة الفضاء الصينية TSS',1]]},
  {id:'chem',name:'الكيمياء'},{id:'phys',name:'الفيزياء'},{id:'eng',name:'الإنجليزي'},{id:'math',name:'الرياضيات'}];
 for(const x of EX)if(x.mc){x.q=[...x.mc.map(([t,c,...o])=>({t,c,o,m:2})),...x.tf.map(([t,v,fix])=>({t,c:v?0:1,o:['صح','خطأ'],m:1,tf:1,fix}))];x.max=x.q.reduce((s,q)=>s+q.m,0)}
 const qs=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<11?n+' أسئلة':n+' سؤال',dg=n=>n===1?'درجة':n===2?'درجتان':n<11?n+' درجات':n+' درجة';
+const ASK=false; // «هل تتذكر أي سؤال؟» موقوفة مؤقتًا بطلب صاحب الموقع. لإرجاعها: true
 let XQ=null,xm='',xa=[]; // xm: intro | test | view | done
 const xsave=()=>{const o=disk.get('ardh-exam')||{};if(xm==='test'&&xa.some(v=>v!=null))o[XQ.id]=Object.fromEntries(XQ.q.map((q,k)=>[q.t,xa[k]]).filter(x=>x[1]!=null));else delete o[XQ.id];disk.set('ardh-exam',o)};
-function openExams(){say('');show('exams');$('rform').hidden=inClaude();
+function openExams(){say('');show('exams');$('rform').hidden=!ASK||inClaude();
  $('xl').innerHTML=EX.map(x=>`<button data-x="${x.id}"${x.q?'':' disabled'}><b>${x.name}</b><span>${x.q?qs(x.q.length)+'، '+dg(x.max):'لم يصدر بعد'}</span></button>`).join('');
  $('rs').innerHTML=EX.map(x=>`<button type="button" aria-pressed="${!!x.q}"${x.q?'':' disabled'}>${x.name}${x.q?'':' (لم يصدر بعد)'}</button>`).join('')}
 function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];if(Array.isArray(d)){xa=d.slice();if(id==='earth')xa.splice(11,0,null)}else xa=XQ.q.map(q=>d?.[q.t]??null); // المحفوظ بنص السؤال، والصيغة القديمة كانت بالترتيب قبل إضافة سؤال 12
