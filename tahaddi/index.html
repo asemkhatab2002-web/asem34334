@@ -52,6 +52,7 @@ body{display:flex;flex-direction:column;height:auto;min-height:100%}main{width:1
 <button class="go" id="create">أنشئ غرفة</button>
 <div class="lab"><label for="code">معك كود؟</label><div class="or"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"><button id="join">ادخل</button></div></div>
 <div class="row"><button id="solo">تدرّب لوحدك</button><button id="bopen">أخطائي <span class="tag" id="bn">0</span></button></div>
+<button id="xopen">الاختبارات</button>
 <a id="stu" href="study.html">ملفات المذاكرة</a>
 <button id="nopen">ليلة الاختبار: خطة على وقتك</button>
 </section>
@@ -83,6 +84,27 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 <h2>خطتك</h2><ul id="nl"></ul><p class="note" id="nskip"></p><button id="nnew">خطة جديدة</button></div>
 <button class="quiet" id="nback">الصفحة الرئيسية</button>
 </section>
+<style>
+#xopen{background:var(--mantle);color:var(--dark);font-size:18px;min-height:56px}
+#xl{display:grid;gap:10px}#xl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;text-align:start}#xl b{font-size:18px}#xl span{font-weight:400;font-size:15px;color:var(--soft)}
+#xl button:not(:disabled){background:var(--inner);color:var(--dark)}#xl button:not(:disabled) span{color:var(--dark)}#xl button:disabled{opacity:.75}
+#rform{display:grid;gap:14px;border-top:2px solid var(--deep);padding-top:20px;margin-top:6px}#rs button:disabled{opacity:.7}
+textarea{font:inherit;background:#fff;color:var(--dark);border:0;border-radius:14px;padding:12px 16px;width:100%;min-height:120px;resize:vertical}
+#xintro,#xbody,#xqs{display:grid;gap:16px}#xqs h2{margin-top:8px}#xqs ul{gap:14px}#xqs li{background:var(--deep);border-radius:18px;padding:14px;display:grid;gap:12px}
+.xq{display:flex;gap:8px;font-weight:600;font-size:17px}.xq span:nth-child(2){flex:1}.xq .note{flex:none;font-weight:400;font-size:14px}
+.xo{display:grid;gap:8px}.xo.two{grid-template-columns:1fr 1fr}.xo button{display:flex;align-items:center;gap:10px;text-align:start;background:#fff;color:var(--dark);border:4px solid #fff;opacity:1;padding:8px 12px}.xo.two button{justify-content:center}
+.xo i{font-style:normal;font-size:13px;margin-inline-start:auto}.xo.two i{margin:0}.xo button[aria-pressed=true]{border-color:var(--outer);background:var(--inner)}
+.xo button.ok{background:#a9f0b5;border-color:#a9f0b5}.xo button.no{background:#ffc2b3;border-color:#ffc2b3}.xf{color:#a9f0b5;font-size:15px}
+#xres{background:var(--inner);color:var(--dark);border-radius:22px;padding:22px 18px;text-align:center}#xleft{background:var(--deep);border-radius:14px;padding:12px 16px;text-align:center;font-weight:600}
+</style>
+<section id="exams" hidden><h1>الاختبارات</h1><p class="note">الأسئلة اللي جت في اختبار المدرسة. اختبر نفسك فيها أو اطلع عليها بس.</p><div id="xl"></div>
+<form id="rform"><h2>هل تتذكر أي سؤال؟</h2><p class="note">اختر المادة واكتب السؤال اللي تتذكره من الاختبار. يوصل لصاحب الموقع فقط ومعه اسمك.</p>
+<div class="lab"><span>المادة</span><div class="chips" id="rs"></div></div><label for="rt">السؤال<textarea id="rt" maxlength="1500" placeholder="اكتب السؤال، وخياراته إذا تتذكرها"></textarea></label>
+<button class="go" id="rb">أرسل السؤال</button><p id="rm" role="status"></p></form><button class="quiet" id="xback">الصفحة الرئيسية</button></section>
+<section id="exam" hidden><h1 id="xt"></h1>
+<div id="xintro"><p id="xinfo"></p><button class="go" id="xgo"></button><button id="xview">اطلع على الأسئلة وإجاباتها</button></div>
+<div id="xbody"><div id="xres" hidden><h1></h1><p></p></div><div id="xqs"></div></div>
+<p id="xleft"></p><button class="go" id="xsub">سلّم</button><button class="go" id="xagain"></button><button class="quiet" id="xhome">رجوع</button></section>
 <section id="lobby" hidden>
 <div class="codebox" id="cbox"><span class="note">كود الغرفة</span><span class="big" id="lcode"></span><button id="copy">انسخ الكود</button></div>
 <div id="pwrap"><h2>اللاعبون</h2><ul id="plist" style="margin-top:8px"></ul></div>
@@ -1315,6 +1337,74 @@ function bindNight(){
  $('nnow').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a,k=cur();if(!a||k<0)return;
   if(a==='go')nightRound(k);if(a==='bad')reviewBad(nightBad(),k);if(a==='ok'||a==='skip'){stepDone(k,a==='ok'?1:2);scrollTo(0,0)}};
  setInterval(()=>{if(phase==='night'&&!nedit&&NP)drawNight()},30000)}
+/* ---------- الاختبارات: الأسئلة اللي جت فعلًا في اختبار المدرسة، بترتيب الخيارات نفسه ----------
+   mc: [السؤال، رقم الصحيح، الخيارات...] بدرجتين. tf: [العبارة، 1|0، التصحيح] بدرجة */
+const EX=[
+ {id:'earth',name:'علم الأرض',left:3,mc:[
+  ['في مجرة درب التبانة لا نشاهد النجوم حديثة الولادة إلا في',1,'هالة','ذراع','نواة','هالة'],
+  ['أي النجوم أقل حرارة؟',1,'الشمس','العمالقة الحمراء','الأقزام البيضاء','كلها حارة'],
+  ['ما الفترة التي تستغرقها الشمس لتكمل دورة كاملة حول نواة مجرة درب التبانة؟',0,'200 مليون سنة','200 مليار سنة','200 بليون سنة','200 تريليون سنة'],
+  ['متوسط بعد الأرض عن الشمس',1,'1500 مليون كم','150 مليون كم','15 مليون كم','1.5 مليون كم'],
+  ['من أشهر أنواع الأقمار هي أقمار نظام تحديد المواقع العالمي GPS ويقع في المدار الأرضي',2,'الثابت','المنخفض','المتوسط','القطبي'],
+  ['أي أنواع الصهارة تحتوي كمية أقل من السيليكا؟',0,'البازلتية','الأنديزيتية','الريولايتية','البيروديتية'],
+  ['أي أنواع الصخور فوق القاعدية تحتوي أحيانًا على الألماس؟',1,'البجماتيت','الكمبريليت','الجرانيت','الريولايت'],
+  ['ثاني الأمواج الزلزالية وصولًا إلى محطة الرصد',1,'الأولية','الثانوية','الجسمية','السطحية'],
+  ['قطر الفوهة البركانية المنهارة قد يصل إلى',2,'1 km','5 km','50 km','500 km'],
+  ['نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة',2,'الدرعي','المخروطي','المركب','الطفوح'],
+  ['ما العامل الذي لا يؤثر في تشكل الصهارة؟',1,'المياه','الزمن','الضغط','درجة الحرارة']],
+ tf:[
+  ['ينتج النجم النيتروني عندما تتحد الإلكترونات والبروتونات لتشكل النيوترونات',1],
+  ['مجرة درب التبانة مجرة بيضاوية',0,'الصحيح: حلزونية'],
+  ['عبادتا الصيام والحج مرتبطتان بحركة القمر حول الأرض',1],
+  ['من أسباب تمدد الكون الطاقة المظلمة',1],
+  ['أول رائد فضاء هبط على سطح القمر هو رائد الفضاء الأمريكي نيل أرمسترونج',1],
+  ['تعاونت مدينة الملك عبدالعزيز للعلوم والتقنية مع إدارة الفضاء الصينية في مهمة تشانج ليونر',1],
+  ['البلورات غير مكتملة الأوجه أكثر شيوعًا من البلورات المكتملة الأوجه',1],
+  ['يُعد الملح معدنًا بينما الفحم الحجري لا يُعد معدنًا',1],
+  ['تتصاعد الغازات من اللابة مع تدفقها على سطح الأرض',1],
+  ['تتميز الصخور الجرانيتية بلونها الغامق ومحتواها القليل من السيليكا',0,'الصحيح: لونها فاتح والسيليكا كثيرة'],
+  ['يقل سمك رواسب قاع المحيط عن سمك نظيراتها القارية',1],
+  ['اللب الداخلي هو المسؤول عن المغناطيسية الأرضية',0,'الصحيح: اللب الخارجي'],
+  ['التسونامي وانهيار المباني والتربة من مخاطر البراكين',0,'الصحيح: من مخاطر الزلازل'],
+  ['عندما تواجه أمواج S و أمواج P حدودًا فاصلة بين مواد مختلفة فإن سرعتها واتجاهها يتغيران',1]]},
+ {id:'chem',name:'الكيمياء'},{id:'phys',name:'الفيزياء'},{id:'eng',name:'الإنجليزي'},{id:'math',name:'الرياضيات'}];
+for(const x of EX)if(x.mc){x.q=[...x.mc.map(([t,c,...o])=>({t,c,o,m:2})),...x.tf.map(([t,v,fix])=>({t,c:v?0:1,o:['صح','خطأ'],m:1,tf:1,fix}))];x.max=x.q.reduce((s,q)=>s+q.m,0)}
+const qs=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<11?n+' أسئلة':n+' سؤال',dg=n=>n===1?'درجة':n===2?'درجتان':n<11?n+' درجات':n+' درجة';
+let XQ=null,xm='',xa=[]; // xm: intro | test | view | done
+const xsave=()=>{const o=disk.get('ardh-exam')||{};if(xm==='test'&&xa.some(v=>v!=null))o[XQ.id]=xa;else delete o[XQ.id];disk.set('ardh-exam',o)};
+function openExams(){say('');show('exams');$('rform').hidden=inClaude();
+ $('xl').innerHTML=EX.map(x=>`<button data-x="${x.id}"${x.q?'':' disabled'}><b>${x.name}</b><span>${x.q?qs(x.q.length)+'، '+dg(x.max):'لم يصدر بعد'}</span></button>`).join('');
+ $('rs').innerHTML=EX.map(x=>`<button type="button" aria-pressed="${!!x.q}"${x.q?'':' disabled'}>${x.name}${x.q?'':' (لم يصدر بعد)'}</button>`).join('')}
+function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];xa=Array.isArray(d)&&d.length===XQ.q.length?d:[];xm='intro';show('exam');drawExam()}
+const xscore=()=>XQ.q.reduce((s,q,k)=>s+(xa[k]===q.c?q.m:0),0);
+function drawExam(){
+ const x=XQ,ans=xm==='view'||xm==='done',ok=x.q.filter((q,k)=>xa[k]===q.c).length;
+ $('xt').textContent='اختبار '+x.name;$('xintro').hidden=xm!=='intro';$('xbody').hidden=xm==='intro';
+ $('xinfo').textContent=`${qs(x.mc.length)} اختيار من متعدد، كل سؤال بدرجتين. ${qs(x.tf.length)} صح وخطأ، كل سؤال بدرجة. المجموع ${dg(x.max)}، وبدون وقت.`;
+ $('xgo').textContent=xa.some(v=>v!=null)?'كمّل اختبارك':'اختبر نفسك';
+ $('xres').hidden=xm!=='done';if(xm==='done'){$('xres').children[0].textContent=`درجتك ${xscore()} من ${x.max}`;$('xres').children[1].textContent=`جاوبت صح على ${ok} من ${x.q.length}`}
+ const item=(q,k)=>`<li><div class="xq"><b>${k+1}.</b><span>${rich(q.t)}</span><span class="note">${q.m===2?'درجتان':'درجة'}</span></div><div class="xo${q.tf?' two':''}" role="group" aria-label="خيارات سؤال ${k+1}">${q.o.map((o,j)=>{const c=ans&&j===q.c?' ok':xm==='done'&&xa[k]===j?' no':'';return`<button data-q="${k}" data-o="${j}" class="${c}" aria-pressed="${xm!=='view'&&xa[k]===j}"${ans?' disabled':''}>${q.tf?'':'<b>'+'أبجد'[j]+'</b>'}<span>${ltr(o)}</span>${c===' ok'?'<i>الصحيح</i>':c?'<i>إجابتك</i>':''}</button>`}).join('')}</div>${ans&&q.fix?`<p class="xf">${rich(q.fix)}</p>`:''}${xm==='done'&&xa[k]==null?'<p class="note">ما جاوبت عليه</p>':''}</li>`;
+ const n=x.mc.length;$('xqs').innerHTML=xm==='intro'?'':`<h2>اختر الإجابة الصحيحة</h2><ul>${x.q.slice(0,n).map(item).join('')}</ul><h2>صح أم خطأ؟</h2><ul>${x.q.slice(n).map((q,k)=>item(q,n+k)).join('')}</ul>`;
+ $('xleft').hidden=!x.left;$('xleft').textContent=`تبقى ${qs(x.left)} سيتم إضافتها قريبًا.`;
+ $('xsub').hidden=xm!=='test';$('xagain').hidden=!ans;$('xagain').textContent=xm==='view'?'اختبر نفسك':'أعد الاختبار';xcount()}
+function xcount(){const l=XQ.q.filter((_,k)=>xa[k]==null).length;delete $('xsub').dataset.s;$('xsub').textContent=l?`سلّم (باقي ${qs(l)})`:'سلّم الاختبار'}
+const xmode=m=>{xm=m;drawExam();scrollTo(0,0)};
+function submitExam(){
+ const l=XQ.q.filter((_,k)=>xa[k]==null).length,b=$('xsub');if(l===XQ.q.length){b.textContent='جاوب على سؤال واحد على الأقل';return}
+ if(l&&!b.dataset.s){b.dataset.s=1;b.textContent=`باقي ${qs(l)} بدون جواب. اضغط مرة ثانية للتسليم`;return}
+ xmode('done');xsave();if(inClaude())return;
+ const o={name:ME.name,sub:'اختبار '+XQ.name,n:XQ.q.length,done:XQ.q.length,ok:XQ.q.filter((q,k)=>xa[k]===q.c).length,p:xscore(),solo:true,vs:'',data:JSON.stringify(XQ.q.map((q,k)=>[XQ.name,q.tf?'صح أم خطأ؟':'اختر الإجابة الصحيحة',q.t,q.o[q.c],q.o[xa[k]]??null,0]))},id=rnd();
+ auth().then(({uid})=>write(`rounds/${uid}_${id}`,{uid,...o})).catch(()=>{})}
+async function sendRem(e){ // سؤال يتذكره الطالب: يقرأه صاحب الموقع فقط في صفحة الإحصاءات
+ e.preventDefault();const t=$('rt').value.trim(),b=$('rb'),m=$('rm');if(t.length<5){m.textContent='اكتب السؤال أول.';return $('rt').focus()}
+ b.disabled=true;m.textContent='جارٍ الإرسال…';
+ try{const {uid}=await auth();await write(`rounds/${uid}_${rnd()}`,{uid,name:ME.name,sub:'سؤال متذكر',n:0,done:0,ok:0,p:0,solo:true,vs:EX.find(x=>x.q).name,data:t.slice(0,1500)});$('rt').value='';m.textContent='وصل سؤالك، شكرًا لك. تقدر ترسل غيره.'}
+ catch{m.textContent='ما انرسل. تأكد من الاتصال وجرّب مرة ثانية، وسؤالك باقي مكتوب.'}b.disabled=false}
+function bindExam(){
+ $('xopen').onclick=openExams;$('xback').onclick=()=>hello();$('xl').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)openExam(b.dataset.x)};
+ $('xgo').onclick=()=>xmode('test');$('xview').onclick=()=>xmode('view');$('xagain').onclick=()=>{if(xm==='done')xa=[];xmode('test')};
+ $('xsub').onclick=submitExam;$('xhome').onclick=()=>xm==='intro'?openExams():openExam(XQ.id);$('rform').onsubmit=sendRem;
+ $('xqs').onclick=e=>{const b=e.target.closest('button');if(!b||xm!=='test')return;const k=+b.dataset.q,j=+b.dataset.o;xa=XQ.q.map((_,z)=>z===k?j:xa[z]??null);for(const y of b.parentNode.children)y.setAttribute('aria-pressed',y===b);xsave();xcount()}}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#ff8fb1','#7be0ff','#c5f277','#ffd166','#d9b8ff','#ffffff'],MAXP=6;
 // نص مختلط: المعادلات والأرقام تُعرض من اليسار لليمين
@@ -1371,7 +1461,7 @@ const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{retur
 const save=()=>{store.set('ardh2',S);try{window.claude?.hot?.snapshot?.(()=>({S}))}catch{}};
 const push=()=>{S.v++;players[S.id]={s:S,on:true};track();save();net?.send(S)};
 const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
-const show=id=>{for(const x of['name1','home','bad','night','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';$('top').hidden=id!=='home'||inClaude();phase=id;scrollTo(0,0)};
+const show=id=>{for(const x of['name1','home','bad','night','exams','exam','lobby','count','play','wait','end'])$(x).hidden=x!==id;$('earth').hidden=id!=='home';$('top').hidden=id!=='home'||inClaude();phase=id;scrollTo(0,0)};
 const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
 function valid(s){ // بيانات اللاعبين الآخرين غير موثوقة: تحقق قبل الاستخدام
  if(!s||typeof s!=='object'||typeof s.id!=='string'||s.id.length>12||typeof s.name!=='string'||!num(s.v,0,1e9)||!Array.isArray(s.a)||s.a.length>60)return false;
@@ -1630,7 +1720,7 @@ $('rw').onclick=()=>{revAll=false;results()};$('ra').onclick=()=>{revAll=true;re
 function hello(){if(!ME.name)return show('name1');$('hi').textContent='أهلًا '+ME.name;show('home');drawTop();$('bn').textContent=bads().length;nightHome();if(!inClaude()&&topAt&&Date.now()-topAt>20000)syncTop()}
 $('nf').onsubmit=e=>{e.preventDefault();const n=$('name').value.replace(/\s+/g,' ').trim().slice(0,14);if(!n)return say('اكتب اسمك أول.');say('');ME.name=n;keepMe();hello()};
 $('ren').onclick=()=>{$('name').value=ME.name;show('name1');$('name').focus()};
-$('stu').hidden=inClaude();bindNight();hello();if(ME.name&&location.hash==='#night'&&!store.get('ardh2'))openNight();if(!inClaude())startBoard();
+$('stu').hidden=inClaude();bindNight();bindExam();hello();if(ME.name&&location.hash==='#night'&&!store.get('ardh2'))openNight();if(!inClaude())startBoard();
 opts();{const c=location.hash.slice(1);if(/^\d{4}$/.test(c))$('code').value=c}
 async function resume(old){
  if(!old||!valid(old)||S)return;S=old;players={[S.id]:{s:S,on:true}};
