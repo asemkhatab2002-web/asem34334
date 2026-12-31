@@ -237,11 +237,14 @@ async function photo(z){const t=rec(z)?.img;if(!t)return null;if(PM[z.id]?.i===t
 const phs=()=>document.querySelectorAll('img[data-pi]').forEach(async e=>{const z=BY[e.dataset.pi],p=z&&await photo(z);if(p&&e.isConnected)e.src=p.u});
 const pbox=(z,r)=>r.img?`<button class="ph" data-ph="${z.id}" aria-label="كبّر صورة الحل"><img data-pi="${z.id}" alt="صورة الحل"><span>الصورة في الطريق…</span></button>`:'';
 const saidR=(z,r)=>r.img&&(r.v===''||r.v==null)?'صورة':said(z,r.v);
-async function pubP(z,k){const p=await photo(z);if(p)NET?.pub(PT()+z.id,await seal(rk,{i:p.i,b:b64(p.b)}),k)}
+async function pubP(z,k){const p=await photo(z);if(!p)return;const v=await seal(rk,{i:p.i,b:b64(p.b)}),n=Math.ceil(v.length/PZ),h=rnd();for(let j=0;j<n;j++)NET?.pub(PT()+z.id+'/'+j,h+'|'+n+'|'+v.slice(j*PZ,(j+1)*PZ),k)}
+// الصورة تنرسل قطعًا صغيرة عشان ما ترفضها الشبكة، وتتجمع عند الطرف الثاني
+const PZ=36000,PC={};
+async function part(top,v){const [id,j]=top.split('/'),[h,n,d]=v.split('|'),c=PC[id+h]??={n:0,a:[]};if(!BY[id]||!d||c.a[+j]||!(+j<+n&&+n<60))return;c.a[+j]=d;if(++c.n<+n)return;delete PC[id+h];await gotP(id,JSON.parse(td.decode(await open_(rk,un64(c.a.join(''))))))}
 let nt=0;
 async function need(k){ // اطلب الصور الناقصة: من الشبكة أولًا ثم من جهاز الطرف الثاني
   const l=[];for(const i in R)for(const id in R[i])if(R[i][id].img&&BY[id]&&!await photo(BY[id]))l.push(id);
-  l.forEach(id=>NET?.sub(PT()+id,k));clearTimeout(nt);if(!l.length)return;
+  l.forEach(id=>NET?.sub(PT()+id+'/#',k));clearTimeout(nt);if(!l.length)return;
   nt=setTimeout(async()=>{const q=[];for(const id of l)if(rec(BY[id])?.img&&!await photo(BY[id]))q.push(id);if(q.length){NET?.pub(T()+'g/'+who.r,await seal(rk,{q,at:Date.now()}));nt=setTimeout(()=>need(),30000)}},5000)}
 async function gotP(id,o){const z=BY[id];if(!z||!Number.isFinite(o.i)||typeof o.b!=='string'||rec(z)?.img!==o.i||await photo(z))return;
   const b=un64(o.b);PM[id]={i:o.i,b,u:blob(b)};pset(pk(id),{i:o.i,b});phs();if(vz===z)openV(z)}
@@ -298,7 +301,7 @@ const pub=i=>{clearTimeout(tm[i]);tm[i]=setTimeout(()=>pubNow(i),200)};
 function connect(){
   NET=mq(T()+'#',sup?null:T()+'live',k=>{ups.add(k);netUI();if(!sup)live(k);setTimeout(()=>{Object.keys(R).forEach(i=>pubNow(i,k));Object.keys(N).forEach(i=>pubN(i,k));need(k)},3000)},
    k=>{ups.delete(k);gone(k);netUI()},async(k,top,v)=>{
-    if(top.startsWith(PT())){if(v)try{await gotP(top.slice(PT().length),JSON.parse(td.decode(await open_(rk,un64(v)))))}catch{}return}
+    if(top.startsWith(PT())){if(v)try{await part(top.slice(PT().length),v)}catch{}return}
     const [a,i,by]=top.slice(T().length).split('/');
     if(a==='g'){if(v&&i!==who.r)try{const o=JSON.parse(td.decode(await open_(rk,un64(v))));if(o.at>(asked[k]||0)&&Math.abs(Date.now()-o.at)<600000){asked[k]=o.at;for(const id of o.q)if(BY[id])await pubP(BY[id],k)}}catch{}return}
     if(a==='live'){if(!sup)return;if(!v)return gone(k);try{const l=JSON.parse(td.decode(await open_(rk,un64(v))));alive.add(k);if(!L||l.at>=L.at){L=l;seen=Date.now();liveUI()}}catch{}return}
