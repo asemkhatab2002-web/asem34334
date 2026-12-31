@@ -1340,7 +1340,7 @@ function bindNight(){
 /* ---------- الاختبارات: الأسئلة اللي جت فعلًا في اختبار المدرسة، بترتيب الخيارات نفسه ----------
    mc: [السؤال، رقم الصحيح، الخيارات...] بدرجتين. tf: [العبارة، 1|0، التصحيح] بدرجة */
 const EX=[
- {id:'earth',name:'علم الأرض',left:2,mc:[
+ {id:'earth',name:'علم الأرض',left:1,mc:[
   ['في مجرة درب التبانة لا نشاهد النجوم حديثة الولادة إلا في',1,'هالة','ذراع','نواة','هالة'],
   ['أي النجوم أقل حرارة؟',1,'الشمس','العمالقة الحمراء','الأقزام البيضاء','كلها حارة'],
   ['ما الفترة التي تستغرقها الشمس لتكمل دورة كاملة حول نواة مجرة درب التبانة؟',0,'200 مليون سنة','200 مليار سنة','200 بليون سنة','200 تريليون سنة'],
@@ -1351,7 +1351,8 @@ const EX=[
   ['ثاني الأمواج الزلزالية وصولًا إلى محطة الرصد',1,'الأولية','الثانوية','الجسمية','السطحية'],
   ['قطر الفوهة البركانية المنهارة قد يصل إلى',2,'1 km','5 km','50 km','500 km'],
   ['نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة',2,'الدرعي','المخروطي','المركب','الطفوح'],
-  ['ما العامل الذي لا يؤثر في تشكل الصهارة؟',1,'المياه','الزمن','الضغط','درجة الحرارة']],
+  ['ما العامل الذي لا يؤثر في تشكل الصهارة؟',1,'المياه','الزمن','الضغط','درجة الحرارة'],
+  ['تنتمي مجرة سحابة ماجلان الكبرى إلى المجرات',3,'الحلزونية','البيضاوية','المنتظمة','غير المنتظمة']],
  tf:[
   ['ينتج النجم النيتروني عندما تتحد الإلكترونات والبروتونات لتشكل النيوترونات',1],
   ['مجرة درب التبانة مجرة بيضاوية',0,'الصحيح: حلزونية'],
@@ -1372,11 +1373,12 @@ const EX=[
 for(const x of EX)if(x.mc){x.q=[...x.mc.map(([t,c,...o])=>({t,c,o,m:2})),...x.tf.map(([t,v,fix])=>({t,c:v?0:1,o:['صح','خطأ'],m:1,tf:1,fix}))];x.max=x.q.reduce((s,q)=>s+q.m,0)}
 const qs=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<11?n+' أسئلة':n+' سؤال',dg=n=>n===1?'درجة':n===2?'درجتان':n<11?n+' درجات':n+' درجة';
 let XQ=null,xm='',xa=[]; // xm: intro | test | view | done
-const xsave=()=>{const o=disk.get('ardh-exam')||{};if(xm==='test'&&xa.some(v=>v!=null))o[XQ.id]=xa;else delete o[XQ.id];disk.set('ardh-exam',o)};
+const xsave=()=>{const o=disk.get('ardh-exam')||{};if(xm==='test'&&xa.some(v=>v!=null))o[XQ.id]=Object.fromEntries(XQ.q.map((q,k)=>[q.t,xa[k]]).filter(x=>x[1]!=null));else delete o[XQ.id];disk.set('ardh-exam',o)};
 function openExams(){say('');show('exams');$('rform').hidden=inClaude();
  $('xl').innerHTML=EX.map(x=>`<button data-x="${x.id}"${x.q?'':' disabled'}><b>${x.name}</b><span>${x.q?qs(x.q.length)+'، '+dg(x.max):'لم يصدر بعد'}</span></button>`).join('');
  $('rs').innerHTML=EX.map(x=>`<button type="button" aria-pressed="${!!x.q}"${x.q?'':' disabled'}>${x.name}${x.q?'':' (لم يصدر بعد)'}</button>`).join('')}
-function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];xa=Array.isArray(d)&&d.length<=XQ.q.length?d:[];xm='intro';show('exam');drawExam()}
+function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];if(Array.isArray(d)){xa=d.slice();if(id==='earth')xa.splice(11,0,null)}else xa=XQ.q.map(q=>d?.[q.t]??null); // المحفوظ بنص السؤال، والصيغة القديمة كانت بالترتيب قبل إضافة سؤال 12
+ xm='intro';show('exam');drawExam()}
 const xscore=()=>XQ.q.reduce((s,q,k)=>s+(xa[k]===q.c?q.m:0),0);
 function drawExam(){
  const x=XQ,ans=xm==='view'||xm==='done',ok=x.q.filter((q,k)=>xa[k]===q.c).length;
