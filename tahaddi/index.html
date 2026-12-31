@@ -1340,7 +1340,7 @@ function bindNight(){
 /* ---------- الاختبارات: الأسئلة اللي جت فعلًا في اختبار المدرسة، بترتيب الخيارات نفسه ----------
    mc: [السؤال، رقم الصحيح، الخيارات...] بدرجتين. tf: [العبارة، 1|0، التصحيح] بدرجة */
 const EX=[
- {id:'earth',name:'علم الأرض',left:3,mc:[
+ {id:'earth',name:'علم الأرض',left:2,mc:[
   ['في مجرة درب التبانة لا نشاهد النجوم حديثة الولادة إلا في',1,'هالة','ذراع','نواة','هالة'],
   ['أي النجوم أقل حرارة؟',1,'الشمس','العمالقة الحمراء','الأقزام البيضاء','كلها حارة'],
   ['ما الفترة التي تستغرقها الشمس لتكمل دورة كاملة حول نواة مجرة درب التبانة؟',0,'200 مليون سنة','200 مليار سنة','200 بليون سنة','200 تريليون سنة'],
@@ -1366,7 +1366,8 @@ const EX=[
   ['يقل سمك رواسب قاع المحيط عن سمك نظيراتها القارية',1],
   ['اللب الداخلي هو المسؤول عن المغناطيسية الأرضية',0,'الصحيح: اللب الخارجي'],
   ['التسونامي وانهيار المباني والتربة من مخاطر البراكين',0,'الصحيح: من مخاطر الزلازل'],
-  ['عندما تواجه أمواج S و أمواج P حدودًا فاصلة بين مواد مختلفة فإن سرعتها واتجاهها يتغيران',1]]},
+  ['عندما تواجه أمواج S و أمواج P حدودًا فاصلة بين مواد مختلفة فإن سرعتها واتجاهها يتغيران',1],
+  ['يوجد نوعان من البريق: الفلزي واللافلزي',1]]},
  {id:'chem',name:'الكيمياء'},{id:'phys',name:'الفيزياء'},{id:'eng',name:'الإنجليزي'},{id:'math',name:'الرياضيات'}];
 for(const x of EX)if(x.mc){x.q=[...x.mc.map(([t,c,...o])=>({t,c,o,m:2})),...x.tf.map(([t,v,fix])=>({t,c:v?0:1,o:['صح','خطأ'],m:1,tf:1,fix}))];x.max=x.q.reduce((s,q)=>s+q.m,0)}
 const qs=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<11?n+' أسئلة':n+' سؤال',dg=n=>n===1?'درجة':n===2?'درجتان':n<11?n+' درجات':n+' درجة';
@@ -1375,7 +1376,7 @@ const xsave=()=>{const o=disk.get('ardh-exam')||{};if(xm==='test'&&xa.some(v=>v!
 function openExams(){say('');show('exams');$('rform').hidden=inClaude();
  $('xl').innerHTML=EX.map(x=>`<button data-x="${x.id}"${x.q?'':' disabled'}><b>${x.name}</b><span>${x.q?qs(x.q.length)+'، '+dg(x.max):'لم يصدر بعد'}</span></button>`).join('');
  $('rs').innerHTML=EX.map(x=>`<button type="button" aria-pressed="${!!x.q}"${x.q?'':' disabled'}>${x.name}${x.q?'':' (لم يصدر بعد)'}</button>`).join('')}
-function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];xa=Array.isArray(d)&&d.length===XQ.q.length?d:[];xm='intro';show('exam');drawExam()}
+function openExam(id){XQ=EX.find(x=>x.id===id&&x.q);if(!XQ)return;const d=(disk.get('ardh-exam')||{})[id];xa=Array.isArray(d)&&d.length<=XQ.q.length?d:[];xm='intro';show('exam');drawExam()}
 const xscore=()=>XQ.q.reduce((s,q,k)=>s+(xa[k]===q.c?q.m:0),0);
 function drawExam(){
  const x=XQ,ans=xm==='view'||xm==='done',ok=x.q.filter((q,k)=>xa[k]===q.c).length;
@@ -1385,7 +1386,7 @@ function drawExam(){
  $('xres').hidden=xm!=='done';if(xm==='done'){$('xres').children[0].textContent=`درجتك ${xscore()} من ${x.max}`;$('xres').children[1].textContent=`جاوبت صح على ${ok} من ${x.q.length}`}
  const item=(q,k)=>`<li><div class="xq"><b>${k+1}.</b><span>${rich(q.t)}</span><span class="note">${q.m===2?'درجتان':'درجة'}</span></div><div class="xo${q.tf?' two':''}" role="group" aria-label="خيارات سؤال ${k+1}">${q.o.map((o,j)=>{const c=ans&&j===q.c?' ok':xm==='done'&&xa[k]===j?' no':'';return`<button data-q="${k}" data-o="${j}" class="${c}" aria-pressed="${xm!=='view'&&xa[k]===j}"${ans?' disabled':''}>${q.tf?'':'<b>'+'أبجد'[j]+'</b>'}<span>${ltr(o)}</span>${c===' ok'?'<i>الصحيح</i>':c?'<i>إجابتك</i>':''}</button>`}).join('')}</div>${ans&&q.fix?`<p class="xf">${rich(q.fix)}</p>`:''}${xm==='done'&&xa[k]==null?'<p class="note">ما جاوبت عليه</p>':''}</li>`;
  const n=x.mc.length;$('xqs').innerHTML=xm==='intro'?'':`<h2>اختر الإجابة الصحيحة</h2><ul>${x.q.slice(0,n).map(item).join('')}</ul><h2>صح أم خطأ؟</h2><ul>${x.q.slice(n).map((q,k)=>item(q,n+k)).join('')}</ul>`;
- $('xleft').hidden=!x.left;$('xleft').textContent=`تبقى ${qs(x.left)} سيتم إضافتها قريبًا.`;
+ $('xleft').hidden=!x.left;$('xleft').textContent=`تبقى ${qs(x.left)} سيتم ${x.left===1?'إضافته':x.left===2?'إضافتهما':'إضافتها'} قريبًا.`;
  $('xsub').hidden=xm!=='test';$('xagain').hidden=!ans;$('xagain').textContent=xm==='view'?'اختبر نفسك':'أعد الاختبار';xcount()}
 function xcount(){const l=XQ.q.filter((_,k)=>xa[k]==null).length;delete $('xsub').dataset.s;$('xsub').textContent=l?`سلّم (باقي ${qs(l)})`:'سلّم الاختبار'}
 const xmode=m=>{xm=m;drawExam();scrollTo(0,0)};
