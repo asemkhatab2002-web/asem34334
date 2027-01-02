@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سبورة القطوع المخروطية</title>
+<meta name="claude:search" content="سبورة تفاعلية لشرح القطوع المخروطية: القطع المكافئ والناقص والدائرة والزائد وتحديد نوع القطع. ألوانها من كتاب الرياضيات 3-1. يضيف المعلم شكل القطع أو يكتب معادلته على المستوى الإحداثي ويحركه ويكبره، ويضع الرأس والبؤرة والدليل، ويسحب القوانين إلى جدول خصائص فارغ أو يكتبها بالقلم. Conic sections teaching whiteboard, graph board, math lesson tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#1d1d1f;--mute:#5c6166;--line:#c9d6d6;--grid:#d9e0e2;--plum:#00756d;--soft:#f3f8f7;--hot:#8f1d3f;--teal:#00756d;--blue:#1b4f9c;--title:#0067b1;--maroon:#8f1d3f;--cream:#fffbe2;--gold:#f3dc8a;
+--c1:#1b4f9c;--c2:#c8102e;--c3:#c26a00;--c4:#7b2d8b;--c5:#0a8a3c;--c6:#1d1d1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
+.m{font-family:"STIX Two Text","Times New Roman",serif;direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-size:1.15em;line-height:1.3}
+.m i{margin-inline-end:.03em}.m sup,.m sub{font-size:.68em;line-height:0}.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.2}.fr>span{display:block;padding:0 .2em}.fr>span+span{border-top:1.5px solid}.rt{border-top:1.5px solid;padding:0 .15em}.m .ar{font:500 .8em "Readex Pro",Tahoma,sans-serif}
+.b{min-height:44px;padding:6px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper);display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.b:hover{border-color:var(--c4)}.b[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}.b:disabled{opacity:.4;cursor:default}
+.b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{--a:#009688;--b:#00645d;position:relative;background:linear-gradient(100deg,var(--b),var(--a) 60%,var(--b));color:#fff;padding:14px max(16px,2.5vw) 0;overflow:hidden;border-bottom:5px solid #0b2f2c}
+[data-hue=blue] header{--a:#0072bc;--b:#123f86;border-color:#0c2450}[data-hue=purple] header{--a:#5c3aa0;--b:#3f2579;border-color:#25124d}[data-hue=maroon] header{--a:#a8324c;--b:#7c1a34;border-color:#4d0e1f}
+header>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;opacity:.2}
+.ht{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd{display:flex;align-items:center;gap:16px}#num{font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1;direction:ltr;text-shadow:2px 3px 3px #0005}
+h1{font-size:clamp(22px,3vw,34px);font-weight:700}.hd p{margin:3px 0 0;font-size:15px}
+.hb{display:flex;gap:8px}.ht .b{background:#0003;border-color:#ffffff77;color:#fff}.ht .b[aria-pressed=true]{background:#fff;color:#1d1d1f}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+nav a{color:#fff;text-decoration:none;padding:11px 10px;min-height:44px;border-radius:12px 12px 0 0;background:#0000002e;font-weight:500;font-size:14px}
+nav a[aria-current]{background:var(--cream);color:var(--maroon);font-weight:700}
+</style>
+<header>
+  <svg viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 150C300-60 700 20 1230 130M-20 40C340 190 800 170 1230-20M200 170C420 10 700-60 980 180M500-20C620 120 900 190 1230 60"/><ellipse cx="880" cy="70" rx="330" ry="90" transform="rotate(-12 880 70)"/></svg>
+  <div class="ht"><div class="hd"><div id="num"></div><div><h1>سبورة القطوع المخروطية</h1><p id="sub"></p></div></div>
+    <div class="hb"><button class="b" id="bHide" aria-pressed="false">إخفاء الأدوات</button><button class="b" id="bFull">ملء الشاشة</button></div></div>
+  <nav id="tabs" aria-label="الملفات"></nav>
+</header>
+
+<style>
+main{display:grid;gap:14px;padding:0 max(16px,2.5vw) 40px;max-width:1500px;margin:auto;background:#fff;grid-template-columns:minmax(0,1fr)}
+.tray{background:var(--cream);border:1px solid var(--gold);border-radius:0 0 14px 14px;padding:12px;box-shadow:0 3px 8px #0002}.tray h3{font-size:16px;font-weight:700;margin:0 0 7px;color:var(--maroon)}
+.tray section{margin-bottom:12px}.tray section>div{display:flex;flex-wrap:wrap;gap:7px}
+.it{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.shape{flex-direction:column;gap:2px;padding:7px 9px 5px;font-size:13px}.shape svg{width:58px;height:44px;stroke:var(--c1);stroke-width:2.4}
+.tray p{margin:0;font-size:13px;color:var(--mute)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 280px}.tray{grid-column:2;grid-row:1}.board{grid-column:1;grid-row:1}.props{grid-column:1/-1}}
+.hide main{grid-template-columns:minmax(0,1fr)}.hide .tray{display:none}.hide .board{grid-column:1}
+.board{padding-top:14px}#eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}#eq form{display:flex;gap:6px;flex:1 1 300px}#eq input{flex:1;height:44px;border:1.5px solid var(--teal);border-radius:9px;padding:0 12px;font:17px "STIX Two Text",serif;direction:ltr;background:#fff}#eq .b.go{background:var(--teal);color:#fff;border-color:var(--teal)}.exs{display:flex;gap:6px;overflow-x:auto;width:100%;align-items:center;padding-bottom:3px}.exs b{flex:none;color:#fff;background:var(--teal);padding:6px 14px;border-radius:4px 12px 4px 12px;font-size:14px}.exs .b{flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.bar i{width:6px}
+.sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px;padding:6px 12px;background:var(--soft);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;font-size:14px}
+.sel input{height:42px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 10px;font-size:16px;width:170px}.sel input[type=number]{width:78px;direction:ltr}
+.sel label{display:inline-flex;align-items:center;gap:6px}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);padding:0}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#pl{position:relative;height:clamp(360px,64vh,720px);background:var(--paper);border:1px solid var(--line);border-radius:0 0 12px 12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#pl>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pl.pen,#pl.erase{cursor:crosshair}#pl.text{cursor:text}
+#labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+.lb{position:absolute;transform:translate(-50%,-50%);padding:0 5px;border-radius:5px;background:#ffffffd9;white-space:nowrap;font-weight:600;font-size:15px;pointer-events:auto;cursor:move}
+.lb.tx{font-size:20px;min-height:30px;padding:3px 7px}.lb.on{outline:2px dashed var(--c3)}
+#hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--mute);font-size:17px;gap:10px;justify-items:center}
+#hint span{background:var(--paper);padding:6px 16px;border-radius:8px}
+</style>
+<main>
+  <div class="tray" id="tray"></div>
+  <div class="board">
+    <div id="eq"></div><div class="bar" id="bar"></div>
+    <div class="sel" id="sel"></div>
+    <div id="pl" aria-label="المستوى الإحداثي"><svg id="sv"></svg><div id="labs"></div><div id="hint"><span>اسحب شكل القطع إلى هنا، أو اضغط عليه</span></div></div>
+  </div>
+  <style>
+  .props{position:relative;background:var(--paper);border:2px solid var(--blue);border-radius:4px 14px 14px 14px;padding:16px;overflow:hidden}
+  .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-16px -16px 12px;padding:0 0 8px 16px;border-top:5px solid var(--blue)}.ph strong{background:var(--blue);color:#fff;padding:7px 22px 9px 26px;border-radius:0 0 0 24px;font-size:17px;align-self:flex-start}.ph h2{font-size:21px;color:var(--maroon);margin-inline-end:auto}.ph .b{margin-top:8px}
+  .pg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  @media(max-width:679px){.chips{order:-1}.row{grid-template-columns:minmax(0,30%) minmax(0,1fr) 30px}.slot{font-size:15px;padding:4px 6px}}@media(min-width:680px){.pg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+  .row.two{grid-template-columns:minmax(0,26%) minmax(0,1fr) minmax(0,1fr) 36px;gap:0 8px}.row.hdr{font-size:14px;color:var(--title);font-weight:600;text-align:center;padding-bottom:4px}
+  .row{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 36px;align-items:stretch;border-bottom:1px solid var(--line)}
+  .row>b{font-weight:600;padding:12px 4px;align-self:center}
+  .row>b input{width:100%;height:42px;border:0;border-bottom:2px dotted var(--mute);background:none;font-weight:600}
+  .slot{position:relative;min-height:60px;margin:6px 0;padding:4px 12px;border:2px dashed var(--line);border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:safe center;font-size:18px;width:100%;overflow-x:auto}
+  .slot>.m{flex:none}.slot.over{border-color:var(--c3);border-style:solid}.slot.full{border-style:solid;background:var(--paper)}
+  .slot.ok{border-color:var(--c5);border-style:solid}.slot.no{border-color:var(--c2);border-style:solid}
+  .slot small{position:absolute;inset-inline-end:8px;top:2px;font-size:13px;font-weight:600}.ok small{color:var(--c5)}.no small{color:var(--c2)}
+  .slot-in{width:100%;height:60px;margin:6px 0;border:2px solid var(--c3);border-radius:9px;background:var(--paper);text-align:center;font-size:18px}
+  .x{border:0;background:none;color:var(--mute);font-size:20px;min-height:44px;padding:0;align-self:center}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}@media(min-width:680px){.chips{position:sticky;top:10px;align-self:start}}.chips h3{width:100%;font-size:15px}.chips p{width:100%;margin:0;font-size:13px;color:var(--mute)}
+  .chip{min-height:48px;padding:5px 14px;border:1.5px solid var(--c4);border-radius:9px;background:var(--paper);font-size:16px}.chip.armed{background:var(--plum);color:#fff;border-color:var(--plum)}.chip.used{opacity:.45}
+  #ink2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.penon #ink2{pointer-events:auto;touch-action:none;cursor:crosshair}.penon .ph{position:relative;z-index:2}
+  .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);padding:6px 14px;border-radius:9px;background:var(--plum);color:#fff;font-size:17px;box-shadow:0 6px 18px #0005}
+  @media(max-width:679px){.row{grid-template-columns:minmax(0,30%) minmax(0,1fr) 30px}.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px}.row.two>b{grid-column:1/-1;padding:8px 4px 0}.row.two .x{grid-column:3}.row.two.lg{grid-template-columns:minmax(0,1fr) 30px}.row.two.lg .x{grid-column:2;grid-row:2/4}.row.two.lg .slot{grid-column:1}.row.hdr>span:first-child{display:none}}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw}#toast.on{opacity:1}
+  </style>
+  <div class="props" id="props"></div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NS={pu:'مفتوح لأعلى',pd:'مفتوح لأسفل',pr:'مفتوح لليمين',pl:'مفتوح لليسار',eh:'ناقص أفقي',ev:'ناقص رأسي',ci:'دائرة',hh:'زائد أفقي',hv:'زائد رأسي',er:'ناقص مائل',z1:'الدائرة',z2:'القطع الناقص',z3:'القطع المكافئ',z4:'القطع الزائد'};
+const PN={V:['الرأس','c2'],F:['البؤرة','c3'],C:['المركز','c5'],B:['الرأس المرافق','c4'],T:['نقطة P على المنحنى','c1'],A:['النقطة A','c4'],P:['نقطة','c6']};
+const LN={axis:['محور التماثل','c2'],axis2:['المحور الأصغر','c4'],dir:['الدليل','c2'],lat:['الوتر البؤري','c5'],asy:['خط التقارب','c2'],box:['المستطيل المساعد','c5'],sp:['القطعة c','c3'],sa:['القطعة a','c2'],sb:['القطعة b','c4'],sc:['القطعة c','c3'],sr:['نصف القطر','c2'],dia:['القطر','c4'],seg:['قطعة مستقيمة','c6'],spf:['من P إلى البؤرة','c2'],spm:['من P إلى الدليل','c4'],tan:['المماس','c2'],sfa:['القطعة FA','c4']};
+// الخصائص: [المفتاح، الاسم، القانون لكل اتجاه…]
+const PAR=['محوره رأسي','محوره أفقي'],STEP=['x^2','y^2'];
+const FILES={
+intro:{no:'4',hue:'blue',t:'مقدمة الفصل',n:'القطوع المخروطية',ori:0,shapes:['z1','z2','z3','z4','ci','eh','pu','hh'],pts:['P'],lns:['seg'],sym:['A','B','C','D','E','F','x','y'],ex:[],rows:[
+ ['g','الصورة العامة لمعادلات القطوع','Ax^2+Bxy+Cy^2+Dx+Ey+F=0'],['z1','الدائرة تنتج من مستوى','عمودي على محور المخروط'],['z2','القطع الناقص ينتج من مستوى','مائل يقطع مخروطًا واحدًا قطعًا مغلقًا'],['z3','القطع المكافئ ينتج من مستوى','يوازي راسم المخروط'],['z4','القطع الزائد ينتج من مستوى','يقطع المخروطين معًا'],
+ ['l','شكل ينتج عن نقاط تحقق خاصية هندسية معينة','المحل الهندسي'],['l1','نقاط بعدها عن البؤرة يساوي بعدها عن الدليل','القطع المكافئ'],['l2','نقاط مجموع بعديها عن البؤرتين ثابت','القطع الناقص'],['l3','نقاط الفرق المطلق بين بعديها عن البؤرتين ثابت','القطع الزائد'],['l4','نقاط بعدها عن نقطة معطاة ثابت','الدائرة']]},
+parabola:{no:'4-1',t:'القطوع المكافئة',n:'القطع المكافئ',os:1,ori:PAR,shapes:['pu','pd','pr','pl'],pts:['V','F','T','P'],lns:['axis','dir','lat','sp','spf','spm'],sym:['x','y','h','k','c','(h,k)'],
+ ex:['(y+5)^2=-12(x-2)','8(y+3)=(x-4)^2','2(x+6)=(y+1)^2','y=-1/4x^2+3x+6','x^2-4y+3=7','3y^2+6y+15=12x','(y+4)^2=8(x-1)','(x+2)^2=12(y-4)','(y-1)^2=-8(x-4)'],rows:[
+ ['eq','المعادلة في الصورة القياسية','(x-h)^2=4c(y-k)','(y-k)^2=4c(x-h)'],['con','قيم الثوابت','',''],['o','الاتجاه','المنحنى مفتوح رأسيًا','المنحنى مفتوح أفقيًا'],['d1',['مفتوح لأعلى إذا كان','مفتوح لليمين إذا كان'],'c>0','c>0'],['d2',['مفتوح لأسفل إذا كان','مفتوح لليسار إذا كان'],'c<0','c<0'],
+ ['v','الرأس','(h,k)','(h,k)'],['f','البؤرة','(h,k+c)','(h+c,k)'],['ax','معادلة محور التماثل','x=h','y=k'],['dr','معادلة الدليل','y=k-c','x=h-c'],['lr','طول الوتر البؤري','|4c|','|4c|'],['def','تعريف القطع (P على المنحنى و M على الدليل)','PF=PM','PF=PM']]},
+tangent:{no:'4-1',t:'مماس القطع المكافئ',n:'مماس منحنى القطع المكافئ',os:1,ori:PAR,shapes:['pu','pd','pr','pl'],pts:['V','F','T','A'],lns:['tan','spf','sfa','axis'],sym:['P','F','A','d','m','l'],
+ ex:[['x=y^2+3',[7,2]],['y=4x^2+4',[-1,8]],['x=5-y^2/4',[1,-4]]],rows:[
+ ['t0','الضلعان المتطابقان في المثلث','FP=FA','FP=FA'],['v','الرأس','(h,k)','(h,k)'],['f','البؤرة','(h,k+c)','(h+c,k)'],['td','المسافة بين البؤرة ونقطة التماس','d=√[(x_2-x_1)^2+(y_2-y_1)^2]','d=√[(x_2-x_1)^2+(y_2-y_1)^2]'],['ta','A نقطة تقاطع المماس مع محور التماثل، إذا كان c>0','(h,k+c-d)','(h+c-d,k)'],['ta2','A إذا كان c<0','(h,k+c+d)','(h+c+d,k)'],['tm','ميل المماس','m={y_2-y_1}/{x_2-x_1}','m={y_2-y_1}/{x_2-x_1}'],['te','معادلة المماس','y-y_1=m(x-x_1)','y-y_1=m(x-x_1)'],['tv','معادلة المماس عند الرأس','y=k','x=h']]},
+ellipse:{no:'4-2',t:'القطوع الناقصة',n:'القطع الناقص',os:1,ori:['محوره الأكبر أفقي','محوره الأكبر رأسي'],shapes:['eh','ev'],pts:['C','V','B','F','T','P'],lns:['axis','axis2','sa','sb','sc','spf'],ln:{axis:'المحور الأكبر'},sym:['x','y','h','k','a','b','c','(h,k)'],
+ ex:['(x-3)^2/36+(y+1)^2/9=1','4x^2+y^2-24x+4y+24=0','(x-6)^2/9+(y+3)^2/16=1','x^2+4y^2+4x-40y+103=0','(y+3)^2/25+(x+6)^2/9=1','(x-1)^2/25+(y-4)^2/16=1','x^2/18+(y+8)^2/48=1'],rows:[
+ ['eq','المعادلة في الصورة القياسية','{(x-h)^2}/{a^2}+{(y-k)^2}/{b^2}=1','{(x-h)^2}/{b^2}+{(y-k)^2}/{a^2}=1'],['con','قيم الثوابت','',''],['o','الاتجاه','المحور الأكبر أفقي','المحور الأكبر رأسي'],['c','المركز','(h,k)','(h,k)'],['f','البؤرتان','(h+-c,k)','(h,k+-c)'],['v','الرأسان','(h+-a,k)','(h,k+-a)'],['b','الرأسان المرافقان','(h,k+-b)','(h+-b,k)'],
+ ['m1','معادلة المحور الأكبر','y=k','x=h'],['l1','طول المحور الأكبر','2a','2a'],['m2','معادلة المحور الأصغر','x=h','y=k'],['l2','طول المحور الأصغر','2b','2b'],['r','العلاقة بين a و b و c','c^2=a^2-b^2','c^2=a^2-b^2'],['rc','قيمة c','c=√[a^2-b^2]','c=√[a^2-b^2]'],['l3','طول البعد البؤري','2c','2c'],['e','الاختلاف المركزي','e={c}/{a}','e={c}/{a}'],['er','قيمة الاختلاف المركزي','0<e<1','0<e<1'],['hp','بعد النقاط المساعدة عن البؤرة','{b^2}/{a}','{b^2}/{a}'],['def','تعريف القطع الناقص','PF_1+PF_2=2a','PF_1+PF_2=2a']]},
+circle:{no:'4-2',t:'الدوائر',n:'الدائرة',ori:0,shapes:['ci'],pts:['C','T','P'],lns:['sr','dia'],sym:['x','y','h','k','r','(h,k)'],ex:['(x+1)^2+(y-2)^2=16','x^2+y^2=9','(x-5)^2+y^2=25','(x-3)^2+(y+1)^2=65','(x+1)^2+(y-6)^2=9'],rows:[
+ ['eq','الصورة القياسية','(x-h)^2+(y-k)^2=r^2'],['eo','إذا كان المركز نقطة الأصل','x^2+y^2=r^2'],['c','المركز','(h,k)'],['r','نصف القطر','r'],['d','طول القطر','2r'],['ab','متى يصبح القطع الناقص دائرة','a=b=r'],['e','الاختلاف المركزي','e=0'],['mp','المركز إذا عُلم طرفا القطر','({x_1+x_2}/{2},{y_1+y_2}/{2})'],['rd','نصف القطر إذا عُلم المركز ونقطة','r=√[(x_2-x_1)^2+(y_2-y_1)^2]']]},
+hyperbola:{no:'4-3',t:'القطوع الزائدة',n:'القطع الزائد',os:1,ori:['محوره القاطع أفقي','محوره القاطع رأسي'],shapes:['hh','hv'],pts:['C','V','F','B','T','P'],pn:{B:'طرف المرافق'},lns:['axis','axis2','asy','box','sa','sb','sc','spf'],ln:{axis:'المحور القاطع',axis2:'المحور المرافق'},sym:['x','y','h','k','a','b','c','(h,k)'],
+ ex:['(x+1)^2/9-(y+2)^2/16=1','25y^2-16x^2+100y+96x=444','x^2/4-y^2/1=1','(y+4)^2/64-(x+1)^2/81=1','4y^2-9x^2-8y-36x=68','2x^2-3y^2-12x-36=0','(y+2)^2/16-(x+3)^2/9=1','(x+6)^2/9-y^2/36=1','(y-4)^2/48-(x+5)^2/36=1'],rows:[
+ ['eq','المعادلة في الصورة القياسية','{(x-h)^2}/{a^2}-{(y-k)^2}/{b^2}=1','{(y-k)^2}/{a^2}-{(x-h)^2}/{b^2}=1'],['con','قيم الثوابت','',''],['o','الاتجاه','المحور القاطع أفقي','المحور القاطع رأسي'],['c','المركز','(h,k)','(h,k)'],['v','الرأسان','(h+-a,k)','(h,k+-a)'],['f','البؤرتان','(h+-c,k)','(h,k+-c)'],
+ ['m1','معادلة المحور القاطع','y=k','x=h'],['l1','طول المحور القاطع','2a','2a'],['m2','معادلة المحور المرافق','x=h','y=k'],['l2','طول المحور المرافق','2b','2b'],['as','خطا التقارب','y-k=+-{b}/{a}(x-h)','y-k=+-{a}/{b}(x-h)'],['r','العلاقة بين a و b و c','c^2=a^2+b^2','c^2=a^2+b^2'],['rc','قيمة c','c=√[a^2+b^2]','c=√[a^2+b^2]'],['l3','طول البعد البؤري','2c','2c'],['bx','بعدا المستطيل المساعد','2a , 2b','2a , 2b'],['dg','طول قطر المستطيل المساعد','2c','2c'],['e','الاختلاف المركزي','e={c}/{a}','e={c}/{a}'],['er','قيمة الاختلاف المركزي','e>1','e>1'],['def','تعريف القطع الزائد','|PF_1-PF_2|=2a','|PF_1-PF_2|=2a']]},
+types:{no:'4-4',t:'تحديد أنواع القطوع',n:'تصنيف القطوع باستعمال المميز',ori:0,shapes:['pu','eh','ci','hh','er'],pts:['C','V','F','P'],lns:['axis','seg'],sym:['A','B','C','D','E','F','x','y'],
+ ex:['16x^2-25y^2-128x-144=0','x^2+4y^2-6x-7=0','y^2+4x^2-3xy+4x-5y-8=0','3x^2-6x+4y-5y^2+2xy-4=0','4y^2-8x+6y-14=0','4x^2+y^2-16x+8y-4=0','8y^2-6x^2+4xy-6x+2y-4=0','3xy+4x^2-2y+9x-3=0','3x^2+16x-12y+2y^2-6=0','7x^2-6√3xy+13y^2-16=0'],rows:[
+ ['g','الصورة العامة','Ax^2+Bxy+Cy^2+Dx+Ey+F=0'],['abc','قيم A و B و C',''],['d','المميز','B^2-4AC'],['kind','نوع القطع في المثال',''],['pa','قطع مكافئ','B^2-4AC=0'],['el','قطع ناقص','B^2-4AC<0, A≠C أو B≠0'],['ci','دائرة','B^2-4AC<0, B=0, A=C'],['hy','قطع زائد','B^2-4AC>0'],
+ ['b0','يكون القطع أفقيًا أو رأسيًا إذا كان','B=0'],['b1','لا يكون أفقيًا ولا رأسيًا إذا كان','B≠0']]},
+square:{no:'4-4',t:'إكمال المربع',n:'التحويل إلى الصورة القياسية',ori:['مثال قطع ناقص','مثال قطع زائد','مثال قطع مكافئ'],shapes:['ev','hv','pd'],pts:['C','V','F','P'],lns:['axis','axis2','asy','dir'],sym:['x','y','b','(h,k)'],ex:['4x^2+y^2-24x+4y+24=0','25y^2-16x^2+100y+96x=444','y=-1/4x^2+3x+6'],exo:1,rows:[
+ ['q1','أوجد نصف معامل x','{b}/{2}','{b}/{2}','{b}/{2}'],['q2','ربّع الناتج ثم أضفه','({b}/{2})^2','({b}/{2})^2','({b}/{2})^2'],['q3','اكتبه مربعًا كاملًا','(x+{b}/{2})^2','(x+{b}/{2})^2','(x+{b}/{2})^2'],
+ ['s0','المعادلة الأصلية','4x^2+y^2-24x+4y+24=0','25y^2-16x^2+100y+96x=444','y=-{1}/{4}x^2+3x+6'],['s1','اجمع الحدود المتشابهة','(4x^2-24x)+(y^2+4y)=-24','(25y^2+100y)+(-16x^2+96x)=444'],['s2','أخرج العامل المشترك','4(x^2-6x)+(y^2+4y)=-24','25(y^2+4y)-16(x^2-6x)=444','y=-{1}/{4}(x^2-12x)+6'],['s3','أكمل المربع','4(x^2-6x+9)+(y^2+4y+4)=-24+4(9)+4','25(y^2+4y+4)-16(x^2-6x+9)=444+25(4)-16(9)','y=-{1}/{4}(x^2-12x+36)+9+6'],['s4','حلّل وبسّط','4(x-3)^2+(y+2)^2=16','25(y+2)^2-16(x-3)^2=400','y=-{1}/{4}(x-6)^2+15'],['s5','الصورة القياسية','{(x-3)^2}/{4}+{(y+2)^2}/{16}=1','{(y+2)^2}/{16}-{(x-3)^2}/{25}=1','(x-6)^2=-4(y-15)']]},
+systems:{no:'4-4',hue:'purple',t:'أنظمة المعادلات والمتباينات',n:'أنظمة المعادلات والمتباينات غير الخطية',ori:0,shapes:['ci','eh','ev','pu','pr','hh','hv'],pts:['P'],lns:['seg'],sym:['x','y'],
+ ex:[{q:['x^2+y^2=13','xy+6=0']},{q:['xy=2','x^2-y^2=3']},{q:['49=y^2+x^2','x=1']},{q:['x=2+y','x^2+y^2=100']},{q:['25-4x^2=y^2','2x+y+1=0']},{q:['y^2=9-3x^2','x^2=10-2y^2']},{q:['y=-1-x','4+x=(y-1)^2']},{q:['x^2+y^2<=36','y-x^2>0']},{q:['2y^2<=32-2x^2','x+4>=y^2']},{q:['y+5>=x^2','9y^2<=36+x^2']},{q:['x^2+4y^2<=32','4x^2+y^2<=32']}],rows:[
+ ['y1','المعادلة أو المتباينة الأولى',''],['y2','المعادلة أو المتباينة الثانية',''],['y3','نوع كل منحنى',''],['y4','عدد نقاط التقاطع',''],['y5','الحلول (نقاط التقاطع)',''],['y6','حل نظام المعادلات بيانيًا هو','نقاط التقاطع'],['y7','حل نظام المتباينات بيانيًا هو','منطقة التظليل المشترك']]},
+free:{no:'4',hue:'maroon',t:'صفحة حرة',n:'صفحة حرة',ori:0,shapes:['pu','pd','pr','pl','eh','ev','ci','hh','hv','er'],pts:['V','F','C','B','T','P'],lns:['axis','axis2','dir','lat','asy','box','seg','tan','spf'],sym:['x','y','h','k','a','b','c','r','(h,k)'],ex:[],rows:[]}};
+
+const KEY='conic-board-v2',blank=()=>({ori:0,objs:[],slots:{},extra:[],hid:{},ink:[]});
+let S={cur:'parabola',o:{grid:true,axes:true,nums:false,snap:true,vals:false,num:false,pc:'c2'},f:{}};
+let tool='sel',sel=null,armed=null,checked=false,W=600,H=400,hist={},redo={},view={};
+const load=d=>{if(d&&d.f&&d.o)S={cur:FILES[d.cur]?d.cur:'parabola',o:{...S.o,...d.o},f:d.f}};
+const F=()=>S.f[S.cur]??=blank(),D=()=>FILES[S.cur],V=()=>view[S.cur]??={x:0,y:0,z:1};
+const u=()=>W/(W<560?17:27)*V().z,px=(x,y)=>[W/2+(x-V().x)*u(),H/2-(y-V().y)*u()],un=(X,Y)=>[(X-W/2)/u()+V().x,(H/2-Y)/u()+V().y];
+const r5=n=>S.o.snap?Math.round(n*2)/2:Math.round(n*100)/100,id=()=>Math.random().toString(36).slice(2,9),get=i=>F().objs.find(o=>o.id===i);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const snap=()=>{(hist[S.cur]??=[]).push(JSON.stringify(F()));if(hist[S.cur].length>80)hist[S.cur].shift();redo[S.cur]=[]};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)};
+
+// ---------- كتابة الرياضيات ----------
+function mx(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],pr=s.slice(0,i).trimEnd().slice(-1);
+ if(c==='{'){const j=s.indexOf('}',i);if(j>0&&s[j+1]==='/'&&s[j+2]==='{'){const k=s.indexOf('}',j+3);if(k>0){o+=`<span class="fr"><span>${mx(s.slice(i+1,j))}</span><span>${mx(s.slice(j+3,k))}</span></span>`;i=k;continue}}}
+ if(c==='√'&&s[i+1]==='['){const j=s.indexOf(']',i);if(j>0){o+='√<span class="rt">'+mx(s.slice(i+2,j))+'</span>';i=j;continue}}
+ if(/[\u0600-\u06FF]/.test(c)){let j=i;while(j<s.length&&/[\u0600-\u06FF ]/.test(s[j]))j++;o+='<span class="ar"> '+esc(s.slice(i,j).trim())+' </span>';i=j-1;continue}
+ if(c==='+'&&s[i+1]==='-'){o+=pr&&pr!=='('&&pr!=='='&&pr!==','?' ± ':'±';i++}
+ else if(c==='^'||c==='_'){const t=c==='^'?'sup':'sub';o+=`<${t}>${esc(s[++i]??'')}</${t}>`}
+ else if((c==='<'||c==='>')&&s[i+1]==='='){o+=c==='<'?' ≤ ':' ≥ ';i++}
+ else if(c==='-')o+=pr&&!'(=,<>+-'.includes(pr)?' − ':'−';else if(c==='+')o+=' + ';else if('=<>≠'.includes(c))o+=' '+esc(c)+' ';
+ else if(/[a-z]/i.test(c))o+='<i>'+c+'</i>';else if(c===',')o+=', ';else o+=c===' '?'':esc(c)}return o}
+function fmt(s){s=String(s);return /[\u0600-\u06FF]/.test(s)&&!/[=<>≠]/.test(s)?'<bdi dir="rtl">'+esc(s)+'</bdi>':'<span class="m">'+mx(s)+'</span>'}
+const norm=s=>String(s).replace(/\s/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/±/g,'+-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/[{}]/g,'');
+
+// ---------- هندسة القطوع ----------
+const T=1.5,CH=Math.cosh(T),SH=Math.sinh(T),DIR={pu:[0,1],pd:[0,-1],pr:[1,0],pl:[-1,0]};
+function geo(s){const{x,y,w,h,k}=s;if(k==='gen'||k[0]==='z')return{h:x,k:y,spots:{},lines:{},curve:[]};
+ if(k==='er'){return{h:x,k:y,spots:{C:[[x,y]]},lines:{},curve:[Array.from({length:73},(_,i)=>[x+w/2*Math.cos(i*Math.PI/36),y+h/2*Math.sin(i*Math.PI/36+.6)])]}}
+
+ if(DIR[k]){const d=DIR[k],v=d[1]!==0,L=v?h:w,Wd=v?w:h,n=v?[1,0]:[0,1],vx=x-d[0]*L/2,vy=y-d[1]*L/2,p=Wd*Wd/(16*L),
+  at=(a,b)=>[vx+d[0]*a+n[0]*b,vy+d[1]*a+n[1]*b],E=Math.max(Wd/2,2*p)+.6;
+  return{h:vx,k:vy,p:p*(d[0]+d[1]),on:q=>v?q[0]-vx:q[1]-vy,par:Math.max(.5,Math.round(Wd*.35*2)/2),atp:b=>at(b*b/(4*p),b),foot:b=>at(-p,b),A:b=>at(-b*b/(4*p),0),spots:{V:[[vx,vy]],F:[at(p,0)]},lines:{axis:[[at(-p-1,0),at(Math.max(L,p)+1,0)]],dir:[[at(-p,-E),at(-p,E)]],lat:[[at(p,-2*p),at(p,2*p)]],sp:[[at(0,0),at(p,0)]]},
+  curve:[Array.from({length:61},(_,i)=>{const t=i/30-1;return at(t*t*L,t*Wd/2)})]}}
+ const ho=k==='eh'||k==='hh'||k==='ci',P=(a,b)=>ho?[x+a,y+b]:[x+b,y+a];
+ if(k==='ci'){const r=w/2,c=Array.from({length:73},(_,i)=>[x+r*Math.cos(i*Math.PI/36),y+r*Math.sin(i*Math.PI/36)]);return{h:x,k:y,r,on:q=>Math.atan2(q[1]-y,q[0]-x),par:.9,atp:t=>[x+r*Math.cos(t),y+r*Math.sin(t)],spots:{C:[[x,y]]},lines:{sr:[[[x,y],[x+r*.8,y+r*.6]]],dia:[[[x-r,y],[x+r,y]]]},curve:[c]}}
+ if(k[0]==='e'){const a=(ho?w:h)/2,b=(ho?h:w)/2,c=Math.sqrt(Math.max(0,a*a-b*b));
+  const X=q=>ho?[q[0]-x,q[1]-y]:[q[1]-y,q[0]-x];return{h:x,k:y,a,b,c,on:q=>{const t=X(q);return Math.atan2(t[1]/b,t[0]/a)},par:.9,atp:t=>P(a*Math.cos(t),b*Math.sin(t)),spots:{C:[[x,y]],F:[P(c,0),P(-c,0)],V:[P(a,0),P(-a,0)],B:[P(0,b),P(0,-b)]},lines:{axis:[[P(-a,0),P(a,0)]],axis2:[[P(0,-b),P(0,b)]],sa:[[P(0,0),P(a,0)]],sb:[[P(0,0),P(0,b)]],sc:[[P(0,0),P(-c,0)]]},curve:[Array.from({length:73},(_,i)=>P(a*Math.cos(i*Math.PI/36),b*Math.sin(i*Math.PI/36)))]}}
+ const a=(ho?w:h)/2/CH,b=(ho?h:w)/2/SH,c=Math.hypot(a,b),br=g=>Array.from({length:61},(_,i)=>{const t=(i/30-1)*T;return P(g*a*Math.cosh(t),b*Math.sinh(t))}),q=CH;
+ return{h:x,k:y,a,b,c,on:p=>{const t=ho?[p[0]-x,p[1]-y]:[p[1]-y,p[0]-x];return[t[0]<0?-1:1,Math.asinh(t[1]/b)]},par:[1,.9],atp:t=>P(t[0]*a*Math.cosh(t[1]),b*Math.sinh(t[1])),spots:{C:[[x,y]],F:[P(c,0),P(-c,0)],V:[P(a,0),P(-a,0)],B:[P(0,b),P(0,-b)]},lines:{axis:[[P(-a*q-.5,0),P(a*q+.5,0)]],axis2:[[P(0,-b*q),P(0,b*q)]],asy:[[P(-a*q,-b*q),P(a*q,b*q)],[P(-a*q,b*q),P(a*q,-b*q)]],box:[[P(-a,-b),P(a,-b),P(a,b),P(-a,b),P(-a,-b)]],sa:[[P(0,0),P(a,0)]],sb:[[P(0,0),P(0,b)]],sc:[[P(0,0),P(-c,0)]]},curve:[br(1),br(-1)]}}
+const SIZE={pu:[8,4],pd:[8,4],pr:[4,8],pl:[4,8],eh:[10,6],ev:[6,10],ci:[6,6],hh:[4*CH,3*SH],hv:[3*SH,4*CH],er:[8,6],z1:[5,7],z2:[5,7],z3:[5,7],z4:[5,7]};
+// الدالة الضمنية: سالبة داخل القطع
+function impl(s){const k=s.k;if(k[0]==='z')return null;if(k==='gen'){const[A,B,C,D,E,F]=s.co;return(x,y)=>A*x*x+B*x*y+C*y*y+D*x+E*y+F}
+ if(k==='er')return(x,y)=>{const X=2*(x-s.x)/s.w,Y=2*(y-s.y)/s.h;return(Y-X*Math.sin(.6))**2+(X*Math.cos(.6))**2-Math.cos(.6)**2};
+ const g=geo(s);if(DIR[k]){const v=DIR[k][1]!==0,q=Math.sign(g.p);return v?(x,y)=>(x-g.h)**2-4*g.p*(y-g.k):(x,y)=>(y-g.k)**2-4*g.p*(x-g.h)}
+ if(k==='ci')return(x,y)=>(x-g.h)**2+(y-g.k)**2-g.r**2;const ho=k[1]==='h',e=k[0]==='e';
+ return(x,y)=>{const u=ho?x-g.h:y-g.k,v=ho?y-g.k:x-g.h;return e?u*u/g.a**2+v*v/g.b**2-1:1-u*u/g.a**2+v*v/g.b**2}}
+const coef=f=>{const F=f(0,0),D=(f(1,0)-f(-1,0))/2,A=(f(1,0)+f(-1,0))/2-F,E=(f(0,1)-f(0,-1))/2,C=(f(0,1)+f(0,-1))/2-F,B=f(1,1)-A-C-D-E-F;return[A,B,C,D,E,F].map(v=>Math.abs(v)<1e-9?0:+v.toFixed(9))};
+const shift=([A,B,C,D,E,F],x,y)=>[A,B,C,D-2*A*x-B*y,E-2*C*y-B*x,F+A*x*x+B*x*y+C*y*y-D*x-E*y];
+function G(s){const g=geo(s),t=g.atp&&F().objs.find(o=>o.kind==='T'&&o.on===s.id);if(!t)return g;const P=g.atp(t.par),f=impl(s),e=1e-4,gx=f(P[0]+e,P[1])-f(P[0]-e,P[1]),gy=f(P[0],P[1]+e)-f(P[0],P[1]-e),m=Math.hypot(gx,gy)||1,d=[-gy/m,gx/m],go=(Q,k)=>[Q[0]+d[0]*k,Q[1]+d[1]*k];
+ g.P=P;if(g.spots.F)g.lines.spf=g.spots.F.map(q=>[P,q]);g.lines.tan=[[go(P,-7),go(P,7)]];
+ if(g.A){const A=g.A(t.par),L=Math.hypot(P[0]-A[0],P[1]-A[1]),sg=(P[0]-A[0])*d[0]+(P[1]-A[1])*d[1]<0?-1:1;g.lines.spm=[[P,g.foot(t.par)]];g.spots.A=[A];g.lines.sfa=[[g.spots.F[0],A]];g.lines.tan=[[go(P,sg*4),go(P,-sg*(L+3))]];g.At=A}
+ return g}
+// خط المنحنى العام داخل النافذة
+function contour(f,a,b,c,d,n=90){const sx=(b-a)/n,m=Math.ceil((d-c)/sx),out=[],v=[];for(let j=0;j<=m;j++){v[j]=[];for(let i=0;i<=n;i++)v[j][i]=f(a+i*sx,c+j*sx)||1e-12}
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){const x=a+i*sx,y=c+j*sx,A=v[j][i],B=v[j][i+1],C=v[j+1][i+1],E=v[j+1][i],p=[];if(A*B<0)p.push([x+sx*A/(A-B),y]);if(B*C<0)p.push([x+sx,y+sx*B/(B-C)]);if(E*C<0)p.push([x+sx*E/(E-C),y+sx]);if(A*E<0)p.push([x,y+sx*A/(A-E)]);for(let q=0;q+1<p.length;q+=2)out.push([p[q],p[q+1]])}return out}
+
+// ---------- قراءة المعادلة ----------
+function parse(t){t=t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/\{/g,'(').replace(/\}/g,')').replace(/\s/g,'').toLowerCase();
+ const m=t.match(/^([^<>=]+)(<=|>=|=|<|>)([^<>=]+)$/);if(!m)throw 0;
+ const ex=q=>{let i=0;const E=()=>{let a=M();while(q[i]==='+'||q[i]==='-'){const o=q[i++],b=M(),l=a;a=o==='+'?(x,y)=>l(x,y)+b(x,y):(x,y)=>l(x,y)-b(x,y)}return a},
+  M=()=>{let a=U();while(i<q.length&&/[*\/\dxy(√.]/.test(q[i])){const o=q[i]==='/'?'/':'*';if(/[*\/]/.test(q[i]))i++;const b=U(),l=a;a=o==='/'?(x,y)=>l(x,y)/b(x,y):(x,y)=>l(x,y)*b(x,y)}return a},
+  U=()=>{if(q[i]==='-'){i++;const a=U();return(x,y)=>-a(x,y)}if(q[i]==='+'){i++;return U()}const a=K();if(q[i]==='^'){i++;const n=+q[i++];if(!n)throw 0;return(x,y)=>a(x,y)**n}return a},
+  K=()=>{const c=q[i];if(c==='('){i++;const a=E();if(q[i++]!==')')throw 0;return a}if(c==='x'){i++;return x=>x}if(c==='y'){i++;return(x,y)=>y}if(c==='√'){i++;const a=K();return(x,y)=>Math.sqrt(a(x,y))}const n=q.slice(i).match(/^\d*\.?\d+/);if(!n)throw 0;i+=n[0].length;return()=>+n[0]};
+  const a=E();if(i<q.length)throw 0;return a},L=ex(m[1]),R=ex(m[3]),f=(x,y)=>L(x,y)-R(x,y),co=coef(f),g=impl({k:'gen',co});
+ for(const[x,y]of[[2,3],[-1.7,.6],[5,-4]])if(!(Math.abs(f(x,y)-g(x,y))<1e-5*(1+Math.abs(f(x,y)))))throw 0;
+ if(co.slice(0,5).every(v=>!v))throw 0;return{co,rel:m[2]}}
+function native([A,B,C,D,E,F],need){if(B)return null;const sh=(k,x,y,w,h)=>({k,x,y,w,h});
+ if(A&&C){const h=-D/2/A,k=-E/2/C,q=A*h*h+C*k*k-F,p=q/A,r=q/C;if(Math.abs(q)<1e-9)return null;if(A*C>0){if(p<0)return 0;const a=Math.sqrt(p),b=Math.sqrt(r);return sh(Math.abs(a-b)<1e-9?'ci':a>b?'eh':'ev',h,k,2*a,2*b)}
+  return p>0?sh('hh',h,k,2*CH*Math.sqrt(p),2*SH*Math.sqrt(-r)):sh('hv',h,k,2*SH*Math.sqrt(-p),2*CH*Math.sqrt(r))}
+ const v=!!A&&!C&&E,z=!!C&&!A&&D;if(!v&&!z)return null;const[a,l,m]=v?[A,D,E]:[C,E,D],t=-l/2/a,n=(t*t-F/a)*a/m,c=-m/a/4,s=Math.sign(c),L=Math.max(Math.min(9,Math.max(4,2*Math.abs(c))),need?Math.abs((v?need[1]:need[0])-n)+1.5:0),w=Math.sqrt(16*Math.abs(c)*L);
+ return v?sh(c>0?'pu':'pd',t,n+s*L/2,w,L):sh(c>0?'pr':'pl',n+s*L/2,t,L,w)}
+function drawEq(list,clear,pt){let made=[];for(const t of list){let p;try{p=parse(t)}catch{toast('ما قدرت أقرأ المعادلة. اكتبها مثل x^2+4y^2=16');return}
+  let s=native(p.co,pt);if(s===0){toast('هذه المعادلة ما لها منحنى حقيقي');return}if(S.cur==='systems'&&s&&!/^(ci|e)/.test(s.k))s=null;s=s||{k:'gen',x:0,y:0};Object.assign(s,{t:'shape',id:id(),co:p.co,c:['c1','c2','c5','c4'][(made.length+(clear?0:shapes().length))%4]});
+  if(p.rel!=='='){const neg=p.rel[0]==='<',f=impl(s),g=impl({k:'gen',co:p.co});let same=1;for(const[x,y]of[[.37,.91],[s.x+.13,s.y+.07],[30.3,1.7],[-2.3,-40]])if(f(x,y)*g(x,y)){same=f(x,y)*g(x,y)>0?1:-1;break}s.shade=(neg?-1:1)*same;if(p.rel.length===1)s.dash=1}
+  made.push(s)}
+ snap();const f=F();if(clear)f.objs=f.objs.filter(o=>o.t==='ink');f.objs.push(...made);const s=made[0];if(D().os)f.ori=/pr|pl|ev|hv/.test(s.k)?1:0;
+ if(pt&&made[0].k!=='gen')f.objs.push({t:'pt',kind:'T',id:id(),x:pt[0],y:pt[1],on:s.id,par:geo(s).on(pt),label:`P(${pt})`,c:'c1'});
+ if(clear){S.o.num=S.cur!=='square'&&S.cur!=='systems'||S.o.num;f.slots=Object.fromEntries(Object.entries(f.slots).filter(([k])=>!k.includes('#')))}
+ sel=null;setTool('sel');fit();all();return true}
+function fit(){const a=shapes().filter(s=>s.k!=='gen');let b=[0,0,0,0];for(const s of a)b=[Math.min(b[0],s.x-s.w/2),Math.max(b[1],s.x+s.w/2),Math.min(b[2],s.y-s.h/2),Math.max(b[3],s.y+s.h/2)];const n=W<560?17:27;b[0]-=1.5;b[1]+=1.5;b[2]-=1.5;b[3]+=1.5;
+ view[S.cur]={x:(b[0]+b[1])/2,y:(b[2]+b[3])/2,z:Math.max(.12,Math.min(1.3,n/(b[1]-b[0]),n*H/W/(b[3]-b[2])))}}
+function cross(){const a=shapes().map(impl).filter(Boolean),pts=[];if(a.length<2)return toast('ارسم منحنيين أول');const[x0,y1]=un(0,0),[x1,y0]=un(W,H),mx=(x1-x0)*.5,my=(y1-y0)*.5;
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)for(const[p,q]of contour(a[i],x0-mx,x1+mx,y0-my,y1+my,220)){const u=a[j](...p),v=a[j](...q);if(u*v>0)continue;let t=u/(u-v)||0,x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;
+  for(let n=0;n<12;n++){const e=1e-5,f=a[i](x,y),g=a[j](x,y),fx=(a[i](x+e,y)-a[i](x-e,y))/2/e,fy=(a[i](x,y+e)-a[i](x,y-e))/2/e,gx=(a[j](x+e,y)-a[j](x-e,y))/2/e,gy=(a[j](x,y+e)-a[j](x,y-e))/2/e,d=fx*gy-fy*gx;if(Math.abs(d)<1e-9)break;x-=(f*gy-g*fy)/d;y-=(fx*g-gx*f)/d}
+  if(Number.isFinite(x+y)&&Math.abs(a[i](x,y))+Math.abs(a[j](x,y))<1e-4&&!pts.some(r=>Math.hypot(r[0]-x,r[1]-y)<1e-3))pts.push([x,y])}
+ if(!pts.length)return toast('ما فيه نقاط تقاطع في الجزء الظاهر');snap();const f=F();f.objs=f.objs.filter(o=>!o.auto);for(const p of pts)f.objs.push({t:'pt',kind:'P',auto:1,id:id(),x:p[0],y:p[1],label:`(${n1(p[0])},${n1(p[1])})`,c:'c6'});all();toast('عدد نقاط التقاطع: '+pts.length)}
+const n1=v=>String(+v.toFixed(1)+0),nn=v=>String(+v.toFixed(3)+0);
+
+// ---------- قيم المثال من الشكل المرسوم ----------
+const isI=v=>Math.abs(v-Math.round(v))<5e-5,ex2=v=>Math.abs(v*100-Math.round(v*100))<1e-6;
+function rad(q){const v=Math.sqrt(q);if(ex2(v)||!isI(q))return nn(v);q=Math.round(q);let m=1;for(let i=2;i*i<=q;i++)while(q%(i*i)===0){q/=i*i;m*=i}return(m>1?m:'')+`√[${q}]`}
+const lin=(v,h)=>Math.abs(h)<1e-6?v:`${v}${h>0?'-':'+'}${nn(Math.abs(h))}`,sqr=(v,h)=>Math.abs(h)<1e-6?v+'^2':`(${lin(v,h)})^2`,ptx=(a,b)=>`(${nn(a)},${nn(b)})`;
+function pair(ho,h,k,q){const v=Math.sqrt(q);if(ex2(v)||!isI(q))return ho?ptx(h+v,k)+' , '+ptx(h-v,k):ptx(h,k+v)+' , '+ptx(h,k-v);const pm=c=>(Math.abs(c)<1e-6?'':nn(c))+'+-'+rad(q);return ho?`(${pm(h)},${nn(k)})`:`(${nn(h)},${pm(k)})`}
+const dbl=q=>{const v=Math.sqrt(q);return ex2(v)||!isI(q)?nn(2*v):rad(4*q)},rat=(p,q)=>{if(isI(p)&&isI(q)){p=Math.round(p);q=Math.round(q);let a=p,b=q;while(b)[a,b]=[b,a%b];return q/a===1?String(p/a):`{${p/a}}/{${q/a}}`}return nn(p/q)};
+const numShape=()=>{const ok=s=>S.cur==='types'?s.k[0]!=='z':D().shapes.includes(s.k)&&!/^z|er/.test(s.k),a=get(sel);if(a?.t==='shape'&&ok(a))return a;return shapes().filter(ok).pop()};
+function numv(){const s=S.o.num&&numShape();if(!s||S.cur==='systems'||S.cur==='square'||S.cur==='intro')return null;const g=G(s),R=v=>+v.toFixed(6);
+ if(S.cur==='types'){const[A,B,C]=s.co||coef(impl(s)),q=B*B-4*A*C,z=Math.abs(q)<1e-6;return{abc:`A=${nn(A)}, B=${nn(B)}, C=${nn(C)}`,d:nn(q),kind:z?A||B||C?'قطع مكافئ':'مستقيم':q>0?'قطع زائد':!B&&Math.abs(A-C)<1e-6?'دائرة':'قطع ناقص'}}
+ const h=R(g.h),k=R(g.k);
+ if(DIR[s.k]){const c=R(g.p),v=DIR[s.k][1]!==0,fc=nn(4*c),co=fc==='1'?'':fc==='-1'?'-':fc,rhs=(x,t)=>Math.abs(t)<1e-6?co+x:co===''?lin(x,t):`${co}(${lin(x,t)})`,FF=v?[h,k+c]:[h+c,k],o={eq:v?`${sqr('x',h)}=${rhs('y',k)}`:`${sqr('y',k)}=${rhs('x',h)}`,con:`h=${nn(h)}, k=${nn(k)}, c=${nn(c)}`,o:NS[s.k],v:ptx(h,k),f:ptx(...FF),ax:v?`x=${nn(h)}`:`y=${nn(k)}`,dr:v?`y=${nn(k-c)}`:`x=${nn(h-c)}`,lr:nn(Math.abs(4*c)),tv:v?`y=${nn(k)}`:`x=${nn(h)}`};
+  if(g.P){const[x,y]=g.P,d=Math.hypot(x-FF[0],y-FF[1]);o.def=o.td=(S.cur==='tangent'?'d=':'PF=PM=')+nn(d);if(g.At&&Math.hypot(x-h,y-k)>1e-6){o[c>0?'ta':'ta2']=ptx(...g.At);const p=y-g.At[1],q=x-g.At[0],m=p/q;if(Math.abs(q)>1e-6){const mt=isI(4*p)&&isI(4*q)?rat(Math.sign(q)*4*p,Math.abs(4*q)):nn(m),b=y-m*x;o.tm='m='+mt.replace('{-','-{');const ms=mt.replace('{-','-{');o.te=`y=${ms==='1'?'':ms==='-1'?'-':ms}x${Math.abs(b)<1e-6?'':(b>0?'+':'-')+nn(Math.abs(b))}`}}}return o}
+ if(s.k==='ci'){const q=R(g.r**2),e=`${sqr('x',h)}+${sqr('y',k)}=${nn(q)}`;return{eq:e,c:ptx(h,k),r:'r='+rad(q),d:dbl(q)}}
+ const ho=s.k[1]==='h',el=s.k[0]==='e',a=R(g.a**2),b=R(g.b**2),c=R(el?a-b:a+b),fx=`{${sqr('x',h)}}/{${nn(ho?a:b)}}`,fy=`{${sqr('y',k)}}/{${nn(ho?b:a)}}`,A=Math.sqrt(a),B=Math.sqrt(b);
+ const o={eq:el?`${fx}+${fy}=1`:ho?`${fx}-${fy}=1`:`${fy}-${fx}=1`,con:`h=${nn(h)}, k=${nn(k)}, a=${rad(a)}, b=${rad(b)}`,o:el?(ho?'أفقي':'رأسي'):ho?'أفقي':'رأسي',c:ptx(h,k),f:pair(ho,h,k,c),v:pair(ho,h,k,a),b:pair(!ho,h,k,b),m1:ho?`y=${nn(k)}`:`x=${nn(h)}`,m2:ho?`x=${nn(h)}`:`y=${nn(k)}`,l1:dbl(a),l2:dbl(b),r:`${nn(c)}=${nn(a)}${el?'-':'+'}${nn(b)}`,rc:'c='+rad(c),l3:dbl(c),e:'e='+String(+Math.sqrt(c/a).toFixed(2)),hp:nn(b/A),bx:dbl(a)+' , '+dbl(b),dg:dbl(c)};
+ if(!el){const q=ho?rat(B,A):rat(A,B),L=Math.abs(k)<1e-6?'y':lin('y',k);o.as=`${L}=+-${q==='1'?'':q}${Math.abs(h)<1e-6?'x':`(${lin('x',h)})`}`;if(q==='1'&&h)o.as=`${L}=+-(${lin('x',h)})`}
+ if(g.P){const d=g.spots.F.map(f=>Math.hypot(g.P[0]-f[0],g.P[1]-f[1]));o.def=el?`${n1(d[0])}+${n1(d[1])}=${n1(d[0]+d[1])}`:`|${n1(d[0])}-${n1(d[1])}|=${n1(Math.abs(d[0]-d[1]))}`}
+ return o}
+
+// ---------- المخروطان والمستوى ----------
+function cone(k){const pl='fill="#f6d88a" fill-opacity=".72" stroke="#b98a22" stroke-width="1.2"',cv='fill="none" stroke="#c8102e" stroke-width="2.6" stroke-linejoin="round"';
+ const b=`<defs><linearGradient id="cg"><stop offset="0" stop-color="#7fa9db"/><stop offset=".45" stop-color="#eaf3fc"/><stop offset="1" stop-color="#5f8cc6"/></linearGradient></defs><path d="M12 124L50 70L88 124A38 10 0 0 1 12 124Z" fill="url(#cg)" stroke="#1b4f9c" stroke-width="1.4"/><path d="M12 16L50 70L88 16" fill="url(#cg)" stroke="#1b4f9c" stroke-width="1.4"/><ellipse cx="50" cy="16" rx="38" ry="10" fill="#c5d9f0" stroke="#1b4f9c" stroke-width="1.4"/><path d="M12 124A38 10 0 0 1 88 124" fill="none" stroke="#1b4f9c" stroke-dasharray="3 3"/>`;
+ return b+{z1:`<path d="M2 50L22 36H98L78 50Z" ${pl}/><ellipse cx="50" cy="43" rx="19" ry="4.6" ${cv}/>`,z2:`<path d="M0 62L16 42L100 20L84 41Z" ${pl}/><ellipse cx="50" cy="41.5" rx="24" ry="5" transform="rotate(-15 50 41.5)" ${cv}/>`,z3:`<path d="M34 139L8 120L50 72L82 96Z" ${pl}/><path d="M24 131C40 74 62 74 66 133" ${cv}/>`,z4:`<path d="M62 2L80 12V138L62 128Z" ${pl}/><path d="M64 7C66 62 74 62 77 21M64 115C66 78 74 78 77 131" ${cv}/>`}[k]}
+const shapes=()=>F().objs.filter(o=>o.t==='shape'),spot=o=>{const s=o.at&&get(o.at[0]);return s&&G(s)[o.t==='pt'?'spots':'lines'][o.at[1]]?.[o.at[2]]};
+const onc=o=>{const s=o.on&&get(o.on);return s&&geo(s).atp?.(o.par)},pos=o=>o.t==='ln'?spot(o)||o.pts:spot(o)||onc(o)||[o.x,o.y],mid=p=>p.length>2?[(p[0][0]+p[2][0])/2,(p[0][1]+p[2][1])/2]:[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];
+function spots(t,kind,skip){const out=[];for(const s of shapes()){const l=G(s)[t==='pt'?'spots':'lines'],ks=t==='pt'&&kind==='P'?Object.keys(l):[kind];for(const k of ks)(l[k]||[]).forEach((p,i)=>{if(!F().objs.some(o=>o.id!==skip&&o.t===t&&o.at&&o.at[0]===s.id&&o.at[1]===k&&o.at[2]===i))out.push({at:[s.id,k,i],p})})}return out}
+function magnet(o){if(!S.o.snap)return false;const me=o.t==='ln'?mid(o.pts):[o.x,o.y];let best,bd=(o.t==='ln'?46:24)/u();
+ for(const s of spots(o.t,o.kind,o.id)){const q=o.t==='ln'?mid(s.p):s.p,d=Math.hypot(q[0]-me[0],q[1]-me[1]);if(d<bd){bd=d;best=s}}
+ if(best)o.at=best.at;return !!best}
+const bake=o=>{const p=pos(o);if(o.t==='ln')o.pts=p.map(q=>[...q]);else[o.x,o.y]=p;delete o.at;delete o.on};
+
+function add(it,at){snap();const f=F(),hs=shapes().filter(s=>geo(s).atp).pop();if((it.v==='A'||['spf','spm','tan','sfa'].includes(it.v))&&it.k!=='tx'&&hs&&!f.objs.some(o=>o.kind==='T'&&o.on))f.objs.push({t:'pt',kind:'T',id:id(),x:0,y:0,on:hs.id,par:geo(hs).par,label:'P',c:'c1'});const c=at||[r5(V().x),r5(V().y)];let o;
+ if(it.k==='shape'){const[w,h]=SIZE[it.v];let[x,y]=c;if(DIR[it.v]&&!at){x+=DIR[it.v][0]*w/2;y+=DIR[it.v][1]*h/2}
+  if(!at&&shapes().length){x+=2;y-=1}
+  o={t:'shape',k:it.v,x:r5(x),y:r5(y),w,h,c:'c1'};if(D().os)f.ori=/pr|pl|ev|hv/.test(it.v)?1:0}
+ else if(it.k==='pt'){o={t:'pt',kind:it.v,x:r5(c[0]),y:r5(c[1]),label:it.v==='P'?'':it.v==='T'?'P':it.v==='A'?'A':ptn(it.v),c:PN[it.v][1]};
+  if(it.v==='T'){if(hs){o.on=hs.id;o.par=at?geo(hs).on(at):geo(hs).par}}else if(at)magnet({...o,id:''})&&(o.at=near(o));else if(it.v!=='P'){const s=spots('pt',it.v)[0];if(s)o.at=s.at}}
+ else if(it.k==='ln'){const s=spots('ln',it.v)[0],hz=it.v==='dir'?!f.ori:!!f.ori;let p=s?s.p:it.v==='asy'?[[-4,-3],[4,3]]:it.v==='box'?[[-2,-1.5],[2,-1.5],[2,1.5],[-2,1.5],[-2,-1.5]]:it.v==='axis2'||(['axis','dir'].includes(it.v)&&!hz)?[[0,-4],[0,4]]:it.v[0]==='s'?[[-1.5,0],[1.5,0]]:[[-4,0],[4,0]];
+  const m=mid(p),q=at||c;o={t:'ln',kind:it.v,pts:p.map(a=>[a[0]-m[0]+q[0],a[1]-m[1]+q[1]]),label:it.v[0]==='s'||it.v==='box'||it.v==='lat'||it.v==='dia'?'':lnn(it.v),c:LN[it.v][1]};
+  if(s&&!at)o.at=s.at;else if(at)o.at=near(o)}
+ else o={t:'tx',x:c[0],y:c[1],label:it.v??'',c:'c6'};
+ if(!o.at)delete o.at;o.id=id();f.objs.push(o);sel=o.id;setTool('sel');all();return o}
+const end=(l,p)=>p.length>2?p[2]:l.kind[0]==='a'&&l.kind!=='asy'&&!['parabola','tangent'].includes(S.cur)?p[0]:p[1];
+const near=o=>{const q={...o,id:''};return magnet(q)?q.at:undefined};
+const ptn=k=>D().pn?.[k]||PN[k][0],lnn=k=>D().ln?.[k]||LN[k][0];
+
+// ---------- رسم المستوى ----------
+const path=(pts,c)=>'M'+pts.map(p=>(c||px)(...p).map(n=>n.toFixed(1)).join(' ')).join('L');
+function box(s){const[a,b]=px(s.x-s.w/2,s.y+s.h/2);return[a,b,s.w*u(),s.h*u()]}
+const HD=[[0,0],[.5,0],[1,0],[1,.5],[1,1],[.5,1],[0,1],[0,.5]],CUR=['nwse','ns','nesw','ew','nwse','ns','nesw','ew'];
+function draw(){const o=S.o,U=u(),[x0,y1]=un(0,0),[x1,y0]=un(W,H),[ox,oy]=px(0,0);let g='',lab='';
+ const st=U<5?10:U<14?5:U<24?2:1;
+ if(o.grid||o.nums){let d='';for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st)d+=`M${px(x,0)[0].toFixed(1)} 0V${H}`;for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st)d+=`M0 ${px(0,y)[1].toFixed(1)}H${W}`;if(o.grid)g+=`<path d="${d}" stroke="var(--grid)" fill="none"/>`}
+ if(o.axes){g+=`<path d="M0 ${oy}H${W}M${ox} 0V${H}M${W-9} ${oy-5}L${W-1} ${oy}L${W-9} ${oy+5}M${ox-5} 9L${ox} 1L${ox+5} 9" stroke="var(--mute)" stroke-width="1.8" fill="none"/><g font-family="STIX Two Text,serif" font-style="italic" font-size="20" fill="var(--mute)"><text x="${W-20}" y="${oy-10}">x</text><text x="${ox+10}" y="18">y</text></g>`;
+  if(o.nums){g+='<g font-size="13" fill="var(--mute)" font-family="STIX Two Text,serif" direction="ltr" text-anchor="middle">';const k=st*(U<30?2:1);for(let x=Math.ceil(x0/k)*k;x<=x1;x+=k)if(x)g+=`<text x="${px(x,0)[0]}" y="${oy+16}">${String(x).replace('-','−')}</text>`;for(let y=Math.ceil(y0/k)*k;y<=y1;y+=k)if(y)g+=`<text x="${ox-13}" y="${px(0,y)[1]+4}">${String(y).replace('-','−')}</text>`;g+='</g>'}}
+ const L=(q,X,Y,cls='',T=q.label)=>{lab+=`<div class="lb ${cls}${sel===q.id?' on':''}" ${cls?`data-id="${q.id}"`:`data-lab="${q.id}"`} style="left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;color:var(--${q.c})">${T?fmt(T):'نص'}</div>`};
+ const by=t=>F().objs.filter(q=>q.t===t);
+ for(const s of by('shape'))if(s.shade){const f=impl(s),q=3;let d='';for(let Y=0;Y<H;Y+=q){let st=-1;for(let X=0;X<=W+q;X+=q){const i=X<=W&&f(...un(X+q/2,Y+q/2))*s.shade>0;if(i&&st<0)st=X;if(!i&&st>=0){d+=`M${st} ${Y}H${X}v${q}H${st}z`;st=-1}}}g+=`<path d="${d}" fill="var(--${s.c})" fill-opacity=".2" pointer-events="none"/>`}
+ for(const s of by('shape')){if(s.k==='gen'){const d=contour(impl(s),x0,x1,y0,y1,Math.min(160,Math.round(W/7))).map(c=>path(c)).join('');g+=`<g data-id="${s.id}" style="cursor:move" fill="none"><path d="${d}" stroke="transparent" stroke-width="22"/><path d="${d}" stroke="var(--${s.c})" stroke-width="${sel===s.id?5:3.5}" ${s.dash?'stroke-dasharray="6 6"':'stroke-linecap="round"'}/></g>`;continue}
+  if(s.k[0]==='z'){const b=box(s);g+=`<g data-id="${s.id}" style="cursor:move"><svg x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" viewBox="0 0 100 140" preserveAspectRatio="none">${cone(s.k)}<rect width="100" height="140" fill="transparent"/></svg></g>`;continue}
+  const b=box(s),d=geo(s).curve.map(c=>path(c)).join('');g+=`<g data-id="${s.id}" style="cursor:move"><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="transparent"/><path d="${d}" fill="none" stroke="var(--${s.c})" stroke-width="3.5" ${s.dash?'stroke-dasharray="9 7"':'stroke-linecap="round"'}/></g>`}
+ for(const l of by('ln')){const p=pos(l),d=path(p),seg=l.kind[0]==='s'||l.kind==='lat'||l.kind==='dia';g+=`<g data-id="${l.id}" style="cursor:move" fill="none"><path d="${d}" stroke="transparent" stroke-width="20"/><path d="${d}" stroke="var(--${l.c})" stroke-width="${seg?4:2.4}" ${seg||l.kind==='tan'?'':'stroke-dasharray="9 6"'}/>${sel===l.id?`<path d="${d}" stroke="var(--c3)" stroke-width="10" opacity=".25"/>`:''}</g>`;
+  const T=l.len?(l.label?l.label+'=':'')+nn(+Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]).toFixed(2)):l.label;if(T){const e=px(...(seg?mid(p):end(l,p))),hz=Math.abs(p[0][1]-p[1][1])<.01;L(l,Math.min(W-50,Math.max(50,e[0]+(l.lx??(hz?0:seg?-18:0)))),Math.min(H-16,Math.max(16,e[1]+(l.ly??(hz?-18:seg?0:-6)))),'',T)}}
+ for(const p of by('pt')){const[X,Y]=px(...pos(p));g+=`<g data-id="${p.id}" style="cursor:move"><circle cx="${X}" cy="${Y}" r="18" fill="${sel===p.id?'var(--c3)':'transparent'}" fill-opacity=".25"/><circle cx="${X}" cy="${Y}" r="7" fill="var(--${p.c})" stroke="var(--paper)" stroke-width="2"/></g>`;if(p.label)L(p,X+(p.lx??0),Y+(p.ly??(p.kind==='F'||p.kind==='B'?-23:23)))}
+ for(const t of by('tx')){const[X,Y]=px(t.x,t.y);L(t,X,Y,'tx')}
+ for(const k of by('ink'))g+=`<path d="${path(k.pts.length>1?k.pts:[k.pts[0],k.pts[0]])}" fill="none" stroke="var(--${k.c})" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+ const s=get(sel);if(s?.t==='shape'&&s.k!=='gen'){const b=box(s);g+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="none" stroke="var(--c3)" stroke-dasharray="5 4" pointer-events="none"/>`;HD.forEach((h,i)=>{const X=b[0]+h[0]*b[2],Y=b[1]+h[1]*b[3];g+=`<g data-h="${i}" style="cursor:${CUR[i]}-resize"><circle cx="${X}" cy="${Y}" r="16" fill="transparent"/><rect x="${X-6}" y="${Y-6}" width="12" height="12" rx="2" fill="var(--paper)" stroke="var(--c3)" stroke-width="2.5"/></g>`})}
+ if(s?.t==='ln'&&pos(s).length===2)pos(s).forEach((p,i)=>{const[X,Y]=px(...p);g+=`<g data-e="${i}" style="cursor:grab"><circle cx="${X}" cy="${Y}" r="16" fill="transparent"/><circle cx="${X}" cy="${Y}" r="6.5" fill="var(--paper)" stroke="var(--c3)" stroke-width="2.5"/></g>`});
+ $('sv').innerHTML=g;$('labs').innerHTML=lab;$('hint').hidden=F().objs.length>0;$('hint').style.display=F().objs.length?'none':'';$('pl').className=tool}
+
+// ---------- الأشرطة ----------
+const I={sel:'M5 3l14 8-6 2-3 6z',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',erase:'M8 20h11M5 15l9-9 5 5-8 8H8z',text:'M5 6V4h14v2M12 4v16M9 20h6',undo:'M4 9h10a5 5 0 010 10h-3M8 5L4 9l4 4',redo:'M20 9H10a5 5 0 000 10h3M16 5l4 4-4 4'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+function bar(){const t=(k,n)=>`<button class="b" data-tool="${k}" aria-pressed="${tool===k}">${ic(k)}${n}</button>`,o=(k,n)=>`<button class="b" data-opt="${k}" aria-pressed="${S.o[k]}">${n}</button>`;
+ $('bar').innerHTML=t('sel','تحديد')+t('pen','قلم')+t('erase','ممحاة')+t('text','نص')+'<i></i>'+
+ `<button class="b" data-do="undo" aria-label="تراجع" ${hist[S.cur]?.length?'':'disabled'}>${ic('undo')}</button><button class="b" data-do="redo" aria-label="إعادة" ${redo[S.cur]?.length?'':'disabled'}>${ic('redo')}</button><button class="b" data-do="in" aria-label="تكبير">+</button><button class="b" data-do="out" aria-label="تصغير">−</button><button class="b" data-do="mid">توسيط</button><i></i>`+
+ o('grid','الشبكة')+o('axes','المحاور')+o('nums','الأرقام')+o('snap','المغناطيس')+'<button class="b" data-do="clear">مسح الصفحة</button>'}
+const sws=c=>['c1','c2','c3','c4','c5','c6'].map((k,i)=>`<button class="sw" data-c="${k}" aria-label="لون ${i+1}" aria-pressed="${k===c}" style="background:var(--${k})"></button>`).join('');
+function params(s){if(/^(z|gen|er)/.test(s.k))return[];const g=geo(s),r=n=>+n.toFixed(2);return Object.entries(DIR[s.k]?{h:g.h,k:g.k,c:g.p}:s.k==='ci'?{h:g.h,k:g.k,r:g.r}:{h:g.h,k:g.k,a:g.a,b:g.b}).map(([k,v])=>[k,r(v)])}
+function selbar(){const o=get(sel);let h;
+ if(tool==='pen')h='<span>لون القلم</span>'+sws(S.o.pc)+'<span>ارسم واكتب على المستوى أو على جدول الخصائص</span>';
+ else if(tool==='erase')h='<span>مرر الممحاة على خط القلم لمسحه</span>';
+ else if(tool==='text')h='<span>اضغط مكان الكتابة على المستوى</span>';
+ else if(!o)h='<span>اضغط على أي عنصر لتحريكه أو تكبيره أو تغيير لونه. واسحب المكان الفارغ لتحريك الصفحة.</span>';
+ else{h=sws(o.c);if(o.t==='shape'&&impl(o))h+=`<button class="b" data-do="shade">تظليل</button>`;if(o.t==='ln')h+=`<button class="b" data-do="len" aria-pressed="${!!o.len}">إظهار الطول</button>`;if(o.t==='shape'&&params(o).length)h+=`<button class="b" data-opt="vals" aria-pressed="${S.o.vals}">ضبط بالأرقام</button>`+(S.o.vals?params(o).map(([k,v])=>`<label>${fmt(k)}<input type="number" step="0.5" id="p_${k}" data-p="${k}" value="${v}"></label>`).join(''):'');
+  else if(o.t!=='shape')h+=`<label>الكتابة <input id="labIn" value="${esc(o.label||'')}" placeholder="(h,k)" dir="auto" autocomplete="off"></label>`;
+  h+='<button class="b" data-do="dup">نسخ</button><button class="b" data-do="del">حذف</button>'}
+ $('sel').innerHTML=h}
+const thumb=k=>{if(k[0]==='z')return `<svg viewBox="0 0 100 140" style="stroke:none;height:66px">${cone(k)}</svg>`;const[w,h]=SIZE[k],s={k,x:0,y:0,w,h},z=Math.min(50/w,38/h);return `<svg viewBox="-29 -22 58 44">${geo(s).curve.map(c=>`<path d="${path(c,(x,y)=>[x*z,-y*z])}"/>`).join('')}</svg>`};
+function tray(){const d=D(),sec=(t,h)=>`<section><h3>${t}</h3><div>${h}</div></section>`;
+ $('tray').innerHTML=sec(S.cur==='intro'?'المخروطان والمستوى':'شكل القطع',d.shapes.map(k=>`<button class="b it shape" data-k="shape" data-v="${k}">${thumb(k)}${DIR[k]&&!D().os?'مكافئ '+NS[k].replace('مفتوح ',''):NS[k]}</button>`).join(''))+
+ sec('النقاط',d.pts.map(k=>`<button class="b it" data-k="pt" data-v="${k}"><span class="dot" style="background:var(--${PN[k][1]})"></span>${ptn(k)}</button>`).join(''))+
+ sec('الخطوط',d.lns.map(k=>`<button class="b it" data-k="ln" data-v="${k}">${lnn(k)}</button>`).join(''))+
+ sec('الرموز',d.sym.map(k=>`<button class="b it" data-k="tx" data-v="${k}">${fmt(k)}</button>`).join(''))+
+ '<p>اسحب العنصر وحطه بيدك، أو اضغط عليه فينحط في مكانه الصحيح على القطع.</p>'}
+
+// ---------- جدول الخصائص ----------
+const val=r=>r[2+(D().ori?F().ori:0)]??'',nm=r=>Array.isArray(r[1])?r[1][F().ori]:r[1],sk=k=>(D().ori?F().ori:0)+':'+k;
+const rows=()=>[...D().rows.filter(r=>!F().hid[r[0]]&&r[2+(D().ori?F().ori:0)]!==undefined&&(r[0]!=='con'||S.o.num)),...F().extra.map(e=>[e.id,e.name,null,null,1])];
+function props(){const f=F(),d=D(),R=rows(),used=new Set(Object.values(Object.fromEntries(Object.entries(f.slots).filter(([k])=>k.startsWith(sk('')))))),
+ N=numv(),cell=(r,key,want,lab)=>{const v=f.slots[sk(key)],ok=checked&&v&&want?norm(v)===norm(want):null;return `<button class="slot ${v?'full':''} ${ok===true?'ok':ok===false?'no':''}" data-slot="${key}" aria-label="${lab}">${v?fmt(v):''}${ok===null?'':`<small>${ok?'صح':'خطأ'}</small>`}</button>`},
+ nch=N?[...new Set(R.map(r=>N[r[0]]).filter(Boolean))].sort((a,b)=>a.length-b.length||(a<b?-1:1)):[],chips=[...new Set(d.rows.map(val).filter(Boolean))].sort((a,b)=>a.length-b.length||(a<b?-1:1)),hid=d.rows.filter(r=>f.hid[r[0]]);
+ $('props').innerHTML=`<div class="ph"><strong>مفهوم أساسي</strong><h2>${d.rows.length?(['القطع المكافئ','القطع الناقص','القطع الزائد','الدائرة'].includes(d.n)?'خصائص ':'')+d.n:'الخصائص'}</h2>${d.ori?d.ori.map((n,i)=>`<button class="b" data-ori="${i}" aria-pressed="${f.ori===i}">${n}</button>`).join(''):''}${d.rows.length?`<button class="b" data-do="check" aria-pressed="${checked}">تحقق</button><button class="b" data-do="fill">عبّئ الكل</button>`:''}${d.ex.length&&!['systems','square'].includes(S.cur)?`<button class="b" data-opt="num" aria-pressed="${S.o.num}">عمود المثال</button>`:''}<button class="b" data-do="empty">فرّغ الجدول</button></div>
+ <div class="pg"><div>${N?'<div class="row two hdr"><span></span><span>القانون</span><span>المثال المرسوم</span><span></span></div>':''}${R.map(r=>{const v=f.slots[sk(r[0])]||f.slots[sk('#'+r[0])],nm0=r[4]===1?'خانة':esc(nm(r));
+  return `<div class="row ${N?'two':''} ${/^(eq|con|def|abc|g|td|as|el|ci)$/.test(r[0])?'lg':''}"><b>${r[4]===1?`<input id="n_${r[0]}" data-name="${r[0]}" value="${esc(r[1])}" placeholder="اسم الخاصية">`:nm(r)}</b>${cell(r,r[0],r[4]===1?'':val(r),nm0)}${N?cell(r,'#'+r[0],N[r[0]],nm0+' في المثال'):''}<button class="x" data-rm="${r[0]}" aria-label="${v?'تفريغ الخانة':'إزالة الخاصية'}">×</button></div>`}).join('')}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="b" data-do="row">+ خاصية جديدة</button>${hid.map(r=>`<button class="b" data-back="${r[0]}">إرجاع: ${nm(r)}</button>`).join('')}</div></div>
+ <div class="chips">${chips.length?`<h3>قوانين جاهزة</h3><p>اسحب القانون إلى خانته. أو اضغط عليه ثم على الخانة، وضغطتان تحطانه في مكانه.</p>`+chips.map(c=>`<button class="chip it ${armed===c?'armed':''} ${used.has(c)?'used':''}" data-k="chip" data-v="${esc(c)}">${fmt(c)}</button>`).join(''):''}${nch.length?'<h3>قيم المثال</h3>'+nch.map(c=>`<button class="chip it ${armed===c?'armed':''} ${used.has(c)?'used':''}" data-k="chip" data-v="${esc(c)}" style="border-color:var(--teal)">${fmt(c)}</button>`).join(''):''}<p>للكتابة بلوحة المفاتيح اضغط الخانة الفارغة. التربيع يُكتب <bdi dir="ltr">^2</bdi> والكسر <bdi dir="ltr">{a}/{b}</bdi> والجذر <bdi dir="ltr">√[a]</bdi></p></div></div><svg id="ink2"></svg>`;ink2();squeeze()}
+function squeeze(){const a=[...document.querySelectorAll('.slot .m')];a.forEach(m=>m.style.fontSize='');a.map(m=>[m,(m.parentNode.clientWidth-26)/m.offsetWidth]).forEach(([m,k])=>{if(k<1)m.style.fontSize=Math.max(.55,1.15*k)+'em'})}
+function ink2(){const w=$('props').clientWidth;$('ink2').innerHTML=F().ink.map(k=>`<path d="${path(k.pts.length>1?k.pts:[k.pts[0],k.pts[0]],(x,y)=>[x*w,y*w])}" fill="none" stroke="var(--${k.c})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`).join('');document.body.classList.toggle('penon',tool==='pen'||tool==='erase')}
+function put(key,v){snap();if(v)F().slots[sk(key)]=v;else delete F().slots[sk(key)];armed=null;all()}
+function edit(el){const key=el.dataset.slot,i=document.createElement('input');i.className='slot-in';i.id='slotIn';i.dir='auto';i.autocomplete='off';i.value=F().slots[sk(key)]||'';el.replaceWith(i);i.focus();let done;const fin=()=>{if(done)return;done=1;const v=i.value.trim();if(v!==(F().slots[sk(key)]||''))put(key,v);else props()};i.onblur=fin;i.onkeydown=e=>{if(e.key==='Enter')fin();if(e.key==='Escape'){done=1;props()}}}
+function tabs(){const d=D();$('tabs').innerHTML=Object.entries(FILES).map(([k,d])=>`<a href="#${k}" ${k===S.cur?'aria-current="page"':''}>${d.t}</a>`).join('');$('num').textContent=d.no;$('sub').innerHTML='الرياضيات <bdi dir="ltr">3-1</bdi>، '+(d.no==='4'?'الفصل 4':'الدرس <bdi dir="ltr">'+d.no+'</bdi>')+': '+d.t;document.body.dataset.hue=d.hue||'teal';
+ $('eq').innerHTML=S.cur==='intro'?'':`<form id="eqF"><input id="eqIn" placeholder="(x-3)^2/36+(y+1)^2/9=1" aria-label="اكتب معادلة لرسمها" autocomplete="off" spellcheck="false"><button class="b go">ارسم المعادلة</button></form>${['systems','free'].includes(S.cur)?'<button class="b" type="button" data-do="cross">نقاط التقاطع</button>':''}${d.ex.length?`<div class="exs"><b>أمثلة الكتاب</b>${d.ex.map((e,i)=>`<button class="b" type="button" data-ex="${i}">${(e.q||[Array.isArray(e)?e[0]:e]).map(q=>fmt(q.replace(/(\([xy][+-]\d+\)\^2|[xy]\^2)\/(\d+)/g,'{$1}/{$2}').replace('1/4x','{1}/{4}x').replace('√3','√[3]'))).join(' ، ')}</button>`).join('')}</div>`:''}`}
+function all(){bar();selbar();props();draw();save()}
+function setTool(t){tool=t;if(t!=='sel')sel=null}
+
+// ---------- سحب من الأدوات ----------
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.it');if(!el||e.button)return;const it={k:el.dataset.k,v:el.dataset.v},sx=e.clientX,sy=e.clientY;let g,ov,cy=sy;const au=setInterval(()=>{if(g){const d=cy<50?-14:cy>innerHeight-50?14:0;if(d)scrollBy(0,d)}},16);
+ const over=e=>{const t=document.elementFromPoint(e.clientX,e.clientY);return{pl:t?.closest('#pl'),sl:t?.closest('.slot')}};
+ const mv=e=>{if(!g&&Math.hypot(e.clientX-sx,e.clientY-sy)<7)return;if(!g){g=document.createElement('div');g.className='ghost';g.innerHTML=el.innerHTML;document.body.append(g)}g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';cy=e.clientY;const s=over(e).sl;if(ov!==s){ov?.classList.remove('over');ov=s;if(it.k==='chip'||it.k==='tx')ov?.classList.add('over')}};
+ const end=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);clearInterval(au);ov?.classList.remove('over');g?.remove();if(e.type!=='pointerup')return;
+  if(!g)return tap(it);const o=over(e);if(o.pl){const b=$('pl').getBoundingClientRect(),a=un(e.clientX-b.left,e.clientY-b.top);add(it.k==='chip'?{k:'tx',v:it.v}:it,a)}else if(o.sl&&(it.k==='chip'||it.k==='tx'))put(o.sl.dataset.slot,it.v)};
+ addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+function tap(it){if(it.k!=='chip')return void add(it);
+ if(armed===it.v){const N=numv();let r=rows().find(r=>r[4]!==1&&val(r)===it.v&&!F().slots[sk(r[0])]);if(r)return put(r[0],it.v);r=N&&rows().find(r=>N[r[0]]===it.v&&!F().slots[sk('#'+r[0])]);if(r)return put('#'+r[0],it.v);armed=null}else armed=it.v;props()}
+
+// ---------- التفاعل مع المستوى ----------
+const loc=e=>{const b=$('pl').getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+function drag(mv,up){const e1=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',e1);removeEventListener('pointercancel',e1);up&&up(e)};addEventListener('pointermove',mv);addEventListener('pointerup',e1);addEventListener('pointercancel',e1)}
+function rub(list,isInk,conv,X,Y){const i=list.findIndex(k=>isInk(k)&&k.pts.some(p=>{const q=conv(...p);return Math.hypot(q[0]-X,q[1]-Y)<14}));if(i<0)return false;snap();list.splice(i,1);return true}
+$('pl').addEventListener('pointerdown',e=>{if(e.button)return;const[X,Y]=loc(e),st=un(X,Y);if(document.activeElement?.matches('input'))document.activeElement.blur();
+ if(tool==='pen'){snap();const k={t:'ink',id:id(),c:S.o.pc,pts:[st.map(n=>+n.toFixed(2))]};F().objs.push(k);draw();return drag(e=>{k.pts.push(un(...loc(e)).map(n=>+n.toFixed(2)));draw()},()=>{bar();save()})}
+ if(tool==='erase'){const r=e=>{if(rub(F().objs,k=>k.t==='ink',px,...loc(e)))draw()};r(e);return drag(r,()=>{bar();save()})}
+ if(tool==='text'){e.preventDefault();add({k:'tx',v:''},st);$('labIn')?.focus();return}
+ const hd=e.target.closest('[data-h]'),en=e.target.closest('[data-e]'),lb=e.target.closest('[data-lab]'),ob=e.target.closest('[data-id]');let mvd=false;const once=()=>{if(!mvd){mvd=true;snap()}};
+ const fin=()=>{if(mvd)all()};
+ if(hd){const s=get(sel),o={...s},[a,b]=HD[+hd.dataset.h],fx=a===1?o.x-o.w/2:o.x+o.w/2,fy=b===1?o.y+o.h/2:o.y-o.h/2;
+  return drag(e=>{once();const[mx,my]=un(...loc(e));let w=o.w,h=o.h;if(a!==.5)w=Math.max(1,Math.abs(r5(mx)-fx));if(b!==.5)h=Math.max(1,Math.abs(r5(my)-fy));
+   if(s.k==='ci')w=h=a===.5?h:b===.5?w:Math.max(w,h);if(s.k==='eh'){if(a===.5)h=Math.min(h,w-.5);else if(b===.5)w=Math.max(w,h+.5);else h=Math.min(h,w-.5)}if(s.k==='ev'){if(b===.5)w=Math.min(w,h-.5);else if(a===.5)h=Math.max(h,w+.5);else w=Math.min(w,h-.5)}
+   if(s.k[0]==='h'&&S.o.snap){const kx=s.k==='hh'?CH:SH,ky=s.k==='hh'?SH:CH;w=Math.max(.5,Math.round(w/kx)/2)*2*kx;h=Math.max(.5,Math.round(h/ky)/2)*2*ky}
+   w=Math.max(w,.5);h=Math.max(h,.5);delete s.co;s.w=w;s.h=h;s.x=a===.5?o.x:a===1?fx+w/2:fx-w/2;s.y=b===.5?o.y:b===1?fy-h/2:fy+h/2;draw()},fin)}
+ if(en){const l=get(sel),i=+en.dataset.e;return drag(e=>{once();if(l.at)bake(l);l.pts[i]=un(...loc(e)).map(r5);draw()},fin)}
+ if(lb){const q=get(lb.dataset.lab);sel=q.id;const r=$('pl').getBoundingClientRect(),c=lb.getBoundingClientRect(),p=q.t==='ln'?pos(q):null,seg=p&&(q.kind[0]==='s'||q.kind==='lat'||q.kind==='dia'),an=p?px(...(seg?mid(p):end(q,p))):px(...pos(q)),bx=c.left+c.width/2-r.left-an[0],by=c.top+c.height/2-r.top-an[1];selbar();draw();
+  return drag(e=>{const[a,b]=loc(e);if(!mvd&&Math.hypot(a-X,b-Y)<4)return;once();q.lx=bx+a-X;q.ly=by+b-Y;draw()},fin)}
+ if(ob){const q=get(ob.dataset.id);sel=q.id;selbar();draw();const p0=q.t==='ln'?pos(q).map(a=>[...a]):[...pos(q)],c0=q.co;
+  return drag(e=>{const[a,b]=loc(e);if(!mvd&&Math.hypot(a-X,b-Y)<4)return;once();const[mx,my]=un(a,b),dx=mx-st[0],dy=my-st[1];if(q.at)bake(q);if(q.on&&get(q.on)){const g=geo(get(q.on));let p=[mx,my];if(S.o.snap&&DIR[get(q.on).k])p=p.map(r5);q.par=g.on(p);if(/^P\(/.test(q.label))q.label='P';return draw()}if(q.k==='gen'){q.co=shift(c0,r5(dx),r5(dy));return draw()}if(q.t==='shape')delete q.co;
+   if(q.t==='ln')q.pts=p0.map(p=>[p[0]+r5(dx),p[1]+r5(dy)]);else if(q.t==='shape'){q.x=p0[0]+r5(dx);q.y=p0[1]+r5(dy)}else{q.x=p0[0]+dx;q.y=p0[1]+dy}draw()},
+   ()=>{if(mvd&&!q.on&&(q.t==='pt'||q.t==='ln')){if(magnet(q))toast('ثبتت في مكانها على القطع');else if(q.t==='pt'){q.x=r5(q.x);q.y=r5(q.y)}}fin()})}
+ sel=null;selbar();draw();const v={...V()};drag(e=>{const[a,b]=loc(e);V().x=v.x-(a-X)/u();V().y=v.y+(b-Y)/u();draw()})});
+$('pl').addEventListener('dblclick',()=>{$('labIn')?.focus();$('labIn')?.select()});
+$('pl').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1)},{passive:false});
+const zoom=k=>{V().z=Math.min(4,Math.max(.12,V().z*k));draw()};
+
+$('props').addEventListener('pointerdown',e=>{if(!e.target.closest('#ink2'))return;e.preventDefault();const b=$('props').getBoundingClientRect(),w=$('props').clientWidth,at=e=>[+((e.clientX-b.left-1)/w).toFixed(4),+((e.clientY-b.top-1)/w).toFixed(4)];
+ if(tool==='pen'){snap();const k={c:S.o.pc,pts:[at(e)]};F().ink.push(k);ink2();drag(e=>{k.pts.push(at(e));ink2()},()=>{bar();save()})}
+ else{const r=e=>{const[x,y]=at(e);if(rub(F().ink,()=>true,(x,y)=>[x*w,y*w],x*w,y*w))ink2()};r(e);drag(r,()=>{bar();save()})}});
+
+// ---------- الأزرار ----------
+function del(){const o=get(sel);if(!o)return;snap();if(o.t==='shape')F().objs.forEach(q=>{if(q.at?.[0]===o.id||q.on===o.id)bake(q)});F().objs=F().objs.filter(q=>q!==o);sel=null;all()}
+const swap=(a,b)=>{if(!a[S.cur]?.length)return;(b[S.cur]??=[]).push(JSON.stringify(F()));S.f[S.cur]=JSON.parse(a[S.cur].pop());sel=null;all()};
+const DO={cross,shade(){const o=get(sel);snap();o.shade=!o.shade?-1:o.shade<0?1:0;all()},len(){const o=get(sel);snap();o.len=!o.len;all()},undo:()=>swap(hist,redo),redo:()=>swap(redo,hist),in:()=>zoom(1.2),out:()=>zoom(1/1.2),mid:()=>{view[S.cur]={x:0,y:0,z:1};draw()},
+ clear(){if(!F().objs.length)return;snap();F().objs=[];sel=null;all();toast('انمسح المستوى، وتقدر ترجعه بزر التراجع')},del,
+ dup(){const o=get(sel);snap();const q=structuredClone(o);if(o.at){bake(o);const p=pos(o);if(o.t==='ln')q.pts=p.map(a=>[...a]);else[q.x,q.y]=p;o.at=q.at;delete q.at}q.id=id();if(q.t==='ln')q.pts=q.pts.map(a=>[a[0]+1,a[1]-1]);else if(q.k==='gen')q.co=shift(q.co,1,-1);else{delete q.on;delete q.co;q.x+=1;q.y-=1}F().objs.push(q);sel=q.id;all()},
+ check(){checked=!checked;props()},fill(){snap();const N=numv();rows().forEach(r=>{if(r[4]!==1&&val(r))F().slots[sk(r[0])]=val(r);if(N?.[r[0]])F().slots[sk('#'+r[0])]=N[r[0]]});all()},
+ empty(){snap();for(const k in F().slots)if(k.startsWith(sk('')))delete F().slots[k];F().ink=[];checked=false;all()},
+ row(){snap();const e={id:'x'+id(),name:''};F().extra.push(e);all();$('n_'+e.id)?.focus()}};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.classList.contains('it')){if(e.detail===0)tap({k:d.k,v:d.v});return}
+ if(d.ex){const e=D().ex[+d.ex];if(D().exo)F().ori=+d.ex;drawEq(e.q||[Array.isArray(e)?e[0]:e],true,Array.isArray(e)?e[1]:null)}else if(d.do)DO[d.do]();else if(d.tool){setTool(d.tool);bar();selbar();draw();ink2()}
+ else if(d.opt){S.o[d.opt]=!S.o[d.opt];if(d.opt==='num')props();bar();selbar();draw();save()}
+ else if(d.c){if(tool==='pen')S.o.pc=d.c;else{snap();get(sel).c=d.c}bar();selbar();draw();save()}
+ else if(d.ori){snap();F().ori=+d.ori;armed=null;all()}
+ else if(d.slot){if(armed)put(d.slot,armed);else edit(t)}
+ else if(d.rm){if(F().slots[sk(d.rm)]||F().slots[sk('#'+d.rm)]){snap();delete F().slots[sk(d.rm)];delete F().slots[sk('#'+d.rm)];all()}else{snap();if(d.rm[0]==='x')F().extra=F().extra.filter(x=>x.id!==d.rm);else F().hid[d.rm]=1;all()}}
+ else if(d.back){snap();delete F().hid[d.back];all()}});
+$('bHide').onclick=()=>{const h=document.body.classList.toggle('hide');$('bHide').setAttribute('aria-pressed',h)};
+$('bFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{toast('ملء الشاشة غير متاح هنا، جرّب F11')}};
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('eqIn').value.trim();if(v&&drawEq(v.split(/[;،\n]/).filter(Boolean),false))$('eqIn').value=''});
+let typing=false;
+document.addEventListener('focusin',()=>typing=false);
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='slotIn')return;if(!typing&&(t.id==='labIn'||d.name)){snap();typing=true}
+ if(t.id==='labIn'){get(sel).label=t.value;draw();save()}else if(d.name){F().extra.find(x=>x.id===d.name).name=t.value;save()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.p,s=get(sel),n=parseFloat(e.target.value);if(!k||!s)return;if(!Number.isFinite(n))return selbar();snap();delete s.co;const g=geo(s);
+ if(k==='h')s.x+=n-g.h;else if(k==='k')s.y+=n-g.k;
+ else if(k==='c'){if(n){const vt=s.k==='pu'||s.k==='pd',L=Math.max(vt?s.h:s.w,Math.abs(n)*1.5),w=Math.sqrt(16*Math.abs(n)*L);s.k=vt?(n>0?'pu':'pd'):n>0?'pr':'pl';const q=DIR[s.k];if(vt){s.w=w;s.h=L}else{s.h=w;s.w=L}s.x=g.h+q[0]*L/2;s.y=g.k+q[1]*L/2}}
+ else if(n>0){if(k==='r')s.w=s.h=2*n;else{const hz=s.k==='eh'||s.k==='hh',e=s.k[0]==='e',fa=e?2:2*CH,fb=e?2:2*SH;let a=k==='a'?n:g.a,b=k==='b'?n:g.b;if(e&&a<=b){toast('في القطع الناقص لازم a أكبر من b');F();hist[S.cur].pop();return selbar()}[s.w,s.h]=hz?[a*fa,b*fb]:[b*fb,a*fa]}}
+ all()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();del()}
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();DO[e.shiftKey?'redo':'undo']()}if((e.ctrlKey||e.metaKey)&&e.code==='KeyY'){e.preventDefault();DO.redo()}
+ if(e.key==='Escape'){sel=null;armed=null;setTool('sel');all()}});
+function route(){const h=location.hash.slice(1);if(FILES[h])S.cur=h;sel=null;armed=null;checked=false;tabs();tray();all()}
+addEventListener('hashchange',route);
+const size=()=>{W=$('pl').clientWidth;H=$('pl').clientHeight;draw();ink2();squeeze()};
+function boot(d){try{const a=localStorage.getItem(KEY),b=!a&&localStorage.getItem('conic-board-v1');if(a)load(JSON.parse(a));else if(b){const o=JSON.parse(b),q=o.f?.parabola;if(q)for(const k in q.slots)q.slots[k]=q.slots[k].replace(/p/g,'c');for(const k in q?.objs||[])if(q.objs[k].label==='p')q.objs[k].label='c';load(o)}}catch{}load(d);route();size();const ro=new ResizeObserver(size);ro.observe($('pl'))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
